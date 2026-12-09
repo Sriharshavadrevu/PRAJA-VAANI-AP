@@ -1,5 +1,7 @@
+
 import HomeDashboard from './HomeDashboard.jsx';
 import { useState } from 'react';
+import type { ChangeEvent, FormEvent } from 'react';
 import './App.css';
 
 const translations = {
@@ -74,7 +76,7 @@ const translations = {
 };
 
 function App() {
-  const [language, setLanguage] = useState('English');
+  const [language, setLanguage] = useState<'English' | 'Telugu'>('English');
   const [mode, setMode] = useState('citizen');
   const [loggedIn, setLoggedIn] = useState(false);
   const [error, setError] = useState('');
@@ -95,16 +97,18 @@ function App() {
 
   const t = translations[language];
 
-  const updateArea = (event) => {
+  const updateArea = (event: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target;
+
     setArea((previous) => ({
       ...previous,
       [name]: value,
     }));
+
     setError('');
   };
 
-  const handleCitizenLogin = (event) => {
+  const handleCitizenLogin = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     const values = Object.values(area);
@@ -128,7 +132,7 @@ function App() {
     setError('');
   };
 
-  const handleAdminLogin = (event) => {
+  const handleAdminLogin = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError(t.adminPending);
   };
@@ -172,7 +176,12 @@ function App() {
 
           <header className="login-topbar">
             <div className="brand">
-              <div className="brand-emblem">✦</div>
+              <img
+                src="/images/praja-logo.png"
+                alt="PRAJA VAANI AP Logo"
+                className="brand-logo"
+              />
+
               <div>
                 <div className="brand-name">PRAJA VAANI AP</div>
                 <div className="brand-tagline">DEMOCRACY IN ACTION</div>
@@ -329,7 +338,7 @@ function App() {
                         type="text"
                         name="pin"
                         inputMode="numeric"
-                        maxLength="6"
+                        maxLength={6}
                         value={area.pin}
                         onChange={(event) => {
                           const value = event.target.value
