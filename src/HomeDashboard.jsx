@@ -327,11 +327,11 @@ function HomeDashboard({ area = {}, language = 'English', onLogout }) {
           onClick={() => openPage('dashboard')}
           aria-label="PRAJA VAANI AP home"
         >
-          <span className="home-brand-emblem">✦</span>
-          <span>
-            <strong className="home-brand-name">PRAJA VAANI AP</strong>
-            <small className="home-brand-tagline">DEMOCRACY IN ACTION</small>
-          </span>
+         <img
+  src="/images/praja-logo.png"
+  alt="PRAJA VAANI AP Logo"
+  className="home-brand-logo"
+/>
         </button>
         <nav className="home-nav" aria-label="Main navigation">
           <button
@@ -1007,7 +1007,17 @@ function HomeDashboard({ area = {}, language = 'English', onLogout }) {
         <span>DEMOCRACY IN ACTION · SWARNA ANDHRA 2047</span>
         <div className="footer-divider"></div>
         <p className="footer-credit">
-          Created by <strong>Sri Harsha, Wateru and Team</strong>
+          Created by{' '}
+          <strong
+            style={{
+              fontFamily: "'Trebuchet MS', 'Segoe UI', sans-serif",
+              fontWeight: 800,
+              letterSpacing: '0.35px',
+              textShadow: '0 1px 8px rgba(0, 0, 0, 0.28)',
+            }}
+          >
+            Sri Harsha Vadrevu and Team
+          </strong>
         </p>
       </footer>
     </main>
