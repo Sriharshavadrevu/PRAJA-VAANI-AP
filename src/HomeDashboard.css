@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
 .home-dashboard {
   --home-white: #fff;
   --home-blue: #17385e;
@@ -4825,4 +4827,592 @@
   .map-service-icon {
     animation: none !important;
   }
+} 
+.home-background-slideshow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -2;
+}
+
+.home-background-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+
+
+/* =========================================================
+   PRAJA VAANI AP — FUTURISTIC CYBER GLASS UI REFRESH
+   Scoped overrides: preserves existing layout and behaviour.
+========================================================= */
+
+.home-dashboard {
+  --cyber-cyan: #63eaff;
+  --cyber-blue: #75aaff;
+  --cyber-ice: #e9f8ff;
+  --cyber-line: rgba(126, 225, 255, 0.42);
+  font-family: 'Space Grotesk', 'Rajdhani', 'Noto Sans Telugu', sans-serif;
+}
+
+.home-dashboard h1,
+.home-dashboard h2,
+.home-dashboard h3,
+.home-dashboard .home-brand-name,
+.home-dashboard .footer-brand {
+  font-family: 'Rajdhani', 'Space Grotesk', 'Noto Sans Telugu', sans-serif;
+  letter-spacing: 0.35px;
+}
+
+.home-background-video {
+  filter: saturate(1.08) contrast(1.06);
+}
+
+.home-dashboard::after {
+  background:
+    radial-gradient(ellipse at 50% 28%, rgba(24, 139, 183, 0.20), transparent 55%),
+    linear-gradient(135deg, rgba(3, 12, 27, 0.68), rgba(5, 22, 42, 0.50) 48%, rgba(2, 12, 26, 0.72));
+}
+
+.home-header,
+.home-hero,
+.home-area-strip,
+.glass-panel,
+.home-footer {
+  border-color: var(--cyber-line);
+  background: linear-gradient(135deg, rgba(14, 35, 59, 0.68), rgba(15, 66, 91, 0.42));
+  box-shadow:
+    0 14px 42px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 0 22px rgba(58, 204, 242, 0.08);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+}
+
+.home-header {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.home-header:hover,
+.home-hero:hover,
+.glass-panel:hover {
+  border-color: rgba(117, 226, 255, 0.62);
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 0 28px rgba(58, 204, 242, 0.13);
+}
+
+.home-nav button {
+  color: #effaff;
+  text-shadow: 0 0 12px rgba(89, 207, 255, 0.18);
+}
+
+.home-nav button:hover,
+.home-nav button.active {
+  color: #ffffff;
+  border-color: rgba(99, 234, 255, 0.68);
+  background: rgba(66, 190, 230, 0.18);
+  box-shadow: 0 0 18px rgba(67, 205, 255, 0.16);
+}
+
+.home-hero h1,
+.section-title-on-image h2,
+.common-card-heading h2,
+.content-page h1 {
+  color: #f4fbff;
+  text-shadow: 0 0 18px rgba(84, 199, 255, 0.20), 0 3px 12px rgba(0, 0, 0, 0.42);
+}
+
+.home-hero h1 span,
+.home-eyebrow,
+.home-hero .home-eyebrow,
+.section-title-on-image .home-eyebrow,
+.common-card-heading .home-eyebrow,
+.pie-label,
+.watsonx-caption,
+.integration-status {
+  color: #8cecff;
+}
+
+.home-hero-description,
+.section-title-on-image > p:last-child,
+.page-intro,
+.home-area-strip span,
+.home-area-strip strong {
+  color: #f0f8ff;
+}
+
+.home-area-chip {
+  border-color: rgba(122, 226, 255, 0.52);
+  background: rgba(9, 31, 54, 0.78);
+  color: #eafaff;
+  box-shadow: 0 0 20px rgba(74, 201, 255, 0.12);
+}
+
+.pie-branding {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgba(105, 224, 255, 0.5);
+  border-radius: 22px;
+  padding: 18px;
+  background: linear-gradient(145deg, rgba(5, 24, 46, 0.76), rgba(12, 77, 104, 0.48));
+  box-shadow: inset 0 0 28px rgba(79, 208, 255, 0.08), 0 0 24px rgba(79, 208, 255, 0.12);
+  animation: cyberFloat 5s ease-in-out infinite;
+}
+
+.pie-branding::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid transparent;
+  background: linear-gradient(120deg, transparent, rgba(117, 234, 255, 0.7), transparent) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: cyberBorderSweep 5s linear infinite;
+}
+
+.watsonx-logo {
+  color: #f1fbff;
+  text-shadow: 0 0 18px rgba(92, 219, 255, 0.25);
+}
+
+.watsonx-ibm {
+  color: #a7dfff;
+}
+
+.watsonx-name,
+.watsonx-name span {
+  color: #f2fbff;
+}
+
+.integration-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(108, 225, 255, 0.42);
+  background: rgba(38, 171, 210, 0.13);
+  box-shadow: 0 0 15px rgba(68, 204, 255, 0.10);
+}
+
+.home-area-strip > div {
+  border-color: rgba(126, 225, 255, 0.22);
+}
+
+.home-area-strip strong {
+  color: #ffffff;
+}
+
+.map-service-option,
+.emergency-contact,
+.governance-card,
+.job-info-card {
+  border-color: rgba(126, 225, 255, 0.34);
+  background: rgba(8, 31, 53, 0.56);
+  color: #effaff;
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+}
+
+.map-service-option:hover,
+.map-service-option.selected,
+.emergency-contact:hover,
+.governance-card:hover,
+.job-info-card:hover {
+  border-color: rgba(104, 229, 255, 0.72);
+  background: rgba(20, 91, 119, 0.54);
+  box-shadow: 0 0 22px rgba(70, 205, 255, 0.16);
+}
+
+.map-service-option strong,
+.map-service-option small,
+.emergency-contact span,
+.job-info-card p,
+.governance-card p {
+  color: #e8f7ff;
+}
+
+.map-service-option > b,
+.job-info-card small {
+  color: #8cecff;
+}
+
+.home-dashboard button {
+  transition-timing-function: cubic-bezier(.2, .75, .25, 1);
+}
+
+.home-dashboard button:focus-visible,
+.home-dashboard a:focus-visible,
+.home-dashboard input:focus-visible,
+.home-dashboard textarea:focus-visible,
+.home-dashboard select:focus-visible {
+  outline: 2px solid #79eaff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px rgba(91, 211, 255, 0.16);
+}
+
+/* Complaints: compact, dark, clean interface — deliberately not glassmorphism. */
+.complaints-page {
+  min-height: 55vh;
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid rgba(108, 207, 244, 0.28);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(4, 13, 27, 0.96), rgba(7, 31, 52, 0.96));
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  animation: cyberPageEnter 0.48s ease both;
+}
+
+.complaints-page h1 {
+  margin: 10px 0 5px;
+  color: #f3fbff;
+  font-size: clamp(32px, 4vw, 46px);
+  letter-spacing: 1px;
+}
+
+.complaints-page .home-eyebrow {
+  margin-top: 22px;
+  color: #7de7ff;
+}
+
+.complaints-page .page-intro {
+  margin: 0;
+  color: #b8ccda;
+}
+
+.complaints-page .module-back {
+  border-color: rgba(108, 207, 244, 0.35);
+  background: rgba(36, 93, 124, 0.22);
+  color: #e9faff;
+}
+
+.complaints-page .complaints-actions {
+  margin-top: 15px;
+  gap: 9px;
+}
+
+.complaints-page .submit-complaint,
+.complaints-page .complaints-ai-button {
+  margin-top: 0;
+  padding: 10px 15px;
+  border: 1px solid rgba(102, 220, 255, 0.45);
+  border-radius: 11px;
+  background: linear-gradient(120deg, #087fa5, #1553a0);
+  color: #f5fcff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.22);
+}
+
+.complaints-page .submit-complaint:hover,
+.complaints-page .complaints-ai-button:hover {
+  transform: translateY(-2px);
+  border-color: #8cecff;
+  background: linear-gradient(120deg, #0a9fc2, #216bc0);
+  box-shadow: 0 0 20px rgba(69, 202, 255, 0.2);
+}
+
+.complaints-page .complaint-list {
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.complaints-page .complaint-record {
+  padding: 13px 15px;
+  border: 1px solid rgba(101, 193, 231, 0.24);
+  border-radius: 12px;
+  background: rgba(12, 35, 57, 0.86);
+  color: #eaf7ff;
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+
+.complaints-page .complaint-record:hover {
+  transform: translateY(-2px);
+  border-color: rgba(112, 226, 255, 0.58);
+  background: rgba(16, 54, 81, 0.96);
+}
+
+.complaints-page .record-top strong {
+  color: #83eaff;
+  font-size: 11px;
+}
+
+.complaints-page .record-top span {
+  border: 1px solid rgba(105, 225, 255, 0.28);
+  background: rgba(42, 154, 190, 0.16);
+  color: #bcefff;
+}
+
+.complaints-page .complaint-record h3 {
+  margin: 8px 0 3px;
+  color: #ffffff;
+  font-size: 17px;
+}
+
+.complaints-page .complaint-record p,
+.complaints-page .complaint-record small {
+  margin: 4px 0;
+  color: #bfd2df;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.complaints-page .empty-state {
+  margin-top: 16px;
+  padding: 22px;
+  border: 1px dashed rgba(105, 211, 245, 0.3);
+  border-radius: 13px;
+  background: rgba(8, 29, 49, 0.72);
+}
+
+.complaints-page .empty-state h3 {
+  color: #f0faff;
+}
+
+.complaints-page .empty-state p {
+  color: #b8ccda;
+}
+
+.complaints-page .empty-state .submit-complaint {
+  margin-top: 10px;
+}
+
+/* IBM watsonx.ai / PIE floating assistant — dark cyber panel. */
+.floating-ai-button {
+  border: 1px solid rgba(127, 237, 255, 0.92);
+  background: radial-gradient(circle at 30% 20%, #54dff4, #126a9f 55%, #092b58);
+  color: #f5fdff;
+  box-shadow: 0 0 0 4px rgba(73, 202, 255, 0.08), 0 0 25px rgba(62, 207, 255, 0.34), 0 12px 28px rgba(0, 0, 0, 0.36);
+  animation: cyberAIPulse 3s ease-in-out infinite;
+}
+
+.floating-ai-button:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 0 32px rgba(72, 218, 255, 0.52), 0 15px 34px rgba(0, 0, 0, 0.38);
+}
+
+.ai-chat-panel {
+  border: 1px solid rgba(108, 221, 255, 0.56);
+  border-radius: 17px;
+  background: linear-gradient(155deg, rgba(4, 17, 34, 0.98), rgba(8, 39, 63, 0.98));
+  box-shadow: 0 22px 65px rgba(0, 0, 0, 0.48), 0 0 28px rgba(65, 200, 255, 0.14);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  animation: cyberPanelEnter 0.32s ease both;
+}
+
+.ai-chat-panel > header {
+  min-height: 58px;
+  padding: 13px 15px;
+  border-bottom: 1px solid rgba(107, 220, 255, 0.28);
+  background: linear-gradient(110deg, rgba(7, 43, 75, 0.98), rgba(12, 105, 139, 0.92));
+  color: #f2fbff;
+}
+
+.ai-chat-panel > header strong,
+.ai-chat-panel > header small {
+  color: #f2fbff;
+}
+
+.ai-chat-panel > header strong {
+  font-family: 'Rajdhani', 'Space Grotesk', sans-serif;
+  font-size: 17px;
+  letter-spacing: 0.7px;
+}
+
+.ai-chat-panel > header small {
+  color: #9deaff;
+  font-size: 9px;
+  letter-spacing: 0.25px;
+}
+
+.ai-chat-panel > header button {
+  color: #dff8ff;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.ai-chat-panel > header button:hover {
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+
+.ai-chat-messages {
+  background: rgba(2, 13, 27, 0.46);
+}
+
+.ai-chat-message {
+  border: 1px solid rgba(119, 204, 235, 0.18);
+  color: #e9f7ff;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.14);
+  animation: cyberMessageEnter 0.25s ease both;
+}
+
+.ai-chat-message.assistant {
+  border-bottom-left-radius: 4px;
+  background: rgba(24, 65, 91, 0.92);
+  color: #e9f7ff;
+}
+
+.ai-chat-message.user {
+  border-bottom-right-radius: 4px;
+  background: linear-gradient(120deg, rgba(13, 121, 159, 0.94), rgba(32, 91, 156, 0.94));
+  color: #ffffff;
+}
+
+.ai-chat-compose {
+  border-top: 1px solid rgba(105, 211, 245, 0.22);
+  background: rgba(3, 18, 34, 0.92);
+}
+
+.ai-chat-compose input {
+  border-color: rgba(112, 207, 239, 0.34);
+  background: rgba(10, 35, 56, 0.96);
+  color: #f2fbff;
+}
+
+.ai-chat-compose input::placeholder {
+  color: #9bb6c8;
+}
+
+.ai-chat-compose input:focus {
+  border-color: #72e4ff;
+  box-shadow: 0 0 0 3px rgba(89, 210, 255, 0.12);
+}
+
+.ai-chat-compose button {
+  border: 1px solid rgba(116, 227, 255, 0.38);
+  background: linear-gradient(135deg, #087fa5, #1856a1);
+  color: #ffffff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ai-chat-compose button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px rgba(84, 211, 255, 0.3);
+}
+
+.ai-chat-disclaimer {
+  padding: 0 10px 9px;
+  background: rgba(3, 18, 34, 0.92);
+  color: #8eaec1;
+}
+
+@keyframes cyberFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes cyberBorderSweep {
+  0% { opacity: 0.25; transform: translateX(-18%); }
+  50% { opacity: 0.9; }
+  100% { opacity: 0.25; transform: translateX(18%); }
+}
+
+@keyframes cyberAIPulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(73, 202, 255, 0.08), 0 0 18px rgba(62, 207, 255, 0.25), 0 12px 28px rgba(0,0,0,.36); }
+  50% { box-shadow: 0 0 0 8px rgba(73, 202, 255, 0.02), 0 0 30px rgba(62, 207, 255, 0.46), 0 12px 28px rgba(0,0,0,.36); }
+}
+
+@keyframes cyberPanelEnter {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes cyberMessageEnter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cyberPageEnter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .complaints-page {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .complaints-page .complaints-actions {
+    align-items: stretch;
+  }
+
+  .complaints-page .complaints-actions button {
+    width: 100%;
+  }
+
+  .ai-chat-panel {
+    width: min(350px, calc(100vw - 24px));
+    height: min(440px, 68vh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pie-branding,
+  .floating-ai-button,
+  .ai-chat-panel,
+  .ai-chat-message,
+  .complaints-page {
+    animation: none !important;
+  }
+}
+
+/* PRAJA VAANI AP - FIXED VIEWPORT BACKGROUND */
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+.home-dashboard {
+  position: relative;
+  min-height: 100vh;
+  isolation: isolate;
+  background: transparent !important;
+}
+
+/* Background stays fixed while website scrolls */
+.home-background-slideshow {
+  position: fixed !important;
+  inset: 0 !important;
+
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+  background: #071426;
+}
+
+/* Maintain video ratio and fill visible screen */
+.home-background-video {
+  position: absolute !important;
+  inset: 0 !important;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  object-fit: cover !important;
+  object-position: center center !important;
+
+  transform: none !important;
+  filter: none;
+}
+
+/* Keep dashboard content above background */
+.home-dashboard > :not(.home-background-slideshow) {
+  position: relative;
+  z-index: 1;
 }

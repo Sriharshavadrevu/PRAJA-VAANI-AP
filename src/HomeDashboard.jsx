@@ -1,5 +1,6 @@
 
 import { useEffect, useMemo, useState } from 'react';
+import DashboardSlideshow from './DashboardSlideshow';
 import './HomeDashboard.css';
 
 const slideshowImages = [
@@ -366,22 +367,27 @@ function HomeDashboard({ area = {}, language = 'English', onLogout }) {
   };
 
   return (
-    <main className="home-dashboard">
-      <div
-        className="home-background-slideshow"
-        aria-hidden="true"
-      >
-        {slideshowImages.map((image, index) => (
-          <img
-            key={image.src}
-            src={image.src}
-            alt=""
-            className={`home-background-image ${
-              activeSlide === index ? 'active' : ''
-            }`}
-          />
-        ))}
-      </div>
+    
+<main className="home-dashboard">
+
+<div
+  className="home-background-slideshow"
+  aria-hidden="true"
+>
+  <video
+    className="home-background-video"
+    autoPlay
+    muted
+    loop
+    playsInline
+    preload="auto"
+  >
+    <source
+      src="/images/videos/praja-background.mp4"
+      type="video/mp4"
+    />
+  </video>
+</div>
 
       {/* HEADER */}
       <header className="home-header">
@@ -1053,7 +1059,7 @@ function HomeDashboard({ area = {}, language = 'English', onLogout }) {
 
         {/* COMPLAINTS PAGE */}
         {activePage === 'my-complaints' && (
-          <section className="content-page glass-panel">
+          <section className="content-page complaints-page">
             <button
               className="module-back"
               onClick={() => openPage('dashboard')}
@@ -1114,7 +1120,7 @@ function HomeDashboard({ area = {}, language = 'English', onLogout }) {
                 <button
                   className="submit-complaint"
                   onClick={() =>
-                    openPage('dashboard')
+                    openPage('register-complaint')
                   }
                 >
                   Register a Complaint →
@@ -1369,13 +1375,14 @@ function HomeDashboard({ area = {}, language = 'English', onLogout }) {
         {assistantOpen && (
           <section
             className="ai-chat-panel"
-            aria-label="PRAJA AI Assistant"
+            aria-label="IBM watsonx.ai – PRAJA Intelligence Engine (PIE)"
           >
             <header>
               <div>
-                <strong>✦ PRAJA AI Assistant</strong>
+                <strong>IBM watsonx.ai</strong>
 
                 <small>
+                  PRAJA INTELLIGENCE ENGINE (PIE) ·{' '}
                   {isTelugu
                     ? 'తెలుగు / English సహాయం'
                     : 'Telugu / English support'}
