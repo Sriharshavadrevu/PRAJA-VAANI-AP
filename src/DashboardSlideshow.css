@@ -1,3 +1,4 @@
+
 .dashboard-slideshow {
   position: relative;
   width: 100%;
@@ -14,17 +15,21 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  background-size: cover;
+
+  /* No zoom and no extra expansion */
+  background-size: 100% 100%;
   background-position: center;
+  background-repeat: no-repeat;
+
   opacity: 0;
-  transform: scale(1.04);
-  transition: opacity 1.5s ease-in-out, transform 6s ease-in-out;
+  transform: none;
+  transition: opacity 1.5s ease-in-out;
   z-index: 0;
 }
 
 .slide-image.active {
   opacity: 1;
-  transform: scale(1);
+  transform: none;
 }
 
 .slide-overlay {
@@ -63,4 +68,24 @@
 .slide-indicators button.active {
   width: 28px;
   background: white;
+}
+
+@media (max-width: 768px) {
+  .dashboard-slideshow {
+    height: 300px;
+  }
+
+  .slide-overlay {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-slideshow {
+    height: 260px;
+  }
+
+  .slide-overlay {
+    padding: 20px;
+  }
 }
