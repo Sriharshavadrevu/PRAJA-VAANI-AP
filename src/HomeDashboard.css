@@ -1522,3 +1522,3307 @@
   background: #fff;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
 }
+
+/* =========================================
+   PRAJA VAANI AP – RESPONSIVE UI ENHANCEMENT
+========================================= */
+
+/* Mobile hamburger */
+.mobile-menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 12px;
+  background: rgba(255,255,255,.18);
+  cursor: pointer;
+}
+
+.mobile-menu-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 5px;
+  background: #fff;
+  transition: .25s ease;
+}
+
+.mobile-menu-toggle.is-open span:first-child {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-menu-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-menu-toggle.is-open span:last-child {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Stronger glassmorphism */
+.home-header,
+.home-hero,
+.pie-card,
+.home-area-strip,
+.glass-panel,
+.governance-card,
+.ai-assist-note,
+.ward-budget-note,
+.emergency-grid {
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.25),
+    rgba(255,255,255,.10)
+  );
+  border: 1px solid rgba(255,255,255,.55);
+  backdrop-filter: blur(25px) saturate(145%);
+  -webkit-backdrop-filter: blur(25px) saturate(145%);
+  box-shadow:
+    0 14px 38px rgba(0,0,0,.17),
+    inset 0 1px 0 rgba(255,255,255,.24);
+}
+
+/* Welcome heading clarity */
+.home-hero h1,
+.home-hero-description {
+  color: #fff;
+  text-shadow: 0 3px 13px rgba(0,0,0,.65);
+}
+
+.home-hero {
+  background: linear-gradient(
+    120deg,
+    rgba(10,28,49,.43),
+    rgba(255,255,255,.15)
+  );
+}
+
+/* MAX & X AI logo */
+.max-x-logo {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(30px, 3vw, 43px) !important;
+  letter-spacing: 2px !important;
+  animation: maxXFloat 4s ease-in-out infinite;
+  text-shadow: 0 0 20px rgba(255,255,255,.3);
+}
+
+.max-x-logo span {
+  color: #f2c879;
+}
+
+.max-x-caption {
+  margin: 2px 0 0;
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+@keyframes maxXFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1deg);
+  }
+}
+
+/* Map shortcut polish */
+.map-service-option {
+  background: linear-gradient(
+    110deg,
+    rgba(255,255,255,.25),
+    rgba(255,255,255,.10)
+  );
+  border-color: rgba(255,255,255,.65);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
+}
+
+.map-service-option:hover,
+.map-service-option.selected {
+  background: rgba(255,255,255,.34);
+  border-color: #f1d49d;
+  transform: translateY(-2px);
+}
+
+/* Floating map and vehicle visual elements */
+.map-pin,
+.map-service-icon {
+  animation: homeFloat 4s ease-in-out infinite;
+}
+
+/* Vertical helpline cards */
+.emergency-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.emergency-contact {
+  width: 100%;
+  min-height: 53px;
+  box-sizing: border-box;
+  flex-direction: row;
+  align-items: center;
+  padding: 13px 17px;
+  border-left: 4px solid #e9a34b;
+  background: linear-gradient(
+    100deg,
+    rgba(255,153,51,.25),
+    rgba(255,255,255,.17),
+    rgba(19,136,8,.20)
+  );
+}
+
+.emergency-contact:nth-child(3n + 2) {
+  border-left-color: #fff;
+}
+
+.emergency-contact:nth-child(3n) {
+  border-left-color: #58bd7b;
+}
+
+.emergency-contact span {
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.emergency-contact strong {
+  color: #fff;
+  font-size: 15px;
+  text-shadow: 0 1px 6px rgba(0,0,0,.4);
+}
+
+/* Governance cards – visible glass + tricolour accent */
+.governance-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255,255,255,.20);
+  border: 1px solid rgba(255,255,255,.68);
+}
+
+.governance-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    #ff9933 0 33.33%,
+    #fff 33.33% 66.66%,
+    #138808 66.66%
+  );
+}
+
+.governance-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,.29);
+  box-shadow: 0 18px 35px rgba(0,0,0,.2);
+}
+
+/* Complaints actions */
+.complaints-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.complaints-ai-button {
+  padding: 12px 18px;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 30px;
+  background: rgba(255,255,255,.20);
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.complaints-ai-button:hover {
+  transform: translateY(-3px);
+  background: rgba(255,255,255,.34);
+}
+
+/* Job updates */
+.job-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.job-info-card {
+  padding: 22px;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 18px;
+  background: rgba(255,255,255,.19);
+  backdrop-filter: blur(20px);
+  color: #fff;
+  transition: .25s ease;
+}
+
+.job-info-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,.29);
+}
+
+.job-info-card > span {
+  font-size: 30px;
+}
+
+.job-info-card h3 {
+  color: #fff;
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.job-info-card p {
+  color: rgba(255,255,255,.94);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.job-info-card small {
+  color: #f4d59b;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.job-source-note {
+  margin-top: 18px;
+  padding: 17px;
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 15px;
+  background: rgba(255,255,255,.16);
+  color: #fff;
+}
+
+.job-source-note p {
+  margin-bottom: 0;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* AI assistant glass styling */
+.ai-chat-panel {
+  border: 1px solid rgba(255,255,255,.85);
+  background: rgba(245,249,255,.94);
+  box-shadow: 0 22px 60px rgba(0,0,0,.32);
+}
+
+.floating-ai-button {
+  background: linear-gradient(
+    145deg,
+    #ffb65c,
+    #c28b3c 48%,
+    #315d87
+  );
+}
+
+/* Focus and accessibility */
+.home-dashboard button:focus-visible,
+.home-dashboard a:focus-visible,
+.home-dashboard input:focus-visible {
+  outline: 3px solid #f5d18e;
+  outline-offset: 3px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .job-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile navigation */
+@media (max-width: 760px) {
+  .home-header {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 12px;
+  }
+
+  .home-brand {
+    min-width: 0;
+  }
+
+  .home-brand-logo {
+    width: 42px;
+    height: 42px;
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .home-header-actions {
+    grid-column: 3;
+    grid-row: 1;
+    gap: 5px;
+  }
+
+  .language-switch {
+    display: flex;
+  }
+
+  .language-switch button {
+    padding: 6px 7px;
+    font-size: 9px;
+  }
+
+  .home-logout {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  .home-nav {
+    display: none;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    order: initial;
+    padding: 9px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    overflow: visible;
+    border-top: 1px solid rgba(255,255,255,.25);
+    background: rgba(13,34,55,.30);
+    border-radius: 13px;
+  }
+
+  .home-nav.mobile-menu-open {
+    display: flex;
+    animation: homeFadeUp .25s ease both;
+  }
+
+  .home-nav button {
+    width: 100%;
+    padding: 12px;
+    text-align: left;
+    font-size: 12px;
+    border-radius: 10px;
+  }
+
+  .home-nav button:hover,
+  .home-nav button.active {
+    transform: none;
+    background: rgba(255,255,255,.22);
+  }
+
+  .home-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .emergency-grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .emergency-contact {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 520px) {
+  .home-header {
+    width: calc(100% - 14px);
+    top: 5px;
+  }
+
+  .home-brand-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .home-container {
+    width: calc(100% - 20px);
+  }
+
+  .home-hero {
+    padding: 20px 15px;
+  }
+
+  .home-hero h1 {
+    font-size: clamp(27px, 8vw, 34px);
+  }
+
+  .pie-card {
+    min-height: 190px;
+  }
+
+  .map-embed-wrap {
+    height: 260px;
+  }
+
+  .job-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .complaints-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .complaints-actions button {
+    width: 100%;
+  }
+
+  .ai-chat-panel {
+    height: min(440px, 68vh);
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .max-x-logo,
+  .map-pin,
+  .map-service-icon {
+    animation: none !important;
+  }
+}
+
+/* =========================================
+   PRAJA VAANI AP – RESPONSIVE UI ENHANCEMENT
+========================================= */
+
+/* Mobile hamburger */
+.mobile-menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 12px;
+  background: rgba(255,255,255,.18);
+  cursor: pointer;
+}
+
+.mobile-menu-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 5px;
+  background: #fff;
+  transition: .25s ease;
+}
+
+.mobile-menu-toggle.is-open span:first-child {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-menu-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-menu-toggle.is-open span:last-child {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Stronger glassmorphism */
+.home-header,
+.home-hero,
+.pie-card,
+.home-area-strip,
+.glass-panel,
+.governance-card,
+.ai-assist-note,
+.ward-budget-note,
+.emergency-grid {
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.25),
+    rgba(255,255,255,.10)
+  );
+  border: 1px solid rgba(255,255,255,.55);
+  backdrop-filter: blur(25px) saturate(145%);
+  -webkit-backdrop-filter: blur(25px) saturate(145%);
+  box-shadow:
+    0 14px 38px rgba(0,0,0,.17),
+    inset 0 1px 0 rgba(255,255,255,.24);
+}
+
+/* Welcome heading clarity */
+.home-hero h1,
+.home-hero-description {
+  color: #fff;
+  text-shadow: 0 3px 13px rgba(0,0,0,.65);
+}
+
+.home-hero {
+  background: linear-gradient(
+    120deg,
+    rgba(10,28,49,.43),
+    rgba(255,255,255,.15)
+  );
+}
+
+/* MAX & X AI logo */
+.max-x-logo {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(30px, 3vw, 43px) !important;
+  letter-spacing: 2px !important;
+  animation: maxXFloat 4s ease-in-out infinite;
+  text-shadow: 0 0 20px rgba(255,255,255,.3);
+}
+
+.max-x-logo span {
+  color: #f2c879;
+}
+
+.max-x-caption {
+  margin: 2px 0 0;
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+@keyframes maxXFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1deg);
+  }
+}
+
+/* Map shortcut polish */
+.map-service-option {
+  background: linear-gradient(
+    110deg,
+    rgba(255,255,255,.25),
+    rgba(255,255,255,.10)
+  );
+  border-color: rgba(255,255,255,.65);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
+}
+
+.map-service-option:hover,
+.map-service-option.selected {
+  background: rgba(255,255,255,.34);
+  border-color: #f1d49d;
+  transform: translateY(-2px);
+}
+
+/* Floating map and vehicle visual elements */
+.map-pin,
+.map-service-icon {
+  animation: homeFloat 4s ease-in-out infinite;
+}
+
+/* Vertical helpline cards */
+.emergency-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.emergency-contact {
+  width: 100%;
+  min-height: 53px;
+  box-sizing: border-box;
+  flex-direction: row;
+  align-items: center;
+  padding: 13px 17px;
+  border-left: 4px solid #e9a34b;
+  background: linear-gradient(
+    100deg,
+    rgba(255,153,51,.25),
+    rgba(255,255,255,.17),
+    rgba(19,136,8,.20)
+  );
+}
+
+.emergency-contact:nth-child(3n + 2) {
+  border-left-color: #fff;
+}
+
+.emergency-contact:nth-child(3n) {
+  border-left-color: #58bd7b;
+}
+
+.emergency-contact span {
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.emergency-contact strong {
+  color: #fff;
+  font-size: 15px;
+  text-shadow: 0 1px 6px rgba(0,0,0,.4);
+}
+
+/* Governance cards – visible glass + tricolour accent */
+.governance-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255,255,255,.20);
+  border: 1px solid rgba(255,255,255,.68);
+}
+
+.governance-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    #ff9933 0 33.33%,
+    #fff 33.33% 66.66%,
+    #138808 66.66%
+  );
+}
+
+.governance-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,.29);
+  box-shadow: 0 18px 35px rgba(0,0,0,.2);
+}
+
+/* Complaints actions */
+.complaints-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.complaints-ai-button {
+  padding: 12px 18px;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 30px;
+  background: rgba(255,255,255,.20);
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.complaints-ai-button:hover {
+  transform: translateY(-3px);
+  background: rgba(255,255,255,.34);
+}
+
+/* Job updates */
+.job-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.job-info-card {
+  padding: 22px;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 18px;
+  background: rgba(255,255,255,.19);
+  backdrop-filter: blur(20px);
+  color: #fff;
+  transition: .25s ease;
+}
+
+.job-info-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,.29);
+}
+
+.job-info-card > span {
+  font-size: 30px;
+}
+
+.job-info-card h3 {
+  color: #fff;
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.job-info-card p {
+  color: rgba(255,255,255,.94);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.job-info-card small {
+  color: #f4d59b;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.job-source-note {
+  margin-top: 18px;
+  padding: 17px;
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 15px;
+  background: rgba(255,255,255,.16);
+  color: #fff;
+}
+
+.job-source-note p {
+  margin-bottom: 0;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* AI assistant glass styling */
+.ai-chat-panel {
+  border: 1px solid rgba(255,255,255,.85);
+  background: rgba(245,249,255,.94);
+  box-shadow: 0 22px 60px rgba(0,0,0,.32);
+}
+
+.floating-ai-button {
+  background: linear-gradient(
+    145deg,
+    #ffb65c,
+    #c28b3c 48%,
+    #315d87
+  );
+}
+
+/* Focus and accessibility */
+.home-dashboard button:focus-visible,
+.home-dashboard a:focus-visible,
+.home-dashboard input:focus-visible {
+  outline: 3px solid #f5d18e;
+  outline-offset: 3px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .job-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile navigation */
+@media (max-width: 760px) {
+  .home-header {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 12px;
+  }
+
+  .home-brand {
+    min-width: 0;
+  }
+
+  .home-brand-logo {
+    width: 42px;
+    height: 42px;
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .home-header-actions {
+    grid-column: 3;
+    grid-row: 1;
+    gap: 5px;
+  }
+
+  .language-switch {
+    display: flex;
+  }
+
+  .language-switch button {
+    padding: 6px 7px;
+    font-size: 9px;
+  }
+
+  .home-logout {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  .home-nav {
+    display: none;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    order: initial;
+    padding: 9px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    overflow: visible;
+    border-top: 1px solid rgba(255,255,255,.25);
+    background: rgba(13,34,55,.30);
+    border-radius: 13px;
+  }
+
+  .home-nav.mobile-menu-open {
+    display: flex;
+    animation: homeFadeUp .25s ease both;
+  }
+
+  .home-nav button {
+    width: 100%;
+    padding: 12px;
+    text-align: left;
+    font-size: 12px;
+    border-radius: 10px;
+  }
+
+  .home-nav button:hover,
+  .home-nav button.active {
+    transform: none;
+    background: rgba(255,255,255,.22);
+  }
+
+  .home-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .emergency-grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .emergency-contact {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 520px) {
+  .home-header {
+    width: calc(100% - 14px);
+    top: 5px;
+  }
+
+  .home-brand-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .home-container {
+    width: calc(100% - 20px);
+  }
+
+  .home-hero {
+    padding: 20px 15px;
+  }
+
+  .home-hero h1 {
+    font-size: clamp(27px, 8vw, 34px);
+  }
+
+  .pie-card {
+    min-height: 190px;
+  }
+
+  .map-embed-wrap {
+    height: 260px;
+  }
+
+  .job-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .complaints-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .complaints-actions button {
+    width: 100%;
+  }
+
+  .ai-chat-panel {
+    height: min(440px, 68vh);
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .max-x-logo,
+  .map-pin,
+  .map-service-icon {
+    animation: none !important;
+  }
+}
+
+/* =========================================
+   PRAJA VAANI AP – RESPONSIVE UI ENHANCEMENT
+========================================= */
+
+/* Mobile hamburger */
+.mobile-menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 12px;
+  background: rgba(255,255,255,.18);
+  cursor: pointer;
+}
+
+.mobile-menu-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 5px;
+  background: #fff;
+  transition: .25s ease;
+}
+
+.mobile-menu-toggle.is-open span:first-child {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-menu-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-menu-toggle.is-open span:last-child {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Stronger glassmorphism */
+.home-header,
+.home-hero,
+.pie-card,
+.home-area-strip,
+.glass-panel,
+.governance-card,
+.ai-assist-note,
+.ward-budget-note,
+.emergency-grid {
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.25),
+    rgba(255,255,255,.10)
+  );
+  border: 1px solid rgba(255,255,255,.55);
+  backdrop-filter: blur(25px) saturate(145%);
+  -webkit-backdrop-filter: blur(25px) saturate(145%);
+  box-shadow:
+    0 14px 38px rgba(0,0,0,.17),
+    inset 0 1px 0 rgba(255,255,255,.24);
+}
+
+/* Welcome heading clarity */
+.home-hero h1,
+.home-hero-description {
+  color: #fff;
+  text-shadow: 0 3px 13px rgba(0,0,0,.65);
+}
+
+.home-hero {
+  background: linear-gradient(
+    120deg,
+    rgba(10,28,49,.43),
+    rgba(255,255,255,.15)
+  );
+}
+
+/* MAX & X AI logo */
+.max-x-logo {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(30px, 3vw, 43px) !important;
+  letter-spacing: 2px !important;
+  animation: maxXFloat 4s ease-in-out infinite;
+  text-shadow: 0 0 20px rgba(255,255,255,.3);
+}
+
+.max-x-logo span {
+  color: #f2c879;
+}
+
+.max-x-caption {
+  margin: 2px 0 0;
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+@keyframes maxXFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1deg);
+  }
+}
+
+/* Map shortcut polish */
+.map-service-option {
+  background: linear-gradient(
+    110deg,
+    rgba(255,255,255,.25),
+    rgba(255,255,255,.10)
+  );
+  border-color: rgba(255,255,255,.65);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
+}
+
+.map-service-option:hover,
+.map-service-option.selected {
+  background: rgba(255,255,255,.34);
+  border-color: #f1d49d;
+  transform: translateY(-2px);
+}
+
+/* Floating map and vehicle visual elements */
+.map-pin,
+.map-service-icon {
+  animation: homeFloat 4s ease-in-out infinite;
+}
+
+/* Vertical helpline cards */
+.emergency-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.emergency-contact {
+  width: 100%;
+  min-height: 53px;
+  box-sizing: border-box;
+  flex-direction: row;
+  align-items: center;
+  padding: 13px 17px;
+  border-left: 4px solid #e9a34b;
+  background: linear-gradient(
+    100deg,
+    rgba(255,153,51,.25),
+    rgba(255,255,255,.17),
+    rgba(19,136,8,.20)
+  );
+}
+
+.emergency-contact:nth-child(3n + 2) {
+  border-left-color: #fff;
+}
+
+.emergency-contact:nth-child(3n) {
+  border-left-color: #58bd7b;
+}
+
+.emergency-contact span {
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.emergency-contact strong {
+  color: #fff;
+  font-size: 15px;
+  text-shadow: 0 1px 6px rgba(0,0,0,.4);
+}
+
+/* Governance cards – visible glass + tricolour accent */
+.governance-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255,255,255,.20);
+  border: 1px solid rgba(255,255,255,.68);
+}
+
+.governance-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    #ff9933 0 33.33%,
+    #fff 33.33% 66.66%,
+    #138808 66.66%
+  );
+}
+
+.governance-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,.29);
+  box-shadow: 0 18px 35px rgba(0,0,0,.2);
+}
+
+/* Complaints actions */
+.complaints-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.complaints-ai-button {
+  padding: 12px 18px;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 30px;
+  background: rgba(255,255,255,.20);
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.complaints-ai-button:hover {
+  transform: translateY(-3px);
+  background: rgba(255,255,255,.34);
+}
+
+/* Job updates */
+.job-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.job-info-card {
+  padding: 22px;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 18px;
+  background: rgba(255,255,255,.19);
+  backdrop-filter: blur(20px);
+  color: #fff;
+  transition: .25s ease;
+}
+
+.job-info-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,.29);
+}
+
+.job-info-card > span {
+  font-size: 30px;
+}
+
+.job-info-card h3 {
+  color: #fff;
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.job-info-card p {
+  color: rgba(255,255,255,.94);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.job-info-card small {
+  color: #f4d59b;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.job-source-note {
+  margin-top: 18px;
+  padding: 17px;
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 15px;
+  background: rgba(255,255,255,.16);
+  color: #fff;
+}
+
+.job-source-note p {
+  margin-bottom: 0;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* AI assistant glass styling */
+.ai-chat-panel {
+  border: 1px solid rgba(255,255,255,.85);
+  background: rgba(245,249,255,.94);
+  box-shadow: 0 22px 60px rgba(0,0,0,.32);
+}
+
+.floating-ai-button {
+  background: linear-gradient(
+    145deg,
+    #ffb65c,
+    #c28b3c 48%,
+    #315d87
+  );
+}
+
+/* Focus and accessibility */
+.home-dashboard button:focus-visible,
+.home-dashboard a:focus-visible,
+.home-dashboard input:focus-visible {
+  outline: 3px solid #f5d18e;
+  outline-offset: 3px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .job-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile navigation */
+@media (max-width: 760px) {
+  .home-header {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 12px;
+  }
+
+  .home-brand {
+    min-width: 0;
+  }
+
+  .home-brand-logo {
+    width: 42px;
+    height: 42px;
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .home-header-actions {
+    grid-column: 3;
+    grid-row: 1;
+    gap: 5px;
+  }
+
+  .language-switch {
+    display: flex;
+  }
+
+  .language-switch button {
+    padding: 6px 7px;
+    font-size: 9px;
+  }
+
+  .home-logout {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  .home-nav {
+    display: none;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    order: initial;
+    padding: 9px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    overflow: visible;
+    border-top: 1px solid rgba(255,255,255,.25);
+    background: rgba(13,34,55,.30);
+    border-radius: 13px;
+  }
+
+  .home-nav.mobile-menu-open {
+    display: flex;
+    animation: homeFadeUp .25s ease both;
+  }
+
+  .home-nav button {
+    width: 100%;
+    padding: 12px;
+    text-align: left;
+    font-size: 12px;
+    border-radius: 10px;
+  }
+
+  .home-nav button:hover,
+  .home-nav button.active {
+    transform: none;
+    background: rgba(255,255,255,.22);
+  }
+
+  .home-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .emergency-grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .emergency-contact {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 520px) {
+  .home-header {
+    width: calc(100% - 14px);
+    top: 5px;
+  }
+
+  .home-brand-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .home-container {
+    width: calc(100% - 20px);
+  }
+
+  .home-hero {
+    padding: 20px 15px;
+  }
+
+  .home-hero h1 {
+    font-size: clamp(27px, 8vw, 34px);
+  }
+
+  .pie-card {
+    min-height: 190px;
+  }
+
+  .map-embed-wrap {
+    height: 260px;
+  }
+
+  .job-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .complaints-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .complaints-actions button {
+    width: 100%;
+  }
+
+  .ai-chat-panel {
+    height: min(440px, 68vh);
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .max-x-logo,
+  .map-pin,
+  .map-service-icon {
+    animation: none !important;
+  }
+}
+
+/* =========================================
+   PRAJA VAANI AP – RESPONSIVE UI ENHANCEMENT
+========================================= */
+
+/* Mobile hamburger */
+.mobile-menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 12px;
+  background: rgba(255,255,255,.18);
+  cursor: pointer;
+}
+
+.mobile-menu-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 5px;
+  background: #fff;
+  transition: .25s ease;
+}
+
+.mobile-menu-toggle.is-open span:first-child {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-menu-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-menu-toggle.is-open span:last-child {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Stronger glassmorphism */
+.home-header,
+.home-hero,
+.pie-card,
+.home-area-strip,
+.glass-panel,
+.governance-card,
+.ai-assist-note,
+.ward-budget-note,
+.emergency-grid {
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.25),
+    rgba(255,255,255,.10)
+  );
+  border: 1px solid rgba(255,255,255,.55);
+  backdrop-filter: blur(25px) saturate(145%);
+  -webkit-backdrop-filter: blur(25px) saturate(145%);
+  box-shadow:
+    0 14px 38px rgba(0,0,0,.17),
+    inset 0 1px 0 rgba(255,255,255,.24);
+}
+
+/* Welcome heading clarity */
+.home-hero h1,
+.home-hero-description {
+  color: #fff;
+  text-shadow: 0 3px 13px rgba(0,0,0,.65);
+}
+
+.home-hero {
+  background: linear-gradient(
+    120deg,
+    rgba(10,28,49,.43),
+    rgba(255,255,255,.15)
+  );
+}
+
+/* MAX & X AI logo */
+.max-x-logo {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(30px, 3vw, 43px) !important;
+  letter-spacing: 2px !important;
+  animation: maxXFloat 4s ease-in-out infinite;
+  text-shadow: 0 0 20px rgba(255,255,255,.3);
+}
+
+.max-x-logo span {
+  color: #f2c879;
+}
+
+.max-x-caption {
+  margin: 2px 0 0;
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+@keyframes maxXFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1deg);
+  }
+}
+
+/* Map shortcut polish */
+.map-service-option {
+  background: linear-gradient(
+    110deg,
+    rgba(255,255,255,.25),
+    rgba(255,255,255,.10)
+  );
+  border-color: rgba(255,255,255,.65);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
+}
+
+.map-service-option:hover,
+.map-service-option.selected {
+  background: rgba(255,255,255,.34);
+  border-color: #f1d49d;
+  transform: translateY(-2px);
+}
+
+/* Floating map and vehicle visual elements */
+.map-pin,
+.map-service-icon {
+  animation: homeFloat 4s ease-in-out infinite;
+}
+
+/* Vertical helpline cards */
+.emergency-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.emergency-contact {
+  width: 100%;
+  min-height: 53px;
+  box-sizing: border-box;
+  flex-direction: row;
+  align-items: center;
+  padding: 13px 17px;
+  border-left: 4px solid #e9a34b;
+  background: linear-gradient(
+    100deg,
+    rgba(255,153,51,.25),
+    rgba(255,255,255,.17),
+    rgba(19,136,8,.20)
+  );
+}
+
+.emergency-contact:nth-child(3n + 2) {
+  border-left-color: #fff;
+}
+
+.emergency-contact:nth-child(3n) {
+  border-left-color: #58bd7b;
+}
+
+.emergency-contact span {
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.emergency-contact strong {
+  color: #fff;
+  font-size: 15px;
+  text-shadow: 0 1px 6px rgba(0,0,0,.4);
+}
+
+/* Governance cards – visible glass + tricolour accent */
+.governance-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255,255,255,.20);
+  border: 1px solid rgba(255,255,255,.68);
+}
+
+.governance-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    #ff9933 0 33.33%,
+    #fff 33.33% 66.66%,
+    #138808 66.66%
+  );
+}
+
+.governance-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,.29);
+  box-shadow: 0 18px 35px rgba(0,0,0,.2);
+}
+
+/* Complaints actions */
+.complaints-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.complaints-ai-button {
+  padding: 12px 18px;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 30px;
+  background: rgba(255,255,255,.20);
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.complaints-ai-button:hover {
+  transform: translateY(-3px);
+  background: rgba(255,255,255,.34);
+}
+
+/* Job updates */
+.job-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.job-info-card {
+  padding: 22px;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 18px;
+  background: rgba(255,255,255,.19);
+  backdrop-filter: blur(20px);
+  color: #fff;
+  transition: .25s ease;
+}
+
+.job-info-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,.29);
+}
+
+.job-info-card > span {
+  font-size: 30px;
+}
+
+.job-info-card h3 {
+  color: #fff;
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.job-info-card p {
+  color: rgba(255,255,255,.94);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.job-info-card small {
+  color: #f4d59b;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.job-source-note {
+  margin-top: 18px;
+  padding: 17px;
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 15px;
+  background: rgba(255,255,255,.16);
+  color: #fff;
+}
+
+.job-source-note p {
+  margin-bottom: 0;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* AI assistant glass styling */
+.ai-chat-panel {
+  border: 1px solid rgba(255,255,255,.85);
+  background: rgba(245,249,255,.94);
+  box-shadow: 0 22px 60px rgba(0,0,0,.32);
+}
+
+.floating-ai-button {
+  background: linear-gradient(
+    145deg,
+    #ffb65c,
+    #c28b3c 48%,
+    #315d87
+  );
+}
+
+/* Focus and accessibility */
+.home-dashboard button:focus-visible,
+.home-dashboard a:focus-visible,
+.home-dashboard input:focus-visible {
+  outline: 3px solid #f5d18e;
+  outline-offset: 3px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .job-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile navigation */
+@media (max-width: 760px) {
+  .home-header {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 12px;
+  }
+
+  .home-brand {
+    min-width: 0;
+  }
+
+  .home-brand-logo {
+    width: 42px;
+    height: 42px;
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .home-header-actions {
+    grid-column: 3;
+    grid-row: 1;
+    gap: 5px;
+  }
+
+  .language-switch {
+    display: flex;
+  }
+
+  .language-switch button {
+    padding: 6px 7px;
+    font-size: 9px;
+  }
+
+  .home-logout {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  .home-nav {
+    display: none;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    order: initial;
+    padding: 9px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    overflow: visible;
+    border-top: 1px solid rgba(255,255,255,.25);
+    background: rgba(13,34,55,.30);
+    border-radius: 13px;
+  }
+
+  .home-nav.mobile-menu-open {
+    display: flex;
+    animation: homeFadeUp .25s ease both;
+  }
+
+  .home-nav button {
+    width: 100%;
+    padding: 12px;
+    text-align: left;
+    font-size: 12px;
+    border-radius: 10px;
+  }
+
+  .home-nav button:hover,
+  .home-nav button.active {
+    transform: none;
+    background: rgba(255,255,255,.22);
+  }
+
+  .home-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .emergency-grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .emergency-contact {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 520px) {
+  .home-header {
+    width: calc(100% - 14px);
+    top: 5px;
+  }
+
+  .home-brand-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .home-container {
+    width: calc(100% - 20px);
+  }
+
+  .home-hero {
+    padding: 20px 15px;
+  }
+
+  .home-hero h1 {
+    font-size: clamp(27px, 8vw, 34px);
+  }
+
+  .pie-card {
+    min-height: 190px;
+  }
+
+  .map-embed-wrap {
+    height: 260px;
+  }
+
+  .job-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .complaints-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .complaints-actions button {
+    width: 100%;
+  }
+
+  .ai-chat-panel {
+    height: min(440px, 68vh);
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .max-x-logo,
+  .map-pin,
+  .map-service-icon {
+    animation: none !important;
+  }
+}
+
+/* =========================================
+   PRAJA VAANI AP – RESPONSIVE UI ENHANCEMENT
+========================================= */
+
+/* Mobile hamburger */
+.mobile-menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 12px;
+  background: rgba(255,255,255,.18);
+  cursor: pointer;
+}
+
+.mobile-menu-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 5px;
+  background: #fff;
+  transition: .25s ease;
+}
+
+.mobile-menu-toggle.is-open span:first-child {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-menu-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-menu-toggle.is-open span:last-child {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Stronger glassmorphism */
+.home-header,
+.home-hero,
+.pie-card,
+.home-area-strip,
+.glass-panel,
+.governance-card,
+.ai-assist-note,
+.ward-budget-note,
+.emergency-grid {
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.25),
+    rgba(255,255,255,.10)
+  );
+  border: 1px solid rgba(255,255,255,.55);
+  backdrop-filter: blur(25px) saturate(145%);
+  -webkit-backdrop-filter: blur(25px) saturate(145%);
+  box-shadow:
+    0 14px 38px rgba(0,0,0,.17),
+    inset 0 1px 0 rgba(255,255,255,.24);
+}
+
+/* Welcome heading clarity */
+.home-hero h1,
+.home-hero-description {
+  color: #fff;
+  text-shadow: 0 3px 13px rgba(0,0,0,.65);
+}
+
+.home-hero {
+  background: linear-gradient(
+    120deg,
+    rgba(10,28,49,.43),
+    rgba(255,255,255,.15)
+  );
+}
+
+/* MAX & X AI logo */
+.max-x-logo {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(30px, 3vw, 43px) !important;
+  letter-spacing: 2px !important;
+  animation: maxXFloat 4s ease-in-out infinite;
+  text-shadow: 0 0 20px rgba(255,255,255,.3);
+}
+
+.max-x-logo span {
+  color: #f2c879;
+}
+
+.max-x-caption {
+  margin: 2px 0 0;
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+@keyframes maxXFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1deg);
+  }
+}
+
+/* Map shortcut polish */
+.map-service-option {
+  background: linear-gradient(
+    110deg,
+    rgba(255,255,255,.25),
+    rgba(255,255,255,.10)
+  );
+  border-color: rgba(255,255,255,.65);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
+}
+
+.map-service-option:hover,
+.map-service-option.selected {
+  background: rgba(255,255,255,.34);
+  border-color: #f1d49d;
+  transform: translateY(-2px);
+}
+
+/* Floating map and vehicle visual elements */
+.map-pin,
+.map-service-icon {
+  animation: homeFloat 4s ease-in-out infinite;
+}
+
+/* Vertical helpline cards */
+.emergency-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.emergency-contact {
+  width: 100%;
+  min-height: 53px;
+  box-sizing: border-box;
+  flex-direction: row;
+  align-items: center;
+  padding: 13px 17px;
+  border-left: 4px solid #e9a34b;
+  background: linear-gradient(
+    100deg,
+    rgba(255,153,51,.25),
+    rgba(255,255,255,.17),
+    rgba(19,136,8,.20)
+  );
+}
+
+.emergency-contact:nth-child(3n + 2) {
+  border-left-color: #fff;
+}
+
+.emergency-contact:nth-child(3n) {
+  border-left-color: #58bd7b;
+}
+
+.emergency-contact span {
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.emergency-contact strong {
+  color: #fff;
+  font-size: 15px;
+  text-shadow: 0 1px 6px rgba(0,0,0,.4);
+}
+
+/* Governance cards – visible glass + tricolour accent */
+.governance-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255,255,255,.20);
+  border: 1px solid rgba(255,255,255,.68);
+}
+
+.governance-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    #ff9933 0 33.33%,
+    #fff 33.33% 66.66%,
+    #138808 66.66%
+  );
+}
+
+.governance-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,.29);
+  box-shadow: 0 18px 35px rgba(0,0,0,.2);
+}
+
+/* Complaints actions */
+.complaints-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.complaints-ai-button {
+  padding: 12px 18px;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 30px;
+  background: rgba(255,255,255,.20);
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.complaints-ai-button:hover {
+  transform: translateY(-3px);
+  background: rgba(255,255,255,.34);
+}
+
+/* Job updates */
+.job-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.job-info-card {
+  padding: 22px;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 18px;
+  background: rgba(255,255,255,.19);
+  backdrop-filter: blur(20px);
+  color: #fff;
+  transition: .25s ease;
+}
+
+.job-info-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,.29);
+}
+
+.job-info-card > span {
+  font-size: 30px;
+}
+
+.job-info-card h3 {
+  color: #fff;
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.job-info-card p {
+  color: rgba(255,255,255,.94);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.job-info-card small {
+  color: #f4d59b;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.job-source-note {
+  margin-top: 18px;
+  padding: 17px;
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 15px;
+  background: rgba(255,255,255,.16);
+  color: #fff;
+}
+
+.job-source-note p {
+  margin-bottom: 0;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* AI assistant glass styling */
+.ai-chat-panel {
+  border: 1px solid rgba(255,255,255,.85);
+  background: rgba(245,249,255,.94);
+  box-shadow: 0 22px 60px rgba(0,0,0,.32);
+}
+
+.floating-ai-button {
+  background: linear-gradient(
+    145deg,
+    #ffb65c,
+    #c28b3c 48%,
+    #315d87
+  );
+}
+
+/* Focus and accessibility */
+.home-dashboard button:focus-visible,
+.home-dashboard a:focus-visible,
+.home-dashboard input:focus-visible {
+  outline: 3px solid #f5d18e;
+  outline-offset: 3px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .job-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile navigation */
+@media (max-width: 760px) {
+  .home-header {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 12px;
+  }
+
+  .home-brand {
+    min-width: 0;
+  }
+
+  .home-brand-logo {
+    width: 42px;
+    height: 42px;
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .home-header-actions {
+    grid-column: 3;
+    grid-row: 1;
+    gap: 5px;
+  }
+
+  .language-switch {
+    display: flex;
+  }
+
+  .language-switch button {
+    padding: 6px 7px;
+    font-size: 9px;
+  }
+
+  .home-logout {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  .home-nav {
+    display: none;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    order: initial;
+    padding: 9px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    overflow: visible;
+    border-top: 1px solid rgba(255,255,255,.25);
+    background: rgba(13,34,55,.30);
+    border-radius: 13px;
+  }
+
+  .home-nav.mobile-menu-open {
+    display: flex;
+    animation: homeFadeUp .25s ease both;
+  }
+
+  .home-nav button {
+    width: 100%;
+    padding: 12px;
+    text-align: left;
+    font-size: 12px;
+    border-radius: 10px;
+  }
+
+  .home-nav button:hover,
+  .home-nav button.active {
+    transform: none;
+    background: rgba(255,255,255,.22);
+  }
+
+  .home-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .emergency-grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .emergency-contact {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 520px) {
+  .home-header {
+    width: calc(100% - 14px);
+    top: 5px;
+  }
+
+  .home-brand-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .home-container {
+    width: calc(100% - 20px);
+  }
+
+  .home-hero {
+    padding: 20px 15px;
+  }
+
+  .home-hero h1 {
+    font-size: clamp(27px, 8vw, 34px);
+  }
+
+  .pie-card {
+    min-height: 190px;
+  }
+
+  .map-embed-wrap {
+    height: 260px;
+  }
+
+  .job-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .complaints-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .complaints-actions button {
+    width: 100%;
+  }
+
+  .ai-chat-panel {
+    height: min(440px, 68vh);
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .max-x-logo,
+  .map-pin,
+  .map-service-icon {
+    animation: none !important;
+  }
+}
+
+/* =========================================
+   PRAJA VAANI AP – RESPONSIVE UI ENHANCEMENT
+========================================= */
+
+/* Mobile hamburger */
+.mobile-menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 12px;
+  background: rgba(255,255,255,.18);
+  cursor: pointer;
+}
+
+.mobile-menu-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 5px;
+  background: #fff;
+  transition: .25s ease;
+}
+
+.mobile-menu-toggle.is-open span:first-child {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-menu-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-menu-toggle.is-open span:last-child {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Stronger glassmorphism */
+.home-header,
+.home-hero,
+.pie-card,
+.home-area-strip,
+.glass-panel,
+.governance-card,
+.ai-assist-note,
+.ward-budget-note,
+.emergency-grid {
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.25),
+    rgba(255,255,255,.10)
+  );
+  border: 1px solid rgba(255,255,255,.55);
+  backdrop-filter: blur(25px) saturate(145%);
+  -webkit-backdrop-filter: blur(25px) saturate(145%);
+  box-shadow:
+    0 14px 38px rgba(0,0,0,.17),
+    inset 0 1px 0 rgba(255,255,255,.24);
+}
+
+/* Welcome heading clarity */
+.home-hero h1,
+.home-hero-description {
+  color: #fff;
+  text-shadow: 0 3px 13px rgba(0,0,0,.65);
+}
+
+.home-hero {
+  background: linear-gradient(
+    120deg,
+    rgba(10,28,49,.43),
+    rgba(255,255,255,.15)
+  );
+}
+
+/* MAX & X AI logo */
+.max-x-logo {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(30px, 3vw, 43px) !important;
+  letter-spacing: 2px !important;
+  animation: maxXFloat 4s ease-in-out infinite;
+  text-shadow: 0 0 20px rgba(255,255,255,.3);
+}
+
+.max-x-logo span {
+  color: #f2c879;
+}
+
+.max-x-caption {
+  margin: 2px 0 0;
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+@keyframes maxXFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1deg);
+  }
+}
+
+/* Map shortcut polish */
+.map-service-option {
+  background: linear-gradient(
+    110deg,
+    rgba(255,255,255,.25),
+    rgba(255,255,255,.10)
+  );
+  border-color: rgba(255,255,255,.65);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
+}
+
+.map-service-option:hover,
+.map-service-option.selected {
+  background: rgba(255,255,255,.34);
+  border-color: #f1d49d;
+  transform: translateY(-2px);
+}
+
+/* Floating map and vehicle visual elements */
+.map-pin,
+.map-service-icon {
+  animation: homeFloat 4s ease-in-out infinite;
+}
+
+/* Vertical helpline cards */
+.emergency-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.emergency-contact {
+  width: 100%;
+  min-height: 53px;
+  box-sizing: border-box;
+  flex-direction: row;
+  align-items: center;
+  padding: 13px 17px;
+  border-left: 4px solid #e9a34b;
+  background: linear-gradient(
+    100deg,
+    rgba(255,153,51,.25),
+    rgba(255,255,255,.17),
+    rgba(19,136,8,.20)
+  );
+}
+
+.emergency-contact:nth-child(3n + 2) {
+  border-left-color: #fff;
+}
+
+.emergency-contact:nth-child(3n) {
+  border-left-color: #58bd7b;
+}
+
+.emergency-contact span {
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.emergency-contact strong {
+  color: #fff;
+  font-size: 15px;
+  text-shadow: 0 1px 6px rgba(0,0,0,.4);
+}
+
+/* Governance cards – visible glass + tricolour accent */
+.governance-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255,255,255,.20);
+  border: 1px solid rgba(255,255,255,.68);
+}
+
+.governance-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    #ff9933 0 33.33%,
+    #fff 33.33% 66.66%,
+    #138808 66.66%
+  );
+}
+
+.governance-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,.29);
+  box-shadow: 0 18px 35px rgba(0,0,0,.2);
+}
+
+/* Complaints actions */
+.complaints-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.complaints-ai-button {
+  padding: 12px 18px;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 30px;
+  background: rgba(255,255,255,.20);
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.complaints-ai-button:hover {
+  transform: translateY(-3px);
+  background: rgba(255,255,255,.34);
+}
+
+/* Job updates */
+.job-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.job-info-card {
+  padding: 22px;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 18px;
+  background: rgba(255,255,255,.19);
+  backdrop-filter: blur(20px);
+  color: #fff;
+  transition: .25s ease;
+}
+
+.job-info-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,.29);
+}
+
+.job-info-card > span {
+  font-size: 30px;
+}
+
+.job-info-card h3 {
+  color: #fff;
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.job-info-card p {
+  color: rgba(255,255,255,.94);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.job-info-card small {
+  color: #f4d59b;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.job-source-note {
+  margin-top: 18px;
+  padding: 17px;
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 15px;
+  background: rgba(255,255,255,.16);
+  color: #fff;
+}
+
+.job-source-note p {
+  margin-bottom: 0;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* AI assistant glass styling */
+.ai-chat-panel {
+  border: 1px solid rgba(255,255,255,.85);
+  background: rgba(245,249,255,.94);
+  box-shadow: 0 22px 60px rgba(0,0,0,.32);
+}
+
+.floating-ai-button {
+  background: linear-gradient(
+    145deg,
+    #ffb65c,
+    #c28b3c 48%,
+    #315d87
+  );
+}
+
+/* Focus and accessibility */
+.home-dashboard button:focus-visible,
+.home-dashboard a:focus-visible,
+.home-dashboard input:focus-visible {
+  outline: 3px solid #f5d18e;
+  outline-offset: 3px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .job-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile navigation */
+@media (max-width: 760px) {
+  .home-header {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 12px;
+  }
+
+  .home-brand {
+    min-width: 0;
+  }
+
+  .home-brand-logo {
+    width: 42px;
+    height: 42px;
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .home-header-actions {
+    grid-column: 3;
+    grid-row: 1;
+    gap: 5px;
+  }
+
+  .language-switch {
+    display: flex;
+  }
+
+  .language-switch button {
+    padding: 6px 7px;
+    font-size: 9px;
+  }
+
+  .home-logout {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  .home-nav {
+    display: none;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    order: initial;
+    padding: 9px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    overflow: visible;
+    border-top: 1px solid rgba(255,255,255,.25);
+    background: rgba(13,34,55,.30);
+    border-radius: 13px;
+  }
+
+  .home-nav.mobile-menu-open {
+    display: flex;
+    animation: homeFadeUp .25s ease both;
+  }
+
+  .home-nav button {
+    width: 100%;
+    padding: 12px;
+    text-align: left;
+    font-size: 12px;
+    border-radius: 10px;
+  }
+
+  .home-nav button:hover,
+  .home-nav button.active {
+    transform: none;
+    background: rgba(255,255,255,.22);
+  }
+
+  .home-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .emergency-grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .emergency-contact {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 520px) {
+  .home-header {
+    width: calc(100% - 14px);
+    top: 5px;
+  }
+
+  .home-brand-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .home-container {
+    width: calc(100% - 20px);
+  }
+
+  .home-hero {
+    padding: 20px 15px;
+  }
+
+  .home-hero h1 {
+    font-size: clamp(27px, 8vw, 34px);
+  }
+
+  .pie-card {
+    min-height: 190px;
+  }
+
+  .map-embed-wrap {
+    height: 260px;
+  }
+
+  .job-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .complaints-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .complaints-actions button {
+    width: 100%;
+  }
+
+  .ai-chat-panel {
+    height: min(440px, 68vh);
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .max-x-logo,
+  .map-pin,
+  .map-service-icon {
+    animation: none !important;
+  }
+}
+
+/* =========================================
+   PRAJA VAANI AP – RESPONSIVE UI ENHANCEMENT
+========================================= */
+
+/* Mobile hamburger */
+.mobile-menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 12px;
+  background: rgba(255,255,255,.18);
+  cursor: pointer;
+}
+
+.mobile-menu-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 5px;
+  background: #fff;
+  transition: .25s ease;
+}
+
+.mobile-menu-toggle.is-open span:first-child {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-menu-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-menu-toggle.is-open span:last-child {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Stronger glassmorphism */
+.home-header,
+.home-hero,
+.pie-card,
+.home-area-strip,
+.glass-panel,
+.governance-card,
+.ai-assist-note,
+.ward-budget-note,
+.emergency-grid {
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.25),
+    rgba(255,255,255,.10)
+  );
+  border: 1px solid rgba(255,255,255,.55);
+  backdrop-filter: blur(25px) saturate(145%);
+  -webkit-backdrop-filter: blur(25px) saturate(145%);
+  box-shadow:
+    0 14px 38px rgba(0,0,0,.17),
+    inset 0 1px 0 rgba(255,255,255,.24);
+}
+
+/* Welcome heading clarity */
+.home-hero h1,
+.home-hero-description {
+  color: #fff;
+  text-shadow: 0 3px 13px rgba(0,0,0,.65);
+}
+
+.home-hero {
+  background: linear-gradient(
+    120deg,
+    rgba(10,28,49,.43),
+    rgba(255,255,255,.15)
+  );
+}
+
+/* MAX & X AI logo */
+.max-x-logo {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(30px, 3vw, 43px) !important;
+  letter-spacing: 2px !important;
+  animation: maxXFloat 4s ease-in-out infinite;
+  text-shadow: 0 0 20px rgba(255,255,255,.3);
+}
+
+.max-x-logo span {
+  color: #f2c879;
+}
+
+.max-x-caption {
+  margin: 2px 0 0;
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+@keyframes maxXFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1deg);
+  }
+}
+
+/* Map shortcut polish */
+.map-service-option {
+  background: linear-gradient(
+    110deg,
+    rgba(255,255,255,.25),
+    rgba(255,255,255,.10)
+  );
+  border-color: rgba(255,255,255,.65);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
+}
+
+.map-service-option:hover,
+.map-service-option.selected {
+  background: rgba(255,255,255,.34);
+  border-color: #f1d49d;
+  transform: translateY(-2px);
+}
+
+/* Floating map and vehicle visual elements */
+.map-pin,
+.map-service-icon {
+  animation: homeFloat 4s ease-in-out infinite;
+}
+
+/* Vertical helpline cards */
+.emergency-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.emergency-contact {
+  width: 100%;
+  min-height: 53px;
+  box-sizing: border-box;
+  flex-direction: row;
+  align-items: center;
+  padding: 13px 17px;
+  border-left: 4px solid #e9a34b;
+  background: linear-gradient(
+    100deg,
+    rgba(255,153,51,.25),
+    rgba(255,255,255,.17),
+    rgba(19,136,8,.20)
+  );
+}
+
+.emergency-contact:nth-child(3n + 2) {
+  border-left-color: #fff;
+}
+
+.emergency-contact:nth-child(3n) {
+  border-left-color: #58bd7b;
+}
+
+.emergency-contact span {
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.emergency-contact strong {
+  color: #fff;
+  font-size: 15px;
+  text-shadow: 0 1px 6px rgba(0,0,0,.4);
+}
+
+/* Governance cards – visible glass + tricolour accent */
+.governance-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255,255,255,.20);
+  border: 1px solid rgba(255,255,255,.68);
+}
+
+.governance-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    #ff9933 0 33.33%,
+    #fff 33.33% 66.66%,
+    #138808 66.66%
+  );
+}
+
+.governance-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,.29);
+  box-shadow: 0 18px 35px rgba(0,0,0,.2);
+}
+
+/* Complaints actions */
+.complaints-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.complaints-ai-button {
+  padding: 12px 18px;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 30px;
+  background: rgba(255,255,255,.20);
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.complaints-ai-button:hover {
+  transform: translateY(-3px);
+  background: rgba(255,255,255,.34);
+}
+
+/* Job updates */
+.job-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.job-info-card {
+  padding: 22px;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 18px;
+  background: rgba(255,255,255,.19);
+  backdrop-filter: blur(20px);
+  color: #fff;
+  transition: .25s ease;
+}
+
+.job-info-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,.29);
+}
+
+.job-info-card > span {
+  font-size: 30px;
+}
+
+.job-info-card h3 {
+  color: #fff;
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.job-info-card p {
+  color: rgba(255,255,255,.94);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.job-info-card small {
+  color: #f4d59b;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.job-source-note {
+  margin-top: 18px;
+  padding: 17px;
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 15px;
+  background: rgba(255,255,255,.16);
+  color: #fff;
+}
+
+.job-source-note p {
+  margin-bottom: 0;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* AI assistant glass styling */
+.ai-chat-panel {
+  border: 1px solid rgba(255,255,255,.85);
+  background: rgba(245,249,255,.94);
+  box-shadow: 0 22px 60px rgba(0,0,0,.32);
+}
+
+.floating-ai-button {
+  background: linear-gradient(
+    145deg,
+    #ffb65c,
+    #c28b3c 48%,
+    #315d87
+  );
+}
+
+/* Focus and accessibility */
+.home-dashboard button:focus-visible,
+.home-dashboard a:focus-visible,
+.home-dashboard input:focus-visible {
+  outline: 3px solid #f5d18e;
+  outline-offset: 3px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .job-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile navigation */
+@media (max-width: 760px) {
+  .home-header {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 12px;
+  }
+
+  .home-brand {
+    min-width: 0;
+  }
+
+  .home-brand-logo {
+    width: 42px;
+    height: 42px;
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .home-header-actions {
+    grid-column: 3;
+    grid-row: 1;
+    gap: 5px;
+  }
+
+  .language-switch {
+    display: flex;
+  }
+
+  .language-switch button {
+    padding: 6px 7px;
+    font-size: 9px;
+  }
+
+  .home-logout {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  .home-nav {
+    display: none;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    order: initial;
+    padding: 9px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    overflow: visible;
+    border-top: 1px solid rgba(255,255,255,.25);
+    background: rgba(13,34,55,.30);
+    border-radius: 13px;
+  }
+
+  .home-nav.mobile-menu-open {
+    display: flex;
+    animation: homeFadeUp .25s ease both;
+  }
+
+  .home-nav button {
+    width: 100%;
+    padding: 12px;
+    text-align: left;
+    font-size: 12px;
+    border-radius: 10px;
+  }
+
+  .home-nav button:hover,
+  .home-nav button.active {
+    transform: none;
+    background: rgba(255,255,255,.22);
+  }
+
+  .home-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .emergency-grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .emergency-contact {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 520px) {
+  .home-header {
+    width: calc(100% - 14px);
+    top: 5px;
+  }
+
+  .home-brand-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .home-container {
+    width: calc(100% - 20px);
+  }
+
+  .home-hero {
+    padding: 20px 15px;
+  }
+
+  .home-hero h1 {
+    font-size: clamp(27px, 8vw, 34px);
+  }
+
+  .pie-card {
+    min-height: 190px;
+  }
+
+  .map-embed-wrap {
+    height: 260px;
+  }
+
+  .job-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .complaints-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .complaints-actions button {
+    width: 100%;
+  }
+
+  .ai-chat-panel {
+    height: min(440px, 68vh);
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .max-x-logo,
+  .map-pin,
+  .map-service-icon {
+    animation: none !important;
+  }
+}
