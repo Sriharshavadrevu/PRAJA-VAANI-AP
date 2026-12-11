@@ -15,6 +15,46 @@
   position: relative;
   isolation: isolate;
 }
+
+/* PRAJA VAANI AP - HOME VIDEO BACKGROUND */
+
+.home-dashboard {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background: transparent !important;
+}
+
+.home-background-slideshow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: #142b43;
+}
+
+.home-background-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.home-background-slideshow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 25, 45, 0.45);
+  pointer-events: none;
+}
+/* HOME DASHBOARD VIDEO BACKGROUND */
+
 .home-background-slideshow {
   position: fixed;
   inset: 0;
@@ -23,19 +63,22 @@
   pointer-events: none;
   background: #142b43;
 }
-.home-background-image {
+
+.home-background-video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0;
-  transform: scale(1.04);
-  transition: opacity 1.5s ease-in-out, transform 7s ease;
+  object-position: center;
 }
-.home-background-image.active {
-  opacity: 1;
-  transform: scale(1);
+
+/* Dark overlay for readable dashboard content */
+.home-background-slideshow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 25, 45, 0.45);
 }
 .home-dashboard::after {
   content: '';
@@ -5413,6 +5456,2024 @@ body {
 
 /* Keep dashboard content above background */
 .home-dashboard > :not(.home-background-slideshow) {
+  position: relative;
+  z-index: 1;
+}
+.home-background-slideshow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.home-background-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Dashboard content video paina undali */
+.home-dashboard {
+  position: relative;
+  isolation: isolate;
+}
+
+.home-dashboard > *:not(.home-background-slideshow) {
+  position: relative;
+  z-index: 1;
+}
+
+.home-dashboard {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: transparent !important;
+}
+
+/* Fixed video background */
+.home-background-video {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+  background: #071426;
+}
+
+.home-background-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Dark glass overlay */
+.home-background-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(3, 12, 28, 0.78),
+      rgba(5, 25, 48, 0.66),
+      rgba(0, 15, 35, 0.82)
+    );
+}
+
+/* Keep dashboard content above the video */
+.home-header,
+.home-container,
+.floating-ai-assistant,
+.home-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Make glass panels translucent */
+.glass-panel {
+  background: rgba(9, 25, 48, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Mobile video behaviour */
+@media (max-width: 768px) {
+  .home-background-video video {
+    object-position: center;
+  }
+}
+
+/* ==========================================
+   PRAJA VAANI AP - FINAL DASHBOARD FIXES
+   ========================================== */
+
+/* 1. Prevent horizontal overflow */
+html,
+body {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+.home-dashboard {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: transparent !important;
+  box-sizing: border-box;
+}
+
+.home-dashboard *,
+.home-dashboard *::before,
+.home-dashboard *::after {
+  box-sizing: border-box;
+}
+
+/* 2. Background video wrapper - scrolls with page */
+.home-dashboard .home-background-video {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: auto !important;
+  left: 0 !important;
+
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100%;
+
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+  filter: saturate(1.08) contrast(1.06);
+}
+
+/* 3. Preserve video aspect ratio */
+.home-dashboard .home-background-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center top;
+}
+
+/* 4. Remove old fixed background slideshow */
+.home-dashboard .home-background-slideshow {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* 5. Overlay should scroll with dashboard */
+.home-dashboard::after {
+  position: absolute !important;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* 6. Keep dashboard content above background */
+.home-dashboard > *:not(.home-background-video):not(.home-background-slideshow) {
+  position: relative;
+  z-index: 1;
+}
+
+/* 7. Website name visibility */
+.home-dashboard .home-brand-name,
+.home-dashboard .home-brand strong,
+.home-dashboard .home-brand-name strong {
+  color: #f2fbff !important;
+  text-shadow: 0 0 12px rgba(99, 234, 255, 0.35);
+  font-weight: 800;
+}
+
+/* Tagline visibility */
+.home-dashboard .home-brand-tagline,
+.home-dashboard .home-brand small {
+  color: #bdeeff !important;
+}
+
+/* 8. Logo visibility */
+.home-dashboard .home-brand-logo {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  color: #ffffff !important;
+  background: linear-gradient(
+    145deg,
+    rgba(25, 133, 177, 0.85),
+    rgba(8, 39, 76, 0.95)
+  );
+  border: 1px solid rgba(126, 225, 255, 0.75);
+  border-radius: 13px;
+  box-shadow: 0 0 18px rgba(68, 204, 255, 0.25);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* 9. Prevent content sections from expanding screen */
+.home-header,
+.home-container,
+.home-footer {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.home-container > *,
+.home-hero > *,
+.glass-panel > * {
+  min-width: 0;
+}
+
+/* 10. Mobile video and layout */
+@media (max-width: 760px) {
+  .home-dashboard .home-background-video video {
+    object-fit: contain;
+    object-position: center top;
+  }
+
+  .home-container {
+    width: calc(100% - 20px);
+  }
+
+  .home-header {
+    max-width: calc(100% - 14px);
+  }
+}
+
+/* FIXED FLOATING PRAJA AI ASSISTANT */
+
+.pie-floating-trigger {
+  position: fixed !important;
+  right: 28px !important;
+  bottom: 28px !important;
+  z-index: 99999 !important;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: radial-gradient(circle at 30% 25%, #59e8ff, #0875ad 65%, #063c68);
+  border: 1px solid rgba(140, 235, 255, .9);
+  color: white;
+  box-shadow: 0 0 25px rgba(35, 190, 255, .4),
+              0 0 55px rgba(35, 190, 255, .18);
+  transition: .3s ease;
+}
+
+.pie-floating-trigger:hover {
+  transform: translateY(-5px) scale(1.06);
+  box-shadow: 0 0 30px rgba(35, 190, 255, .7);
+}
+
+/* CHAT WINDOW STAYS BESIDE THE PAGE */
+
+.pie-chat-window {
+  position: fixed !important;
+  right: 28px !important;
+  bottom: 120px !important;
+  z-index: 99998 !important;
+  width: min(390px, calc(100vw - 32px));
+  max-height: min(560px, 75vh);
+  overflow-y: auto;
+}
+
+/* FUTURISTIC TRICOLOUR HOVER EFFECT */
+
+:root {
+  --pie-tricolour: linear-gradient(
+    110deg,
+    #ff9933,
+    #ffffff,
+    #138808,
+    #ff9933
+  );
+}
+
+:is(
+  .card,
+  .feature-card,
+  .stat-card,
+  .complaint-card,
+  .info-card,
+  .dashboard-card,
+  .governance-card,
+  .update-card,
+  .job-card,
+  .service-card
+) {
+  position: relative;
+  isolation: isolate;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+:is(
+  .card,
+  .feature-card,
+  .stat-card,
+  .complaint-card,
+  .info-card,
+  .dashboard-card,
+  .governance-card,
+  .update-card,
+  .job-card,
+  .service-card
+)::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: var(--pie-tricolour);
+  background-size: 250% 100%;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity .3s ease;
+  animation: pie-tricolour-flow 3s linear infinite;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+:is(
+  .card,
+  .feature-card,
+  .stat-card,
+  .complaint-card,
+  .info-card,
+  .dashboard-card,
+  .governance-card,
+  .update-card,
+  .job-card,
+  .service-card
+):hover::after {
+  opacity: 1;
+}
+
+:is(
+  .card,
+  .feature-card,
+  .stat-card,
+  .complaint-card,
+  .info-card,
+  .dashboard-card,
+  .governance-card,
+  .update-card,
+  .job-card,
+  .service-card
+):hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 22px rgba(40, 190, 220, .16);
+}
+
+@keyframes pie-tricolour-flow {
+  from { background-position: 0% 50%; }
+  to { background-position: 250% 50%; }
+}
+
+@media (max-width: 600px) {
+  .pie-floating-trigger {
+    width: 62px;
+    height: 62px;
+    right: 18px !important;
+    bottom: 18px !important;
+  }
+
+  .pie-chat-window {
+    right: 12px !important;
+    bottom: 92px !important;
+    width: calc(100vw - 24px);
+  }
+}
+
+/* WATSONX PIE FUTURISTIC BRANDING */
+
+.watsonx-pie-card {
+  position: relative;
+  overflow: hidden;
+  padding: 30px;
+  border-radius: 28px;
+  background: linear-gradient(
+    125deg,
+    rgba(5, 35, 59, .96),
+    rgba(8, 65, 91, .92),
+    rgba(5, 30, 53, .96)
+  );
+  border: 1px solid rgba(75, 211, 255, .5);
+  box-shadow:
+    0 0 25px rgba(0, 190, 255, .12),
+    inset 0 0 25px rgba(0, 190, 255, .06);
+  transition: .35s ease;
+}
+
+.watsonx-pie-card::before {
+  content: "";
+  position: absolute;
+  inset: -100%;
+  background: linear-gradient(
+    120deg,
+    transparent 40%,
+    rgba(75, 211, 255, .12),
+    transparent 60%
+  );
+  animation: watsonx-scan 6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes watsonx-scan {
+  from { transform: translateX(-30%) rotate(20deg); }
+  to { transform: translateX(30%) rotate(20deg); }
+}
+
+.watsonx-pie-card:hover {
+  transform: translateY(-4px);
+  border-color: #63e4ff;
+  box-shadow: 0 0 35px rgba(0, 190, 255, .3);
+}
+
+.watsonx-pie-content {
+  position: relative;
+  z-index: 1;
+}
+
+.watsonx-eyebrow {
+  display: block;
+  color: #69e3ff;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.watsonx-title {
+  color: #f4fbff;
+  font-size: clamp(27px, 4vw, 38px);
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin: 0;
+  text-shadow: 0 0 18px rgba(55, 208, 255, .35);
+}
+
+.watsonx-title span {
+  color: #55dcff;
+}
+
+.watsonx-subtitle {
+  color: #b9eaff;
+  font-size: 14px;
+  margin: 7px 0 22px;
+  letter-spacing: .5px;
+}
+
+.watsonx-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 15px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .055);
+  border: 1px solid rgba(108, 219, 255, .2);
+}
+
+.watsonx-logo {
+  width: 52px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.watsonx-brand strong {
+  display: block;
+  color: #f0fbff;
+  font-size: 15px;
+}
+
+.watsonx-brand small {
+  display: block;
+  color: #70dfff;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.watsonx-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  color: #8ddfff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.watsonx-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #54e8b0;
+  box-shadow: 0 0 12px #54e8b0;
+}
+
+/* FLOATING AI BUTTON */
+
+.pie-floating-trigger {
+  position: fixed !important;
+  right: 25px !important;
+  bottom: 25px !important;
+  z-index: 99999 !important;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #59e8ff, #0875ad 65%, #063c68);
+  border: 1px solid #9beeff;
+  color: white;
+  box-shadow: 0 0 28px rgba(35, 190, 255, .5);
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.pie-floating-trigger:hover {
+  transform: translateY(-5px) scale(1.06);
+  box-shadow: 0 0 38px rgba(35, 190, 255, .8);
+}
+
+/* FLOATING CHAT WINDOW */
+
+.pie-chat-window {
+  position: fixed !important;
+  right: 25px !important;
+  bottom: 112px !important;
+  z-index: 99998 !important;
+  width: min(390px, calc(100vw - 30px));
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
+@media (max-width: 600px) {
+  .watsonx-pie-card {
+    padding: 22px;
+  }
+
+  .pie-floating-trigger {
+    width: 62px;
+    height: 62px;
+    right: 17px !important;
+    bottom: 17px !important;
+  }
+
+  .pie-chat-window {
+    right: 12px !important;
+    bottom: 92px !important;
+  }
+}
+/* WATSONX PIE floating chat popup — append to the end of HomeDashboard.css */
+.floating-ai-assistant {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  pointer-events: none;
+}
+
+.floating-ai-assistant .floating-ai-button {
+  pointer-events: auto;
+  width: 66px;
+  height: 66px;
+  border: 2px solid rgba(255,255,255,.9);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  color: #fff;
+  background: linear-gradient(145deg, #1478bd, #073d72);
+  box-shadow: 0 10px 30px rgba(0,75,130,.32), 0 0 0 5px rgba(32,153,210,.12);
+  cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.floating-ai-assistant .floating-ai-button:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 14px 34px rgba(0,75,130,.4), 0 0 0 7px rgba(32,153,210,.17);
+}
+.floating-ai-assistant .floating-ai-button span { font-size: 25px; line-height: 1; }
+.floating-ai-assistant .floating-ai-button small {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.floating-ai-assistant .ai-chat-panel {
+  pointer-events: auto;
+  width: min(390px, calc(100vw - 32px));
+  height: min(560px, calc(100dvh - 125px));
+  min-height: 330px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 22px;
+  background: rgba(250,253,255,.97);
+  box-shadow: 0 20px 65px rgba(8,48,78,.25);
+  backdrop-filter: blur(18px);
+  animation: pieChatAppear .22s ease-out;
+}
+.floating-ai-assistant .ai-chat-panel > header {
+  flex: 0 0 auto;
+  min-height: 76px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #fff;
+  background: linear-gradient(115deg, #07528a, #1289bd);
+}
+.floating-ai-assistant .ai-chat-panel > header div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.floating-ai-assistant .ai-chat-panel > header strong {
+  font-size: 16px;
+  letter-spacing: .8px;
+}
+.floating-ai-assistant .ai-chat-panel > header small {
+  font-size: 11px;
+  opacity: .9;
+}
+.floating-ai-assistant .ai-chat-panel > header button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(255,255,255,.13);
+  font-size: 23px;
+  line-height: 1;
+  cursor: pointer;
+}
+.floating-ai-assistant .ai-chat-messages {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #f6fbff, #fff 75%);
+}
+.floating-ai-assistant .ai-chat-message {
+  max-width: 88%;
+  padding: 11px 13px;
+  border-radius: 15px;
+  color: #23394b;
+  background: #eaf3f9;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.floating-ai-assistant .ai-chat-message.user {
+  align-self: flex-end;
+  color: #fff;
+  background: #117bb0;
+  border-bottom-right-radius: 5px;
+}
+.floating-ai-assistant .ai-chat-message.assistant {
+  align-self: flex-start;
+  border-bottom-left-radius: 5px;
+}
+.floating-ai-assistant .ai-chat-compose {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid #e5edf3;
+  background: #fff;
+}
+.floating-ai-assistant .ai-chat-compose input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 42px;
+  padding: 0 13px;
+  border: 1px solid #d7e4ed;
+  border-radius: 22px;
+  outline: none;
+  color: #18364d;
+  background: #f8fbfd;
+  font: inherit;
+  font-size: 13px;
+}
+.floating-ai-assistant .ai-chat-compose input:focus {
+  border-color: #1689bd;
+  box-shadow: 0 0 0 3px rgba(22,137,189,.12);
+}
+.floating-ai-assistant .ai-chat-compose button {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: #087db4;
+  cursor: pointer;
+  font-size: 17px;
+}
+.floating-ai-assistant .ai-chat-disclaimer {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0 12px 10px;
+  color: #718494;
+  background: #fff;
+  text-align: center;
+  font-size: 10px;
+}
+
+@keyframes pieChatAppear {
+  from { opacity: 0; transform: translateY(10px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 600px) {
+  .floating-ai-assistant { right: 14px; bottom: 14px; gap: 10px; }
+  .floating-ai-assistant .floating-ai-button { width: 58px; height: 58px; }
+  .floating-ai-assistant .ai-chat-panel {
+    width: calc(100vw - 28px);
+    height: min(540px, calc(100dvh - 100px));
+    min-height: 300px;
+    border-radius: 18px;
+  }
+}
+/* PRAJA VAANI AP — visual-only glass + tricolour interaction layer
+   Append this file at the VERY END of HomeDashboard.css.
+   No JSX, text, font-family, content, or page structure changes.
+*/
+
+/* Richer glass surfaces while retaining the existing dimensions and typography. */
+.glass-panel,
+.home-section,
+.home-hero,
+.home-area-strip,
+.watsonx-pie-card,
+.governance-card,
+.job-info-card,
+.complaint-record,
+.map-panel,
+.map-services,
+.emergency-grid,
+.empty-state,
+.job-source-note,
+.ward-budget-note,
+.complaint-form,
+.content-page,
+.ai-assist-note {
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  backdrop-filter: blur(22px) saturate(145%);
+}
+
+.glass-panel,
+.map-panel,
+.map-services,
+.governance-card,
+.job-info-card,
+.complaint-record,
+.emergency-contact,
+.map-service-option,
+.home-area-strip > div,
+.home-nav > button,
+.language-switch > button,
+.register-complaint-bar,
+.complaints-ai-button,
+.module-back,
+.home-logout,
+.watsonx-brand,
+.ai-assist-note,
+.job-source-note,
+.ward-budget-note,
+.empty-state {
+  transition:
+    transform .32s cubic-bezier(.2,.8,.2,1),
+    box-shadow .32s ease,
+    border-color .32s ease,
+    background .32s ease,
+    filter .32s ease;
+}
+
+/* Tricolour glow: saffron + white + green, inside the hovered surface
+   and a soft light around its outer edge. */
+.home-nav > button,
+.map-service-option,
+.emergency-contact,
+.governance-card,
+.job-info-card,
+.complaint-record,
+.home-area-strip > div,
+.register-complaint-bar,
+.complaints-ai-button,
+.module-back,
+.home-logout,
+.watsonx-brand,
+.ai-assist-note,
+.job-source-note,
+.ward-budget-note,
+.empty-state,
+.glass-panel {
+  background-clip: padding-box;
+}
+
+.home-nav > button:hover,
+.map-service-option:hover,
+.emergency-contact:hover,
+.governance-card:hover,
+.job-info-card:hover,
+.complaint-record:hover,
+.home-area-strip > div:hover,
+.register-complaint-bar:hover,
+.complaints-ai-button:hover,
+.module-back:hover,
+.home-logout:hover,
+.watsonx-brand:hover,
+.ai-assist-note:hover,
+.job-source-note:hover,
+.ward-budget-note:hover,
+.empty-state:hover,
+.map-panel:hover,
+.map-services:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255,255,255,.92) !important;
+  background-image:
+    linear-gradient(112deg,
+      rgba(255,153,51,.19) 0%,
+      rgba(255,255,255,.16) 48%,
+      rgba(19,150,83,.19) 100%);
+  box-shadow:
+    0 14px 34px rgba(0,18,35,.18),
+    0 0 0 1px rgba(255,255,255,.46),
+    0 0 18px rgba(255,153,51,.25),
+    0 0 28px rgba(255,255,255,.18),
+    0 0 34px rgba(19,150,83,.23),
+    inset 0 1px 0 rgba(255,255,255,.42);
+  filter: saturate(1.12);
+}
+
+/* The navigation label gets the tricolour light inside its own button. */
+.home-nav > button:hover {
+  text-shadow: 0 0 12px rgba(255,255,255,.62);
+}
+
+/* Map shortcuts: stronger individual lift and a clear glass highlight. */
+.map-service-option {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.map-service-option::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  border-radius: inherit;
+  background: linear-gradient(105deg,
+    rgba(255,153,51,.25),
+    rgba(255,255,255,.20) 50%,
+    rgba(19,150,83,.25));
+  transition: opacity .3s ease;
+  pointer-events: none;
+}
+.map-service-option:hover::before,
+.map-service-option.selected::before { opacity: 1; }
+.map-service-option:hover {
+  box-shadow:
+    0 12px 28px rgba(0,25,45,.2),
+    0 0 0 1px rgba(255,255,255,.55),
+    0 0 22px rgba(255,153,51,.25),
+    0 0 28px rgba(19,150,83,.22),
+    inset 0 0 18px rgba(255,255,255,.12);
+}
+
+/* Selected shortcut remains visibly selected without changing its text. */
+.map-service-option.selected {
+  border-color: rgba(255,255,255,.65);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.3),
+    0 0 16px rgba(26,159,204,.2),
+    inset 0 0 16px rgba(255,255,255,.08);
+}
+
+/* Image/video layers stay behind all interactive UI. */
+.home-background-video {
+  z-index: 0;
+  pointer-events: none;
+}
+.home-header,
+.home-container,
+.home-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Fix screenshot bug: floating WATSONX button/chat was being covered or clipped.
+   Keep it above page sections, footer, map, and background layers. */
+.home-dashboard {
+  isolation: auto !important;
+  overflow-x: clip;
+}
+.home-dashboard > .floating-ai-assistant,
+.floating-ai-assistant {
+  position: fixed !important;
+  right: max(22px, env(safe-area-inset-right)) !important;
+  bottom: max(22px, env(safe-area-inset-bottom)) !important;
+  z-index: 2147483000 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  gap: 14px !important;
+  pointer-events: none !important;
+  overflow: visible !important;
+  isolation: isolate;
+}
+.floating-ai-assistant .floating-ai-button,
+.floating-ai-assistant .ai-chat-panel {
+  pointer-events: auto !important;
+}
+.floating-ai-assistant .floating-ai-button {
+  position: relative !important;
+  z-index: 2 !important;
+  flex: 0 0 auto;
+  width: 70px;
+  height: 70px;
+  border: 1px solid rgba(255,255,255,.9) !important;
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255,255,255,.95), transparent 19%),
+    linear-gradient(145deg, #21a7db 0%, #08649e 48%, #052d55 100%) !important;
+  box-shadow:
+    0 10px 30px rgba(0,35,70,.42),
+    0 0 0 5px rgba(255,255,255,.09),
+    0 0 22px rgba(36,184,255,.65),
+    0 0 34px rgba(255,153,51,.18),
+    0 0 42px rgba(19,150,83,.18),
+    inset 0 1px 8px rgba(255,255,255,.42) !important;
+  animation: pieOrbFloat 3.2s ease-in-out infinite, pieOrbPulse 2.8s ease-in-out infinite;
+}
+.floating-ai-assistant .floating-ai-button::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  z-index: -1;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg,
+    #ff9933, #ffffff, #138f4e, #ffffff, #ff9933);
+  filter: blur(8px);
+  opacity: .75;
+  animation: pieOrbSpin 6s linear infinite;
+}
+.floating-ai-assistant .floating-ai-button:hover {
+  transform: translateY(-7px) scale(1.08) !important;
+  box-shadow:
+    0 15px 38px rgba(0,35,70,.48),
+    0 0 0 7px rgba(255,255,255,.12),
+    0 0 30px rgba(36,184,255,.8),
+    0 0 42px rgba(255,153,51,.25),
+    0 0 48px rgba(19,150,83,.25),
+    inset 0 1px 10px rgba(255,255,255,.5) !important;
+}
+.floating-ai-assistant .ai-chat-panel {
+  position: relative !important;
+  z-index: 3 !important;
+  max-height: min(570px, calc(100dvh - 125px)) !important;
+  border: 1px solid rgba(255,255,255,.66) !important;
+  background: rgba(8,29,49,.82) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(155%) !important;
+  backdrop-filter: blur(28px) saturate(155%) !important;
+  box-shadow:
+    0 24px 70px rgba(0,15,32,.46),
+    0 0 0 1px rgba(80,207,255,.18),
+    0 0 30px rgba(25,160,220,.28),
+    inset 0 1px 0 rgba(255,255,255,.24) !important;
+}
+.floating-ai-assistant .ai-chat-panel > header {
+  background: linear-gradient(115deg,
+    rgba(4,54,91,.96),
+    rgba(8,119,161,.94),
+    rgba(5,75,89,.96)) !important;
+  border-bottom: 1px solid rgba(255,255,255,.22);
+}
+.floating-ai-assistant .ai-chat-messages {
+  background: linear-gradient(155deg,
+    rgba(238,249,255,.97),
+    rgba(255,255,255,.94) 52%,
+    rgba(239,250,243,.96)) !important;
+}
+.floating-ai-assistant .ai-chat-compose {
+  background: rgba(246,251,255,.96) !important;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+@keyframes pieOrbFloat {
+  0%, 100% { margin-bottom: 0; }
+  50% { margin-bottom: 5px; }
+}
+@keyframes pieOrbPulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.12); }
+}
+@keyframes pieOrbSpin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 600px) {
+  .floating-ai-assistant {
+    right: max(14px, env(safe-area-inset-right)) !important;
+    bottom: max(14px, env(safe-area-inset-bottom)) !important;
+  }
+  .floating-ai-assistant .floating-ai-button {
+    width: 60px;
+    height: 60px;
+  }
+  .floating-ai-assistant .ai-chat-panel {
+    width: min(390px, calc(100vw - 28px)) !important;
+    max-height: calc(100dvh - 100px) !important;
+  }
+}
+
+/* Respect reduced-motion accessibility settings. */
+@media (prefers-reduced-motion: reduce) {
+  .floating-ai-assistant .floating-ai-button,
+  .floating-ai-assistant .floating-ai-button::before {
+    animation: none !important;
+  }
+  .home-nav > button,
+  .map-service-option,
+  .emergency-contact,
+  .governance-card,
+  .job-info-card,
+  .complaint-record {
+    transition: none !important;
+  }
+}
+/* PRAJA VAANI AP — refinement patch
+   Append AFTER the previous PRAJA_VAANI_GLASS_TRICOLOUR_CSS rules.
+   CSS only: no JSX, copy, fonts, or application logic changes.
+*/
+
+/* NAVBAR: realistic clear-glass plate with a soft reflective edge.
+   Keep it in normal document flow so it cannot cover the hero heading. */
+   .home-header {
+    position: relative !important;
+    z-index: 100 !important;
+    margin-top: 18px !important;
+    isolation: isolate;
+    overflow: visible !important;
+    background:
+      linear-gradient(118deg,
+        rgba(255,255,255,.19) 0%,
+        rgba(255,255,255,.075) 18%,
+        rgba(30,125,165,.12) 48%,
+        rgba(255,255,255,.10) 72%,
+        rgba(255,255,255,.035) 100%),
+      linear-gradient(180deg,
+        rgba(220,245,255,.13),
+        rgba(10,45,68,.28)) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(165%) contrast(105%) !important;
+    backdrop-filter: blur(28px) saturate(165%) contrast(105%) !important;
+    border: 1px solid rgba(190,235,255,.34) !important;
+    box-shadow:
+      0 16px 42px rgba(0,12,28,.28),
+      0 0 0 1px rgba(255,255,255,.075),
+      inset 0 1px 0 rgba(255,255,255,.36),
+      inset 0 -1px 0 rgba(95,190,225,.16) !important;
+  }
+  .home-header::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      linear-gradient(112deg,
+        transparent 8%,
+        rgba(255,255,255,.13) 25%,
+        transparent 42%,
+        rgba(255,255,255,.055) 66%,
+        transparent 84%);
+    opacity: .82;
+  }
+  .home-header::after {
+    content: "";
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    top: 0;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg,
+      transparent, rgba(255,255,255,.78), rgba(126,225,255,.5), transparent);
+    filter: blur(.3px);
+  }
+  
+  /* Dashboard hero and WATSONX card: subtle glass sheen, no layout changes. */
+  .home-hero,
+  .watsonx-pie-card,
+  .home-area-strip,
+  .content-page,
+  .complaint-page {
+    -webkit-backdrop-filter: blur(20px) saturate(135%);
+    backdrop-filter: blur(20px) saturate(135%);
+  }
+  .watsonx-pie-card {
+    box-shadow:
+      0 18px 46px rgba(0,15,35,.20),
+      inset 0 1px 0 rgba(255,255,255,.22),
+      0 0 22px rgba(48,190,235,.10) !important;
+  }
+  
+  /* Subtle shimmer on governance, jobs and updates panels while preserving text colour. */
+  .governance-card,
+  .job-info-card,
+  .content-page .job-source-note,
+  .content-page .ward-budget-note {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: rgba(225,245,255,.055);
+    -webkit-backdrop-filter: blur(16px) saturate(125%);
+    backdrop-filter: blur(16px) saturate(125%);
+  }
+  .governance-card::after,
+  .job-info-card::after,
+  .content-page .job-source-note::after,
+  .content-page .ward-budget-note::after {
+    content: "";
+    position: absolute;
+    inset: -35% auto -35% -65%;
+    width: 42%;
+    pointer-events: none;
+    opacity: 0;
+    transform: skewX(-18deg);
+    background: linear-gradient(90deg,
+      transparent,
+      rgba(255,255,255,.12),
+      rgba(255,255,255,.25),
+      rgba(255,255,255,.08),
+      transparent);
+    transition: transform .75s ease, opacity .35s ease;
+  }
+  .governance-card:hover::after,
+  .job-info-card:hover::after,
+  .content-page .job-source-note:hover::after,
+  .content-page .ward-budget-note:hover::after {
+    opacity: 1;
+    transform: translateX(390%) skewX(-18deg);
+  }
+  
+  /* Complaints page: apply the same tricolour hover to newly submitted records. */
+  .complaint-record {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    transition:
+      transform .34s cubic-bezier(.2,.8,.2,1),
+      box-shadow .34s ease,
+      border-color .34s ease,
+      background .34s ease !important;
+  }
+  .complaint-record::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    border-radius: inherit;
+    background: linear-gradient(112deg,
+      rgba(255,153,51,.17) 0%,
+      rgba(255,255,255,.12) 49%,
+      rgba(19,150,83,.17) 100%);
+    transition: opacity .3s ease;
+  }
+  .complaint-record::after {
+    content: "";
+    position: absolute;
+    top: -35%;
+    bottom: -35%;
+    left: -65%;
+    width: 35%;
+    pointer-events: none;
+    opacity: 0;
+    transform: skewX(-20deg);
+    background: linear-gradient(90deg,
+      transparent,
+      rgba(255,255,255,.23),
+      transparent);
+  }
+  .complaint-record:hover {
+    transform: translateY(-5px) !important;
+    border-color: rgba(255,255,255,.78) !important;
+    box-shadow:
+      0 15px 34px rgba(0,15,30,.22),
+      0 0 0 1px rgba(255,255,255,.36),
+      0 0 20px rgba(255,153,51,.22),
+      0 0 24px rgba(255,255,255,.14),
+      0 0 26px rgba(19,150,83,.20),
+      inset 0 1px 0 rgba(255,255,255,.24) !important;
+  }
+  .complaint-record:hover::before { opacity: 1; }
+  .complaint-record:hover::after {
+    opacity: 1;
+    animation: complaintGlassSweep .9s ease forwards;
+  }
+  @keyframes complaintGlassSweep {
+    from { left: -65%; }
+    to { left: 135%; }
+  }
+  
+  /* CHAT POPUP: keep the complete panel inside the viewport.
+     Override any old fixed height/position that pushed its header off-screen. */
+  .floating-ai-assistant {
+    position: fixed !important;
+    right: max(22px, env(safe-area-inset-right)) !important;
+    bottom: max(22px, env(safe-area-inset-bottom)) !important;
+    top: auto !important;
+    z-index: 2147483000 !important;
+    align-items: flex-end !important;
+    overflow: visible !important;
+  }
+  .floating-ai-assistant .ai-chat-panel,
+  .floating-ai-assistant .pie-chat-window {
+    position: relative !important;
+    inset: auto !important;
+    width: min(440px, calc(100vw - 36px)) !important;
+    height: min(610px, calc(100dvh - 116px)) !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 116px) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    flex: 0 1 auto !important;
+    border-radius: 24px !important;
+    box-sizing: border-box !important;
+  }
+  .floating-ai-assistant .ai-chat-panel > header {
+    position: relative !important;
+    top: auto !important;
+    flex: 0 0 auto !important;
+    min-height: 64px;
+  }
+  .floating-ai-assistant .ai-chat-messages {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+  }
+  .floating-ai-assistant .ai-chat-compose {
+    position: relative !important;
+    flex: 0 0 auto !important;
+  }
+  .floating-ai-assistant .ai-chat-disclaimer {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    padding: 8px 14px !important;
+  }
+  .floating-ai-assistant .floating-ai-button {
+    flex: 0 0 auto !important;
+    margin-top: 0 !important;
+  }
+  
+  @media (max-width: 600px) {
+    .home-header {
+      margin-top: 10px !important;
+    }
+    .floating-ai-assistant {
+      right: max(12px, env(safe-area-inset-right)) !important;
+      bottom: max(12px, env(safe-area-inset-bottom)) !important;
+    }
+    .floating-ai-assistant .ai-chat-panel,
+    .floating-ai-assistant .pie-chat-window {
+      width: calc(100vw - 24px) !important;
+      height: min(590px, calc(100dvh - 92px)) !important;
+      max-height: calc(100dvh - 92px) !important;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .complaint-record,
+    .governance-card,
+    .job-info-card {
+      transition: none !important;
+    }
+    .complaint-record:hover::after,
+    .governance-card:hover::after,
+    .job-info-card:hover::after {
+      animation: none !important;
+    }
+  }
+/* PRAJA VAANI AP — clear liquid-glass + tricolour ambient lighting
+   Append AFTER all previous CSS patches in HomeDashboard.css.
+   Visual-only override. No JSX, text, font, spacing, or app logic changes.
+*/
+
+/* Reduce the all-blue cast and add soft side lighting across every dashboard page.
+   The lighting is atmospheric, not a moving video/image layer. */
+   .home-dashboard {
+    position: relative;
+    isolation: isolate;
+    background-color: #07131b !important;
+    background-image:
+      radial-gradient(ellipse 34% 58% at -8% 22%,
+        rgba(255,153,51,.17) 0%,
+        rgba(255,153,51,.075) 34%,
+        transparent 72%),
+      radial-gradient(ellipse 32% 60% at 108% 32%,
+        rgba(19,150,83,.16) 0%,
+        rgba(19,150,83,.07) 38%,
+        transparent 72%),
+      radial-gradient(ellipse 55% 38% at 50% 0%,
+        rgba(255,255,255,.045),
+        transparent 76%),
+      linear-gradient(145deg,
+        #08131b 0%,
+        #0c1b22 42%,
+        #101a1d 72%,
+        #07151a 100%) !important;
+    background-attachment: fixed !important;
+  }
+  .home-dashboard::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg,
+        rgba(255,153,51,.09) 0%,
+        transparent 17%,
+        transparent 81%,
+        rgba(19,150,83,.09) 100%),
+      radial-gradient(ellipse at 0% 58%,
+        rgba(255,153,51,.11),
+        transparent 38%),
+      radial-gradient(ellipse at 100% 68%,
+        rgba(19,150,83,.10),
+        transparent 40%);
+    opacity: .95;
+  }
+  .home-dashboard::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .28;
+    background: linear-gradient(115deg,
+      transparent 0 28%,
+      rgba(255,255,255,.025) 42%,
+      transparent 55% 100%);
+  }
+  
+  /* Transparent liquid-glass navbar: clear, reflective, not a solid blue slab. */
+  .home-header {
+    background: rgba(235,248,250,.035) !important;
+    background-image:
+      linear-gradient(112deg,
+        rgba(255,255,255,.19) 0%,
+        rgba(255,255,255,.055) 16%,
+        rgba(255,255,255,.012) 48%,
+        rgba(255,255,255,.075) 78%,
+        rgba(255,255,255,.025) 100%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(125%) brightness(1.12) !important;
+    backdrop-filter: blur(18px) saturate(125%) brightness(1.12) !important;
+    border: 1px solid rgba(235,250,255,.34) !important;
+    box-shadow:
+      0 12px 34px rgba(0,0,0,.20),
+      0 0 0 1px rgba(255,255,255,.055),
+      inset 0 1px 0 rgba(255,255,255,.46),
+      inset 0 -1px 0 rgba(255,255,255,.08) !important;
+  }
+  .home-header::before {
+    inset: 1px !important;
+    border-radius: inherit;
+    opacity: .72 !important;
+    background:
+      linear-gradient(108deg,
+        rgba(255,255,255,.14),
+        transparent 22% 62%,
+        rgba(255,255,255,.075)) !important;
+  }
+  .home-header::after {
+    left: 8% !important;
+    right: 8% !important;
+    height: 1px !important;
+    background: linear-gradient(90deg,
+      transparent,
+      rgba(255,255,255,.75),
+      rgba(255,255,255,.22),
+      transparent) !important;
+  }
+  
+  /* Occasional moving liquid reflection across navbar surface. */
+  .home-header {
+    overflow: hidden !important;
+  }
+  .home-header .home-brand,
+  .home-header .home-nav,
+  .home-header .home-header-actions {
+    position: relative;
+    z-index: 2;
+  }
+  .home-header {
+    --liquid-sheen: rgba(255,255,255,.18);
+  }
+  @keyframes navbarLiquidSheen {
+    0%, 68% { transform: translateX(-145%) skewX(-18deg); opacity: 0; }
+    76% { opacity: .45; }
+    100% { transform: translateX(360%) skewX(-18deg); opacity: 0; }
+  }
+  .home-header .home-brand::after {
+    content: "";
+    position: absolute;
+    top: -35%;
+    bottom: -35%;
+    left: -65%;
+    width: 26%;
+    pointer-events: none;
+    background: linear-gradient(90deg,
+      transparent,
+      rgba(255,255,255,.17),
+      rgba(255,255,255,.34),
+      transparent);
+    filter: blur(2px);
+    animation: navbarLiquidSheen 8s ease-in-out infinite;
+  }
+  
+  /* Keep panels glass-clear and neutral, allowing the page background to show through.
+     Do not alter text colours or typography. */
+  .glass-panel,
+  .home-area-strip,
+  .home-hero,
+  .watsonx-pie-card,
+  .map-panel,
+  .map-services,
+  .content-page,
+  .complaint-form,
+  .emergency-grid,
+  .governance-card,
+  .job-info-card,
+  .complaint-record,
+  .job-source-note,
+  .ward-budget-note,
+  .empty-state {
+    -webkit-backdrop-filter: blur(17px) saturate(125%);
+    backdrop-filter: blur(17px) saturate(125%);
+  }
+  .home-area-strip,
+  .map-panel,
+  .map-services,
+  .content-page,
+  .complaint-form,
+  .emergency-grid {
+    background-color: rgba(225,240,240,.035);
+  }
+  
+  /* Soft edge reflections on cards, but keep their original backgrounds/text. */
+  .governance-card,
+  .job-info-card,
+  .complaint-record,
+  .map-service-option,
+  .emergency-contact,
+  .home-area-strip > div {
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.13),
+      0 8px 24px rgba(0,0,0,.10);
+  }
+  .governance-card:hover,
+  .job-info-card:hover,
+  .complaint-record:hover,
+  .map-service-option:hover,
+  .emergency-contact:hover,
+  .home-area-strip > div:hover {
+    background-image:
+      linear-gradient(112deg,
+        rgba(255,153,51,.18),
+        rgba(255,255,255,.10) 50%,
+        rgba(19,150,83,.18)) !important;
+  }
+  
+  /* Floating assistant stays vivid; its halo complements the side tricolour lighting. */
+  .floating-ai-assistant .floating-ai-button {
+    box-shadow:
+      0 10px 28px rgba(0,0,0,.34),
+      0 0 0 4px rgba(255,255,255,.07),
+      0 0 24px rgba(255,153,51,.24),
+      0 0 30px rgba(255,255,255,.14),
+      0 0 34px rgba(19,150,83,.23),
+      inset 0 1px 8px rgba(255,255,255,.42) !important;
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .home-header .home-brand::after {
+      animation: none !important;
+    }
+  }
+
+
+
+/* ==========================================================
+   PRAJA VAANI AP — FINAL CLEAR LIQUID GLASS + TRICOLOUR
+   CSS-only visual layer. Existing layout, fonts, text, and
+   functionality remain untouched.
+   ========================================================== */
+
+/* Keep the actual slideshow/photo background visible.
+   Earlier solid background layers were masking it. */
+.home-dashboard {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  isolation: isolate;
+  position: relative;
+}
+
+/* Ambient tricolour light entering from the two website edges. */
+.home-dashboard::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 34% 72% at -7% 48%,
+      rgba(255, 132, 38, .27) 0%,
+      rgba(255, 153, 51, .13) 34%,
+      transparent 76%),
+    radial-gradient(ellipse 34% 72% at 107% 52%,
+      rgba(25, 176, 102, .25) 0%,
+      rgba(19, 150, 83, .12) 36%,
+      transparent 76%),
+    linear-gradient(90deg,
+      rgba(255, 153, 51, .075),
+      transparent 20%,
+      transparent 80%,
+      rgba(19, 150, 83, .075));
+  background-size: 125% 100%;
+  animation: praJaAmbientDrift 18s ease-in-out infinite alternate;
+}
+
+/* Very light central veil only: preserve the background image detail. */
+.home-dashboard::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(118deg,
+    transparent 0%,
+    rgba(255,255,255,.018) 38%,
+    rgba(255,255,255,.045) 49%,
+    rgba(255,255,255,.012) 57%,
+    transparent 75%);
+  opacity: .8;
+}
+
+@keyframes praJaAmbientDrift {
+  0% { transform: translateX(-1.2%); filter: saturate(.92); }
+  100% { transform: translateX(1.2%); filter: saturate(1.12); }
+}
+
+/* Navbar and PRAJA VAANI branding: clear glass with a real edge reflection. */
+.home-header {
+  background-color: rgba(225, 241, 239, .045) !important;
+  background-image:
+    linear-gradient(112deg,
+      rgba(255,255,255,.20) 0%,
+      rgba(255,255,255,.055) 17%,
+      rgba(255,255,255,.012) 47%,
+      rgba(255,255,255,.065) 78%,
+      rgba(255,255,255,.025) 100%) !important;
+  -webkit-backdrop-filter: blur(13px) saturate(118%) brightness(1.10) !important;
+  backdrop-filter: blur(13px) saturate(118%) brightness(1.10) !important;
+  border-color: rgba(255,255,255,.36) !important;
+  box-shadow:
+    0 13px 36px rgba(0,0,0,.19),
+    inset 0 1px 0 rgba(255,255,255,.48),
+    inset 0 -1px 0 rgba(255,255,255,.09),
+    0 0 24px rgba(255,255,255,.035) !important;
+}
+
+/* Shared clear-glass finish for dashboard, governance, updates,
+   complaint cards, maps, map services, and vehicle/truck modules. */
+.home-dashboard :is(
+  .home-hero,
+  .pie-card,
+  .home-area-strip,
+  .glass-panel,
+  .map-panel,
+  .map-services,
+  .map-embed-wrap,
+  .map-service-option,
+  .complaint-form,
+  .complaint-ai-box,
+  .complaint-record,
+  .empty-state,
+  .governance-card,
+  .ward-budget-note,
+  .job-info-card,
+  .job-source-note,
+  .update-card,
+  .latest-update-card,
+  .feature-card,
+  .stat-card,
+  .service-card,
+  .job-card,
+  .emergency-grid,
+  .emergency-contact,
+  [class*="garbage"],
+  [class*="truck"],
+  [class*="waste"],
+  [class*="vehicle"],
+  [class*="tracking"]
+) {
+  -webkit-backdrop-filter: blur(14px) saturate(122%) !important;
+  backdrop-filter: blur(14px) saturate(122%) !important;
+  border-color: rgba(255,255,255,.34) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.24),
+    inset 0 -1px 0 rgba(255,255,255,.055),
+    0 12px 30px rgba(0,0,0,.13) !important;
+}
+
+/* Preserve each surface's existing fill while making it more transparent. */
+.home-dashboard :is(
+  .home-hero,
+  .pie-card,
+  .home-area-strip,
+  .glass-panel,
+  .map-panel,
+  .map-services,
+  .complaint-form,
+  .complaint-ai-box,
+  .complaint-record,
+  .empty-state,
+  .governance-card,
+  .ward-budget-note,
+  .job-info-card,
+  .job-source-note,
+  .update-card,
+  .latest-update-card,
+  .feature-card,
+  .stat-card,
+  .service-card,
+  .job-card,
+  .emergency-contact,
+  [class*="garbage"],
+  [class*="truck"],
+  [class*="waste"],
+  [class*="vehicle"],
+  [class*="tracking"]
+) {
+  background-color: rgba(229, 242, 239, .055);
+}
+
+/* Moving glass reflection. It is painted as a transparent background
+   layer so existing content, layout and text remain unchanged. */
+@keyframes praJaGlassShine {
+  0%, 58% {
+    background-position: -160% 0, 0 0;
+  }
+  100% {
+    background-position: 220% 0, 0 0;
+  }
+}
+
+.home-dashboard :is(
+  .home-hero,
+  .pie-card,
+  .home-area-strip,
+  .glass-panel,
+  .map-panel,
+  .map-services,
+  .map-service-option,
+  .complaint-form,
+  .complaint-ai-box,
+  .complaint-record,
+  .empty-state,
+  .governance-card,
+  .ward-budget-note,
+  .job-info-card,
+  .job-source-note,
+  .update-card,
+  .latest-update-card,
+  .feature-card,
+  .stat-card,
+  .service-card,
+  .job-card,
+  .emergency-contact,
+  [class*="garbage"],
+  [class*="truck"],
+  [class*="waste"],
+  [class*="vehicle"],
+  [class*="tracking"]
+) {
+  background-image:
+    linear-gradient(108deg,
+      transparent 0%,
+      rgba(255,255,255,0) 34%,
+      rgba(255,255,255,.13) 46%,
+      rgba(255,255,255,.035) 51%,
+      transparent 63%),
+    var(--praja-existing-surface, none);
+  background-size: 240% 100%, auto;
+  animation: praJaGlassShine 11s ease-in-out infinite;
+  animation-delay: var(--praja-shine-delay, 0s);
+}
+
+/* On hover, lift the selected box and light its own interior
+   with saffron, white and green — not the entire page. */
+.home-dashboard :is(
+  .home-nav button,
+  .home-dashboard button,
+  .map-service-option,
+  .register-complaint-bar,
+  .governance-card,
+  .complaint-record,
+  .emergency-contact,
+  .job-info-card,
+  .update-card,
+  .latest-update-card,
+  .feature-card,
+  .stat-card,
+  .service-card,
+  .job-card,
+  [class*="garbage"],
+  [class*="truck"],
+  [class*="waste"],
+  [class*="vehicle"],
+  [class*="tracking"]
+):hover {
+  border-color: rgba(255,255,255,.68) !important;
+  background-image:
+    linear-gradient(112deg,
+      rgba(255,153,51,.17) 0%,
+      rgba(255,255,255,.105) 48%,
+      rgba(19,150,83,.17) 100%) !important;
+  box-shadow:
+    0 12px 30px rgba(0,0,0,.18),
+    0 0 18px rgba(255,153,51,.15),
+    0 0 24px rgba(255,255,255,.12),
+    0 0 22px rgba(19,150,83,.15),
+    inset 0 1px 0 rgba(255,255,255,.48) !important;
+  transition:
+    transform .28s ease,
+    box-shadow .28s ease,
+    background .28s ease,
+    border-color .28s ease !important;
+}
+
+/* Keep the map itself readable and avoid washing out its tiles. */
+.home-dashboard .map-embed-wrap,
+.home-dashboard .map-embed-wrap iframe,
+.home-dashboard .map-placeholder {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* The assistant remains above every page layer. */
+.home-dashboard .floating-ai-assistant {
+  z-index: 10000 !important;
+}
+.home-dashboard .floating-ai-button {
+  box-shadow:
+    0 10px 28px rgba(0,0,0,.34),
+    0 0 0 3px rgba(255,255,255,.09),
+    0 0 22px rgba(255,153,51,.26),
+    0 0 28px rgba(255,255,255,.16),
+    0 0 32px rgba(19,150,83,.24),
+    inset 0 1px 8px rgba(255,255,255,.48) !important;
+}
+
+/* Smaller ambient light and calmer animation on mobile. */
+@media (max-width: 650px) {
+  .home-dashboard::before {
+    background:
+      radial-gradient(ellipse 38% 60% at -10% 48%,
+        rgba(255,153,51,.18), transparent 76%),
+      radial-gradient(ellipse 38% 60% at 110% 52%,
+        rgba(19,150,83,.17), transparent 76%);
+  }
+  .home-dashboard :is(
+    .home-hero, .pie-card, .watsonx-pie-card, .glass-panel,
+    .map-panel, .map-services, .complaint-form, .complaint-record,
+    .governance-card, .job-info-card, .update-card, .feature-card,
+    .stat-card, .service-card, .job-card,
+    [class*="garbage"], [class*="truck"], [class*="waste"]
+  ) {
+    animation-duration: 14s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-dashboard::before,
+  .home-dashboard :is(
+    .home-hero, .pie-card, .watsonx-pie-card, .glass-panel,
+    .map-panel, .map-services, .complaint-form, .complaint-record,
+    .governance-card, .job-info-card, .update-card, .feature-card,
+    .stat-card, .service-card, .job-card,
+    [class*="garbage"], [class*="truck"], [class*="waste"]
+  ) {
+    animation: none !important;
+  }
+}
+
+
+/* Let the uploaded photo/video background remain visible beneath the glass. */
+.home-background-slideshow::after {
+  background: rgba(5, 14, 18, .18) !important;
+}
+
+
+/* FINAL TARGETED FIX: Complaints page outer panel only.
+   All inner cards, buttons, typography, spacing and functionality remain unchanged. */
+.complaints-page {
+  background:
+    linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.075) 0%,
+      rgba(255, 255, 255, 0.025) 42%,
+      rgba(255, 255, 255, 0.045) 100%
+    ) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(145%) !important;
+  backdrop-filter: blur(22px) saturate(145%) !important;
+  border: 1px solid rgba(214, 240, 248, 0.30) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.20),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.055),
+    0 18px 48px rgba(0, 0, 0, 0.20),
+    0 0 24px rgba(255, 153, 51, 0.045),
+    0 0 28px rgba(19, 150, 83, 0.045) !important;
+}
+
+
+/* FINAL FIX v3: Background video covers the entire scrolling dashboard.
+   The video remains behind the UI and continues down the full page. */
+.home-dashboard {
+  position: relative !important;
+  min-height: 100vh;
+  overflow-x: clip !important;
+  background: transparent !important;
+}
+
+/* Stretch the background layer to the full dashboard content height,
+   not just the first viewport. */
+.home-dashboard .home-background-slideshow {
+  position: absolute !important;
+  inset: 0 !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 100% !important;
+  z-index: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Support the existing video wrapper and direct video element safely. */
+.home-dashboard .home-background-slideshow .home-background-video,
+.home-dashboard .home-background-video:not(video) {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  z-index: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Fill the full background area without letterboxing or stretching. */
+.home-dashboard .home-background-slideshow video,
+.home-dashboard .home-background-video video,
+.home-dashboard video.home-background-video {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  transform: none !important;
+}
+
+/* Keep the existing tint over the full page background. */
+.home-dashboard::after {
+  position: absolute !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+
+/* Preserve the foreground UI above the background video. */
+.home-dashboard > :not(.home-background-slideshow):not(.home-background-video) {
+  position: relative;
+  z-index: 1;
+}
+
+.home-dashboard .home-background-slideshow::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+
+/* FINAL CORRECTION v4:
+   Keep the background video at exactly one viewport size.
+   Only the website content scrolls; the video stays fixed behind it.
+   Do NOT stretch the video to the full page height. */
+.home-dashboard {
+  position: relative !important;
+  overflow-x: clip !important;
+  background: transparent !important;
+}
+
+/* The slideshow layer is one screen tall and remains stationary on scroll. */
+.home-dashboard .home-background-slideshow {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: auto !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  max-height: 100vh !important;
+  max-height: 100dvh !important;
+  overflow: hidden !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Also support the alternate existing video-wrapper structure. */
+.home-dashboard > .home-background-video,
+.home-dashboard .home-background-video:not(video) {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: auto !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  max-height: 100vh !important;
+  max-height: 100dvh !important;
+  overflow: hidden !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Video fills the viewport only; preserve its aspect ratio. */
+.home-dashboard .home-background-slideshow video,
+.home-dashboard .home-background-video video,
+.home-dashboard video.home-background-video {
+  display: block !important;
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  transform: none !important;
+}
+
+/* Keep overlays limited to the same viewport-sized background layer. */
+.home-dashboard .home-background-slideshow::after {
+  position: absolute !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Foreground content remains above the fixed video and scrolls normally. */
+.home-dashboard > :not(.home-background-slideshow):not(.home-background-video) {
   position: relative;
   z-index: 1;
 }

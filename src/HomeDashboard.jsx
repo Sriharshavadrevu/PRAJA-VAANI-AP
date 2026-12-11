@@ -1,144 +1,66 @@
-
-import { useEffect, useMemo, useState } from 'react';
-import DashboardSlideshow from './DashboardSlideshow';
+import { useMemo, useState, useEffect } from 'react';
 import './HomeDashboard.css';
-
-const slideshowImages = [
-  { src: '/images/araku.jpg', alt: 'Araku Valley, Andhra Pradesh' },
-  { src: '/images/vizag.jpg', alt: 'Visakhapatnam, Andhra Pradesh' },
-  { src: '/images/tirupati.jpg', alt: 'Tirupati, Andhra Pradesh' },
-  { src: '/images/dam.jpg', alt: 'Andhra Pradesh landscape and dam' },
-];
-
 const complaintDepartments = {
   'Municipal Corporation / Municipality': [
-    'Garbage collection',
-    'Road damage / potholes',
-    'Streetlights',
-    'Drainage / sewerage',
-    'Drinking water supply',
-    'Public toilets',
-    'Encroachment / public property',
-    'Other municipal issue',
+    'Garbage collection', 'Road damage / potholes', 'Streetlights',
+    'Drainage / sewerage', 'Drinking water supply', 'Public toilets',
+    'Encroachment / public property', 'Other municipal issue',
   ],
   'Government Hospital / Public Health': [
-    'Hospital facilities',
-    'Doctor / staff availability',
-    'Medicine availability',
-    'Sanitation / cleanliness',
-    'Ambulance service',
-    'Public health concern',
-    'Other health issue',
+    'Hospital facilities', 'Doctor / staff availability',
+    'Medicine availability', 'Sanitation / cleanliness',
+    'Ambulance service', 'Public health concern', 'Other health issue',
   ],
   'Roads & Buildings': [
-    'Damaged road',
-    'Bridge issue',
-    'Road maintenance',
-    'Government building issue',
-    'Other',
+    'Damaged road', 'Bridge issue', 'Road maintenance',
+    'Government building issue', 'Other',
   ],
   'Electricity Department': [
-    'Power outage',
-    'Street power supply',
-    'Damaged electric pole',
-    'Transformer issue',
-    'Other',
+    'Power outage', 'Street power supply', 'Damaged electric pole',
+    'Transformer issue', 'Other',
   ],
   'Police & Public Safety': [
-    'Traffic issue',
-    'Public safety concern',
-    'Lost property',
+    'Traffic issue', 'Public safety concern', 'Lost property',
     'Other safety concern',
   ],
   'Water Resources / Irrigation': [
-    'Canal issue',
-    'Water leakage',
-    'Irrigation supply',
-    'Flood / waterlogging concern',
-    'Other',
+    'Canal issue', 'Water leakage', 'Irrigation supply',
+    'Flood / waterlogging concern', 'Other',
   ],
   'Civil Supplies / Ration': [
-    'Ration shop service',
-    'Ration distribution',
-    'Stock / timing information',
-    'Other',
+    'Ration shop service', 'Ration distribution',
+    'Stock / timing information', 'Other',
   ],
   'Agriculture Department': [
-    'Crop / input information',
-    'Irrigation support',
-    'Market / procurement issue',
-    'Other',
+    'Crop / input information', 'Irrigation support',
+    'Market / procurement issue', 'Other',
   ],
   'Education Department': [
-    'Government school facilities',
-    'School infrastructure',
+    'Government school facilities', 'School infrastructure',
     'Other education issue',
   ],
   'Rural Development / Panchayat': [
-    'Village roads',
-    'Sanitation',
-    'Drinking water',
-    'Public assets',
-    'Other',
+    'Village roads', 'Sanitation', 'Drinking water',
+    'Public assets', 'Other',
   ],
   'Transport Department': [
-    'Bus service',
-    'Bus stop facilities',
-    'Road transport issue',
+    'Bus service', 'Bus stop facilities', 'Road transport issue',
     'Other',
   ],
-  'Other Department': ['General public service issue', 'Other'],
+  'Other Department': [
+    'General public service issue', 'Other',
+  ],
 };
 
 const mapServices = [
-  {
-    id: 'garbage',
-    icon: '🚛',
-    label: 'Garbage Trucks',
-    note: 'Collection routes & vehicle updates',
-  },
-  {
-    id: 'ration',
-    icon: '🌾',
-    label: 'Ration Shops',
-    note: 'Nearby public distribution shops',
-  },
-  {
-    id: 'ambulance',
-    icon: '🚑',
-    label: 'Ambulances',
-    note: 'Emergency mobility information',
-  },
-  {
-    id: 'hospitals',
-    icon: '🏥',
-    label: 'Hospitals',
-    note: 'Nearby government health facilities',
-  },
-  {
-    id: 'water',
-    icon: '💧',
-    label: 'Water Services',
-    note: 'Water supply and service information',
-  },
-  {
-    id: 'agriculture',
-    icon: '🌱',
-    label: 'Agriculture',
-    note: 'Agriculture and rural service points',
-  },
-  {
-    id: 'schools',
-    icon: '🏫',
-    label: 'Government Schools',
-    note: 'Public education facilities',
-  },
-  {
-    id: 'civic',
-    icon: '🏛️',
-    label: 'Civic Offices',
-    note: 'Municipal and panchayat offices',
-  },
+  { id: 'garbage', icon: '🚛', label: 'Garbage Trucks', note: 'Collection routes & vehicle updates' },
+  { id: 'ration', icon: '🌾', label: 'Ration Shops', note: 'Nearby public distribution shops' },
+  { id: 'ambulance', icon: '🚑', label: 'Ambulances', note: 'Emergency mobility information' },
+  { id: 'hospitals', icon: '🏥', label: 'Hospitals', note: 'Nearby government health facilities' },
+  { id: 'water', icon: '💧', label: 'Water Services', note: 'Water supply and service information' },
+  { id: 'agriculture', icon: '🌱', label: 'Agriculture', note: 'Agriculture and rural service points' },
+  { id: 'schools', icon: '🏫', label: 'Government Schools', note: 'Public education facilities' },
+  { id: 'civic', icon: '🏛️', label: 'Civic Offices', note: 'Municipal and panchayat offices' },
 ];
 
 const emergencyContacts = [
@@ -160,9 +82,9 @@ const emergencyContacts = [
 
 function HomeDashboard({ area = {}, language = 'English', onLogout }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSlide, setActiveSlide] = useState(0);
   const [activePage, setActivePage] = useState('dashboard');
   const [uiLanguage, setUiLanguage] = useState(language || 'English');
+
   const [assistantOpen, setAssistantOpen] = useState(false);
   const [assistantInput, setAssistantInput] = useState('');
 
@@ -183,9 +105,7 @@ function HomeDashboard({ area = {}, language = 'English', onLogout }) {
 
   const [complaints, setComplaints] = useState(() => {
     try {
-      return JSON.parse(
-        localStorage.getItem('prajaVaaniComplaints') || '[]'
-      );
+      return JSON.parse(localStorage.getItem('prajaVaaniComplaints') || '[]');
     } catch {
       return [];
     }
@@ -206,25 +126,15 @@ function HomeDashboard({ area = {}, language = 'English', onLogout }) {
   });
 
   useEffect(() => {
-    const timer = window.setInterval(
-      () => setActiveSlide((v) => (v + 1) % slideshowImages.length),
-      5000
-    );
-
-    return () => window.clearInterval(timer);
-  }, []);
-
-  useEffect(() => {
-    localStorage.setItem(
-      'prajaVaaniComplaints',
-      JSON.stringify(complaints)
-    );
+    try {
+      localStorage.setItem('prajaVaaniComplaints', JSON.stringify(complaints));
+    } catch (error) {
+      console.error('Could not save complaints:', error);
+    }
   }, [complaints]);
 
   const isTelugu = uiLanguage === 'Telugu';
-
-  const t = (english, telugu) =>
-    isTelugu ? telugu : english;
+  const t = (english, telugu) => isTelugu ? telugu : english;
 
   const areaName = [area.city, area.mandal, area.district]
     .filter(Boolean)
@@ -239,10 +149,7 @@ function HomeDashboard({ area = {}, language = 'English', onLogout }) {
     (service) => service.id === activeMapService
   );
 
-  const mapAddress = [
-    mapQuery.trim(),
-    selectedMapService?.label,
-  ]
+  const mapAddress = [mapQuery.trim(), selectedMapService?.label]
     .filter(Boolean)
     .join(' ');
 
@@ -250,11 +157,10 @@ function HomeDashboard({ area = {}, language = 'English', onLogout }) {
     mapAddress || 'Andhra Pradesh'
   )}&z=13&output=embed`;
 
-  const updateField = (event) =>
-    setForm((current) => ({
-      ...current,
-      [event.target.name]: event.target.value,
-    }));
+  const updateField = (event) => {
+    const { name, value } = event.target;
+    setForm((current) => ({ ...current, [name]: value }));
+  };
 
   const openPage = (page) => {
     setActivePage(page);
@@ -264,13 +170,7 @@ function HomeDashboard({ area = {}, language = 'English', onLogout }) {
 
   const sendAssistantMessage = () => {
     const message = assistantInput.trim();
-
     if (!message) return;
-
-    setAssistantMessages((current) => [
-      ...current,
-      { role: 'user', text: message },
-    ]);
 
     const reply = isTelugu
       ? 'మీ వివరాలను అర్థం చేసుకున్నాను. ఫిర్యాదు నమోదు చేయడానికి Register a Complaint ఎంచుకుని సంబంధిత శాఖ, సమస్య, ప్రాంత వివరాలు నమోదు చేయండి. ఇది ప్రస్తుతం డెమో సహాయం మాత్రమే.'
@@ -278,57 +178,44 @@ function HomeDashboard({ area = {}, language = 'English', onLogout }) {
 
     setAssistantMessages((current) => [
       ...current,
+      { role: 'user', text: message },
       { role: 'assistant', text: reply },
     ]);
-
     setAssistantInput('');
   };
 
   const startVoiceInput = (target = 'assistant') => {
     const SpeechRecognition =
-      window.SpeechRecognition ||
-      window.webkitSpeechRecognition;
+      window.SpeechRecognition || window.webkitSpeechRecognition;
 
     if (!SpeechRecognition) {
-      window.alert(
-        'Voice input is not supported in this browser. Please use Chrome or type your message.'
-      );
+      window.alert('Voice input is not supported in this browser. Please use Chrome or type your message.');
       return;
     }
 
     const recognition = new SpeechRecognition();
-
     recognition.lang = isTelugu ? 'te-IN' : 'en-IN';
     recognition.interimResults = false;
     recognition.maxAlternatives = 1;
 
     recognition.onresult = (event) => {
-      const transcript =
-        event.results?.[0]?.[0]?.transcript || '';
+      const transcript = event.results?.[0]?.[0]?.transcript || '';
 
       if (target === 'complaint') {
         setForm((current) => ({
           ...current,
-          description: [
-            current.description,
-            transcript,
-          ]
-            .filter(Boolean)
-            .join(' '),
+          description: [current.description, transcript].filter(Boolean).join(' '),
         }));
       } else {
         setAssistantInput((current) =>
-          [current, transcript]
-            .filter(Boolean)
-            .join(' ')
+          [current, transcript].filter(Boolean).join(' ')
         );
       }
     };
 
-    recognition.onerror = () =>
-      window.alert(
-        'Voice input could not be captured. Please try again or type your message.'
-      );
+    recognition.onerror = () => {
+      window.alert('Voice input could not be captured. Please try again or type your message.');
+    };
 
     recognition.start();
   };
@@ -348,11 +235,7 @@ function HomeDashboard({ area = {}, language = 'English', onLogout }) {
       createdAt: new Date().toLocaleString(),
     };
 
-    setComplaints((current) => [
-      complaint,
-      ...current,
-    ]);
-
+    setComplaints((current) => [complaint, ...current]);
     setDepartment('');
     setIssueCategory('');
     setPhotoName('');
@@ -365,196 +248,163 @@ function HomeDashboard({ area = {}, language = 'English', onLogout }) {
 
     openPage('my-complaints');
   };
+ 
+return (
+  <main className="home-dashboard">
 
-  return (
-    
-<main className="home-dashboard">
+    {/* BACKGROUND VIDEO */}
+    <div className="home-background-video">
+      <video autoPlay muted loop playsInline preload="auto">
+        <source
+          src="/images/videos/praja-background.mp4"
+          type="video/mp4"
+        />
+      </video>
+    </div>
 
-<div
-  className="home-background-slideshow"
-  aria-hidden="true"
->
-  <video
-    className="home-background-video"
-    autoPlay
-    muted
-    loop
-    playsInline
-    preload="auto"
-  >
-    <source
-      src="/images/videos/praja-background.mp4"
-      type="video/mp4"
-    />
-  </video>
-</div>
+    {/* MAIN HEADER */}
+    <header className="home-header">
 
-      {/* HEADER */}
-      <header className="home-header">
+      {/* SINGLE LOGO + WEBSITE NAME */}
+      <div className="home-brand">
+        <img
+          src="/images/praja-logo.png"
+          alt="PRAJA VAANI AP"
+          className="brand-logo"
+        />
+
+        <strong className="brand-name">
+          PRAJA VAANI AP
+        </strong>
+      </div>
+
+      {/* SINGLE NAVIGATION */}
+      <nav
+        className={`home-nav ${mobileMenuOpen ? 'mobile-menu-open' : ''}`}
+        aria-label="Main navigation"
+      >
         <button
-          className="home-brand"
+          className={activePage === 'dashboard' ? 'active' : ''}
           onClick={() => openPage('dashboard')}
-          aria-label="PRAJA VAANI AP home"
         >
-          <img
-            src="/images/praja-logo.png"
-            alt="PRAJA VAANI AP Logo"
-            className="home-brand-logo"
-          />
+          {t('Home', 'హోమ్')}
         </button>
 
         <button
-          className={`mobile-menu-toggle ${
-            mobileMenuOpen ? 'is-open' : ''
-          }`}
-          onClick={() =>
-            setMobileMenuOpen((value) => !value)
-          }
-          aria-label={
-            mobileMenuOpen
-              ? 'Close navigation menu'
-              : 'Open navigation menu'
-          }
-          aria-expanded={mobileMenuOpen}
+          className={activePage === 'my-complaints' ? 'active' : ''}
+          onClick={() => openPage('my-complaints')}
         >
-          <span></span>
-          <span></span>
-          <span></span>
+          {t('Complaints', 'ఫిర్యాదులు')}
         </button>
 
-        <nav
-          className={`home-nav ${
-            mobileMenuOpen ? 'mobile-menu-open' : ''
-          }`}
-          aria-label="Main navigation"
+        <button
+          className={activePage === 'governance' ? 'active' : ''}
+          onClick={() => openPage('governance')}
         >
+          {t('Governance', 'పాలన')}
+        </button>
+
+        <button
+          className={activePage === 'job-updates' ? 'active' : ''}
+          onClick={() => openPage('job-updates')}
+        >
+          {t('Job Updates', 'ఉద్యోగ సమాచారం')}
+        </button>
+
+        <button
+          className={activePage === 'latest-updates' ? 'active' : ''}
+          onClick={() => openPage('latest-updates')}
+        >
+          {t('Latest Updates', 'తాజా సమాచారం')}
+        </button>
+      </nav>
+
+      {/* HEADER ACTIONS */}
+      <div className="home-header-actions">
+
+        <div className="language-switch" aria-label="Choose language">
           <button
-            className={
-              activePage === 'my-complaints' ? 'active' : ''
-            }
-            onClick={() => openPage('my-complaints')}
+            className={uiLanguage === 'English' ? 'selected' : ''}
+            onClick={() => setUiLanguage('English')}
           >
-            {t('Complaints', 'ఫిర్యాదులు')}
+            EN
           </button>
 
           <button
-            className={
-              activePage === 'governance' ? 'active' : ''
-            }
-            onClick={() => openPage('governance')}
+            className={uiLanguage === 'Telugu' ? 'selected' : ''}
+            onClick={() => setUiLanguage('Telugu')}
           >
-            {t('Governance', 'పాలన')}
-          </button>
-
-          <button
-            className={
-              activePage === 'job-updates' ? 'active' : ''
-            }
-            onClick={() => openPage('job-updates')}
-          >
-            {t('Job Updates', 'ఉద్యోగ సమాచారం')}
-          </button>
-
-          <button
-            className={
-              activePage === 'latest-updates' ? 'active' : ''
-            }
-            onClick={() => openPage('latest-updates')}
-          >
-            {t('Latest Updates', 'తాజా సమాచారం')}
-          </button>
-        </nav>
-
-        <div className="home-header-actions">
-          <div
-            className="language-switch"
-            aria-label="Choose language"
-          >
-            <button
-              className={
-                uiLanguage === 'English' ? 'selected' : ''
-              }
-              onClick={() => setUiLanguage('English')}
-            >
-              EN
-            </button>
-
-            <button
-              className={
-                uiLanguage === 'Telugu' ? 'selected' : ''
-              }
-              onClick={() => setUiLanguage('Telugu')}
-            >
-              తెలుగు
-            </button>
-          </div>
-
-          <button
-            className="home-logout"
-            onClick={onLogout}
-          >
-            Logout ↗
+            తెలుగు
           </button>
         </div>
-      </header>
 
-      <div className="home-container">
+        <button className="home-logout" onClick={onLogout}>
+          Logout ↗
+        </button>
+
+      </div>
+
+    </header>
+
+    {/* PAGE CONTENT START */}
+    <div className="home-container">
+
 
         {/* DASHBOARD PAGE */}
         {activePage === 'dashboard' && (
           <>
             <section className="home-hero">
               <div className="home-hero-content">
-                <p className="home-eyebrow">
-                  ✦ ANDHRA PRADESH · VISION 2047
-                </p>
-
+                <p className="home-eyebrow">✦ ANDHRA PRADESH · VISION 2047</p>
                 <h1>
-                  {t('Welcome to', 'స్వాగతం')}{' '}
-                  <span>PRAJA VAANI AP</span>
+                  {t('Welcome to', 'స్వాగతం')} <span>PRAJA VAANI AP</span>
                 </h1>
-
                 <p className="home-hero-description">
                   {t(
                     'Your voice matters. Your area matters. Be a part of a smarter, more connected Andhra Pradesh.',
                     'మీ గొంతు ముఖ్యం. మీ ప్రాంతం ముఖ్యం. మెరుగైన, అనుసంధానమైన ఆంధ్రప్రదేశ్ నిర్మాణంలో భాగస్వాములు అవ్వండి.'
                   )}
                 </p>
-
                 <div className="home-area-chip">
                   <span>📍</span>
                   {areaName || 'Your Selected Area'}
                 </div>
               </div>
 
-              <div className="pie-branding">
-                <p className="pie-label">
-                  PRAJA INTELLIGENCE ENGINE
-                </p>
 
-                <div className="watsonx-logo">
-                  <span className="watsonx-ibm">
-                    IBM
-                  </span>
-                  <span className="watsonx-name">
-                    watsonx<span>.ai</span>
-                  </span>
-                </div>
+              <div className="watsonx-pie-card">
+  <div className="watsonx-pie-content">
+    <span className="watsonx-eyebrow">
+      NEXT-GENERATION AI INTELLIGENCE
+    </span>
 
-                <p className="watsonx-caption">
-                  {t(
-                    'Powered by IBM watsonx.ai',
-                    'IBM watsonx.ai ద్వారా శక్తి పొందుతుంది'
-                  )}
-                </p>
+    <h2 className="watsonx-title">
+      WATSONX <span>PIE</span>
+    </h2>
 
-                <span className="integration-status">
-                  {t(
-                    'Planned Integration',
-                    'ప్రతిపాదిత అనుసంధానం'
-                  )}
-                </span>
-              </div>
+    <p className="watsonx-subtitle">
+      Praja Intelligence Engine
+    </p>
+
+    <div className="watsonx-brand">
+      <img
+        src="/images/watsonx-ai.png"
+        alt="IBM watsonx.ai"
+        className="watsonx-logo"
+      />
+
+      <div>
+        <strong>IBM watsonx.ai</strong>
+        <small>Integration Planned</small>
+      </div>
+    </div>
+
+    <div className="watsonx-status">
+      <span className="watsonx-status-dot"></span>
+      AI INTELLIGENCE SYSTEM
+    </div>
+  </div>
+</div>
             </section>
 
             <section className="home-area-strip">
@@ -567,9 +417,7 @@ function HomeDashboard({ area = {}, language = 'English', onLogout }) {
               ].map(([label, value]) => (
                 <div key={label}>
                   <span>{label}</span>
-                  <strong>
-                    {value || 'Not provided'}
-                  </strong>
+                  <strong>{value || 'Not provided'}</strong>
                 </div>
               ))}
             </section>
@@ -577,17 +425,8 @@ function HomeDashboard({ area = {}, language = 'English', onLogout }) {
             {/* MAP SECTION */}
             <section className="home-section map-workspace">
               <div className="section-title-on-image">
-                <p className="home-eyebrow">
-                  PRAJA VAANI LOCATION NETWORK
-                </p>
-
-                <h2>
-                  {t(
-                    'Explore Your Area',
-                    'మీ ప్రాంతాన్ని చూడండి'
-                  )}
-                </h2>
-
+                <p className="home-eyebrow">PRAJA VAANI LOCATION NETWORK</p>
+                <h2>{t('Explore Your Area', 'మీ ప్రాంతాన్ని చూడండి')}</h2>
                 <p>
                   {t(
                     'Map services and citizen complaints in one place.',
@@ -600,38 +439,22 @@ function HomeDashboard({ area = {}, language = 'English', onLogout }) {
                 <div className="map-panel glass-panel">
                   <div className="common-card-heading">
                     <div>
-                      <p className="home-eyebrow">
-                        LOCATION INTELLIGENCE
-                      </p>
-
-                      <h2>
-                        {t(
-                          'Citizen Voice Map',
-                          'పౌర సేవల మ్యాప్'
-                        )}
-                      </h2>
+                      <p className="home-eyebrow">LOCATION INTELLIGENCE</p>
+                      <h2>{t('Citizen Voice Map', 'పౌర సేవల మ్యాప్')}</h2>
                     </div>
-
-                    <span className="map-live-label">
-                      AREA VIEW
-                    </span>
+                    <span className="map-live-label">AREA VIEW</span>
                   </div>
 
                   <div className="map-search-row">
                     <input
                       aria-label="Search map location"
                       value={mapQuery}
-                      onChange={(event) =>
-                        setMapQuery(event.target.value)
-                      }
+                      onChange={(event) => setMapQuery(event.target.value)}
                       placeholder="Enter street, landmark, village, city or PIN code"
                     />
-
                     <button
                       type="button"
-                      onClick={() =>
-                        setMapQuery((value) => value.trim())
-                      }
+                      onClick={() => setMapQuery((value) => value.trim())}
                     >
                       Find on Map
                     </button>
@@ -648,89 +471,49 @@ function HomeDashboard({ area = {}, language = 'English', onLogout }) {
                   </div>
 
                   <p className="map-disclaimer">
-                    Map searches the address entered above.
-                    Nearby-service filtering is a map search
-                    preview; verified live locations require
-                    authorised data feeds.
+                    Map searches the address entered above. Nearby-service filtering is a map search preview; verified live locations require authorised data feeds.
                   </p>
                 </div>
 
                 <aside className="map-services glass-panel">
                   <div className="common-card-heading">
                     <div>
-                      <p className="home-eyebrow">
-                        MAP SHORTCUTS
-                      </p>
-
-                      <h2>
-                        {t(
-                          'Nearby Services',
-                          'సమీప సేవలు'
-                        )}
-                      </h2>
+                      <p className="home-eyebrow">MAP SHORTCUTS</p>
+                      <h2>{t('Nearby Services', 'సమీప సేవలు')}</h2>
                     </div>
-
-                    <span className="common-icon">
-                      🧭
-                    </span>
+                    <span className="common-icon">🧭</span>
                   </div>
 
                   <div className="map-service-list">
                     {mapServices.map((service) => (
                       <button
                         key={service.id}
-                        className={`map-service-option ${
-                          activeMapService === service.id
-                            ? 'selected'
-                            : ''
-                        }`}
-                        onClick={() =>
-                          setActiveMapService(service.id)
-                        }
+                        className={`map-service-option ${activeMapService === service.id ? 'selected' : ''}`}
+                        onClick={() => setActiveMapService(service.id)}
                       >
-                        <span className="map-service-icon">
-                          {service.icon}
-                        </span>
-
+                        <span className="map-service-icon">{service.icon}</span>
                         <span>
                           <strong>{service.label}</strong>
                           <small>{service.note}</small>
                         </span>
-
                         <b>›</b>
                       </button>
                     ))}
                   </div>
 
                   <p className="common-card-note">
-                    Choose a service to view it around your
-                    selected location.
+                    Choose a service to view it around your selected location.
                   </p>
 
                   <button
                     className="register-complaint-bar"
-                    onClick={() =>
-                      openPage('register-complaint')
-                    }
+                    onClick={() => openPage('register-complaint')}
                   >
                     <span>✦</span>
-
                     <span>
-                      <strong>
-                        {t(
-                          'Register a Complaint',
-                          'ఫిర్యాదు నమోదు'
-                        )}
-                      </strong>
-
-                      <small>
-                        {t(
-                          'Report a civic or public-service issue',
-                          'పౌర లేదా ప్రభుత్వ సేవ సమస్యను నివేదించండి'
-                        )}
-                      </small>
+                      <strong>{t('Register a Complaint', 'ఫిర్యాదు నమోదు')}</strong>
+                      <small>{t('Report a civic or public-service issue', 'పౌర లేదా ప్రభుత్వ సేవ సమస్యను నివేదించండి')}</small>
                     </span>
-
                     <b>→</b>
                   </button>
                 </aside>
@@ -740,38 +523,18 @@ function HomeDashboard({ area = {}, language = 'English', onLogout }) {
             {/* EMERGENCY CONTACTS */}
             <section className="home-section emergency-section">
               <div className="section-title-on-image">
-                <p className="home-eyebrow">
-                  HELP WHEN YOU NEED IT
-                </p>
-
-                <h2>
-                  {t(
-                    'Emergency & Public Helplines',
-                    'అత్యవసర మరియు ప్రజా హెల్ప్‌లైన్లు'
-                  )}
-                </h2>
-
-                <p>
-                  {t(
-                    'Quick access to important support numbers.',
-                    'ముఖ్యమైన సహాయ నంబర్లను త్వరగా పొందండి.'
-                  )}
-                </p>
+                <p className="home-eyebrow">HELP WHEN YOU NEED IT</p>
+                <h2>{t('Emergency & Public Helplines', 'అత్యవసర మరియు ప్రజా హెల్ప్‌లైన్లు')}</h2>
+                <p>{t('Quick access to important support numbers.', 'ముఖ్యమైన సహాయ నంబర్లను త్వరగా పొందండి.')}</p>
               </div>
 
               <div className="emergency-grid glass-panel">
-                {emergencyContacts.map(
-                  ([label, number]) => (
-                    <a
-                      className="emergency-contact"
-                      href={`tel:${number}`}
-                      key={number}
-                    >
-                      <span>{label}</span>
-                      <strong>{number}</strong>
-                    </a>
-                  )
-                )}
+                {emergencyContacts.map(([label, number]) => (
+                  <a className="emergency-contact" href={`tel:${number}`} key={number}>
+                    <span>{label}</span>
+                    <strong>{number}</strong>
+                  </a>
+                ))}
               </div>
             </section>
           </>
@@ -780,57 +543,26 @@ function HomeDashboard({ area = {}, language = 'English', onLogout }) {
         {/* REGISTER COMPLAINT PAGE */}
         {activePage === 'register-complaint' && (
           <section className="complaint-page">
-            <button
-              className="module-back"
-              onClick={() => openPage('dashboard')}
-            >
+            <button className="module-back" onClick={() => openPage('dashboard')}>
               ← Dashboard
             </button>
 
             <div className="section-title-on-image">
-              <p className="home-eyebrow">
-                CITIZEN VOICE · PIE
-              </p>
-
+              <p className="home-eyebrow">CITIZEN VOICE · PIE</p>
               <h2>Register a Complaint</h2>
-
-              <p>
-                Choose the responsible department first,
-                then provide the issue and location details.
-              </p>
+              <p>Choose the responsible department first, then provide the issue and location details.</p>
             </div>
 
-            <form
-              className="complaint-form glass-panel"
-              onSubmit={submitComplaint}
-            >
+            <form className="complaint-form glass-panel" onSubmit={submitComplaint}>
               <div className="form-step-heading">
                 <span>01</span>
-
                 <div>
-                  <strong>
-                    {t(
-                      'Select Department / Service',
-                      'శాఖ / సేవను ఎంచుకోండి'
-                    )}
-                  </strong>
-
-                  <small>
-                    {t(
-                      'Choose the public service related to your complaint.',
-                      'మీ ఫిర్యాదుకు సంబంధించిన ప్రభుత్వ సేవను ఎంచుకోండి.'
-                    )}
-                  </small>
+                  <strong>{t('Select Department / Service', 'శాఖ / సేవను ఎంచుకోండి')}</strong>
+                  <small>{t('Choose the public service related to your complaint.', 'మీ ఫిర్యాదుకు సంబంధించిన ప్రభుత్వ సేవను ఎంచుకోండి.')}</small>
                 </div>
               </div>
 
-              <label className="field-label">
-                {t(
-                  'Department / Service Category *',
-                  'శాఖ / సేవ వర్గం *'
-                )}
-              </label>
-
+              <label className="field-label">{t('Department / Service Category *', 'శాఖ / సేవ వర్గం *')}</label>
               <select
                 value={department}
                 onChange={(event) => {
@@ -839,156 +571,65 @@ function HomeDashboard({ area = {}, language = 'English', onLogout }) {
                 }}
                 required
               >
-                <option value="">
-                  Select department or service
-                </option>
-
-                {Object.keys(complaintDepartments).map(
-                  (item) => (
-                    <option key={item} value={item}>
-                      {item}
-                    </option>
-                  )
-                )}
+                <option value="">Select department or service</option>
+                {Object.keys(complaintDepartments).map((item) => (
+                  <option key={item} value={item}>{item}</option>
+                ))}
               </select>
 
-              <label className="field-label">
-                {t(
-                  'Issue Category *',
-                  'సమస్య వర్గం *'
-                )}
-              </label>
-
+              <label className="field-label">{t('Issue Category *', 'సమస్య వర్గం *')}</label>
               <select
                 value={issueCategory}
-                onChange={(event) =>
-                  setIssueCategory(event.target.value)
-                }
+                onChange={(event) => setIssueCategory(event.target.value)}
                 required
                 disabled={!department}
               >
                 <option value="">
-                  {department
-                    ? 'Select issue category'
-                    : 'Select department first'}
+                  {department ? 'Select issue category' : 'Select department first'}
                 </option>
-
                 {issueOptions.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
+                  <option key={item} value={item}>{item}</option>
                 ))}
               </select>
 
               <div className="form-step-heading">
                 <span>02</span>
-
                 <div>
-                  <strong>
-                    {t(
-                      'Location Details',
-                      'ప్రాంత వివరాలు'
-                    )}
-                  </strong>
-
-                  <small>
-                    Provide the exact place so the issue can
-                    be identified.
-                  </small>
+                  <strong>{t('Location Details', 'ప్రాంత వివరాలు')}</strong>
+                  <small>Provide the exact place so the issue can be identified.</small>
                 </div>
               </div>
 
               <div className="form-grid">
-                <label>
-                  State *
-                  <input
-                    name="state"
-                    value={form.state}
-                    onChange={updateField}
-                    required
-                  />
+                <label>State *
+                  <input name="state" value={form.state} onChange={updateField} required />
                 </label>
-
-                <label>
-                  District *
-                  <input
-                    name="district"
-                    value={form.district}
-                    onChange={updateField}
-                    placeholder="Enter district"
-                    required
-                  />
+                <label>District *
+                  <input name="district" value={form.district} onChange={updateField} placeholder="Enter district" required />
                 </label>
-
-                <label>
-                  Mandal *
-                  <input
-                    name="mandal"
-                    value={form.mandal}
-                    onChange={updateField}
-                    placeholder="Enter mandal"
-                    required
-                  />
+                <label>Mandal *
+                  <input name="mandal" value={form.mandal} onChange={updateField} placeholder="Enter mandal" required />
                 </label>
-
-                <label>
-                  City / Village *
-                  <input
-                    name="city"
-                    value={form.city}
-                    onChange={updateField}
-                    placeholder="Enter city or village"
-                    required
-                  />
+                <label>City / Village *
+                  <input name="city" value={form.city} onChange={updateField} placeholder="Enter city or village" required />
                 </label>
-
-                <label>
-                  Ward Number
-                  <input
-                    name="ward"
-                    value={form.ward}
-                    onChange={updateField}
-                    placeholder="Enter ward number"
-                  />
+                <label>Ward Number
+                  <input name="ward" value={form.ward} onChange={updateField} placeholder="Enter ward number" />
                 </label>
-
-                <label className="full-field">
-                  Landmark / Exact Location *
-                  <input
-                    name="landmark"
-                    value={form.landmark}
-                    onChange={updateField}
-                    placeholder="Near school, bus stop, street name, etc."
-                    required
-                  />
+                <label className="full-field">Landmark / Exact Location *
+                  <input name="landmark" value={form.landmark} onChange={updateField} placeholder="Near school, bus stop, street name, etc." required />
                 </label>
               </div>
 
               <div className="form-step-heading">
                 <span>03</span>
-
                 <div>
-                  <strong>
-                    {t(
-                      'Issue Evidence',
-                      'సమస్య ఆధారాలు'
-                    )}
-                  </strong>
-
-                  <small>
-                    Explain the issue and attach a supporting
-                    photo if available.
-                  </small>
+                  <strong>{t('Issue Evidence', 'సమస్య ఆధారాలు')}</strong>
+                  <small>Explain the issue and attach a supporting photo if available.</small>
                 </div>
               </div>
 
-              <label className="field-label">
-                {t(
-                  'Complaint Description *',
-                  'ఫిర్యాదు వివరణ *'
-                )}
-              </label>
-
+              <label className="field-label">{t('Complaint Description *', 'ఫిర్యాదు వివరణ *')}</label>
               <textarea
                 name="description"
                 value={form.description}
@@ -998,60 +639,33 @@ function HomeDashboard({ area = {}, language = 'English', onLogout }) {
                 required
               />
 
-              <label className="field-label">
-                {t(
-                  'Upload Photo (optional)',
-                  'ఫోటో అప్‌లోడ్ (ఐచ్ఛికం)'
-                )}
-              </label>
-
+              <label className="field-label">{t('Upload Photo (optional)', 'ఫోటో అప్‌లోడ్ (ఐచ్ఛికం)')}</label>
               <input
                 className="photo-input"
                 type="file"
                 accept="image/*"
-                onChange={(event) =>
-                  setPhotoName(
-                    event.target.files?.[0]?.name || ''
-                  )
-                }
+                onChange={(event) => setPhotoName(event.target.files?.[0]?.name || '')}
               />
 
-              {photoName && (
-                <p className="selected-photo">
-                  Selected: {photoName}
-                </p>
-              )}
+              {photoName && <p className="selected-photo">Selected: {photoName}</p>}
+
+              <button type="button" className="voice-input-button" onClick={() => startVoiceInput('complaint')}>
+                🎙 {t('Speak Complaint', 'వాయిస్ ద్వారా నమోదు')}
+              </button>
 
               <div className="ai-assist-note">
-                <strong>
-                  ✦ PIE · IBM watsonx.ai planned integration
-                </strong>
-
+                <strong>✦ PIE · IBM watsonx.ai planned integration</strong>
                 <span>
-                  AI-assisted Telugu/English complaint
-                  understanding, classification and
-                  summarisation will be enabled after the
-                  secure backend/API is connected. Every
-                  complaint remains subject to authorised
-                  human review.
+                  AI-assisted Telugu/English complaint understanding, classification and summarisation will be enabled after the secure backend/API is connected. Every complaint remains subject to authorised human review.
                 </span>
               </div>
 
-              <button
-                className="submit-complaint"
-                type="submit"
-              >
-                {t(
-                  'Submit Complaint',
-                  'ఫిర్యాదు పంపండి'
-                )}{' '}
-                <span>→</span>
+              <button className="submit-complaint" type="submit">
+                {t('Submit Complaint', 'ఫిర్యాదు పంపండి')} <span>→</span>
               </button>
 
               <p className="form-footnote">
-                Frontend demo only: this creates a local demo
-                reference on this browser. It does not yet
-                submit an official government complaint.
+                Frontend demo only: this creates a local demo reference on this browser. It does not yet submit an official government complaint.
               </p>
             </form>
           </section>
@@ -1060,108 +674,42 @@ function HomeDashboard({ area = {}, language = 'English', onLogout }) {
         {/* COMPLAINTS PAGE */}
         {activePage === 'my-complaints' && (
           <section className="content-page complaints-page">
-            <button
-              className="module-back"
-              onClick={() => openPage('dashboard')}
-            >
-              ← Dashboard
-            </button>
-
-            <p className="home-eyebrow">
-              CITIZEN VOICE
-            </p>
-
-            <h1>
-              {t('Complaints', 'ఫిర్యాదులు')}
-            </h1>
-
-            <p className="page-intro">
-              Complaints submitted from this browser are
-              listed here.
-            </p>
+            <button className="module-back" onClick={() => openPage('dashboard')}>← Dashboard</button>
+            <p className="home-eyebrow">CITIZEN VOICE</p>
+            <h1>{t('Complaints', 'ఫిర్యాదులు')}</h1>
+            <p className="page-intro">Complaints submitted from this browser are listed here.</p>
 
             <div className="complaints-actions">
-              <button
-                className="submit-complaint"
-                onClick={() =>
-                  openPage('register-complaint')
-                }
-              >
-                {t(
-                  'Register a Complaint',
-                  'ఫిర్యాదు నమోదు'
-                )}{' '}
-                →
+              <button className="submit-complaint" onClick={() => openPage('register-complaint')}>
+                {t('Register a Complaint', 'ఫిర్యాదు నమోదు')} →
               </button>
-
-              <button
-                className="complaints-ai-button"
-                onClick={() => setAssistantOpen(true)}
-              >
-                ✦{' '}
-                {t(
-                  'Ask AI Assistant',
-                  'AI సహాయకుడిని అడగండి'
-                )}
+              <button className="complaints-ai-button" onClick={() => setAssistantOpen(true)}>
+                ✦ {t('Ask AI Assistant', 'AI సహాయకుడిని అడగండి')}
               </button>
             </div>
 
             {complaints.length === 0 ? (
               <div className="empty-state">
                 <span>📄</span>
-
                 <h3>No complaints submitted yet</h3>
-
-                <p>
-                  Your submitted complaint references will
-                  appear here.
-                </p>
-
-                <button
-                  className="submit-complaint"
-                  onClick={() =>
-                    openPage('register-complaint')
-                  }
-                >
+                <p>Your submitted complaint references will appear here.</p>
+                <button className="submit-complaint" onClick={() => openPage('register-complaint')}>
                   Register a Complaint →
                 </button>
               </div>
             ) : (
               <div className="complaint-list">
                 {complaints.map((item) => (
-                  <article
-                    className="complaint-record"
-                    key={item.id}
-                  >
+                  <article className="complaint-record" key={item.id}>
                     <div className="record-top">
                       <strong>{item.id}</strong>
                       <span>{item.status}</span>
                     </div>
-
                     <h3>{item.issueCategory}</h3>
-
                     <p>{item.department}</p>
-
-                    <p>
-                      📍{' '}
-                      {[
-                        item.landmark,
-                        item.city,
-                        item.mandal,
-                        item.district,
-                      ]
-                        .filter(Boolean)
-                        .join(', ')}
-                    </p>
-
+                    <p>📍 {[item.landmark, item.city, item.mandal, item.district].filter(Boolean).join(', ')}</p>
                     <p>{item.description}</p>
-
-                    <small>
-                      {item.createdAt}
-                      {item.photoName
-                        ? ` · Photo: ${item.photoName}`
-                        : ''}
-                    </small>
+                    <small>{item.createdAt}{item.photoName ? ` · Photo: ${item.photoName}` : ''}</small>
                   </article>
                 ))}
               </div>
@@ -1172,78 +720,31 @@ function HomeDashboard({ area = {}, language = 'English', onLogout }) {
         {/* GOVERNANCE PAGE */}
         {activePage === 'governance' && (
           <section className="content-page glass-panel">
-            <button
-              className="module-back"
-              onClick={() => openPage('dashboard')}
-            >
-              ← Dashboard
-            </button>
-
-            <p className="home-eyebrow">
-              OPEN & ACCOUNTABLE GOVERNANCE
-            </p>
-
+            <button className="module-back" onClick={() => openPage('dashboard')}>← Dashboard</button>
+            <p className="home-eyebrow">OPEN & ACCOUNTABLE GOVERNANCE</p>
             <h1>Governance</h1>
-
-            <p className="page-intro">
-              Explore official government information and
-              public financial records for your area.
-            </p>
+            <p className="page-intro">Explore official government information and public financial records for your area.</p>
 
             <div className="governance-grid">
               {[
-                [
-                  '📜',
-                  'Government Orders (GOs)',
-                  'Published orders, notifications and department circulars.',
-                ],
-                [
-                  '⚖️',
-                  'Bills & Acts',
-                  'Public bills, acts, policies and legislative information.',
-                ],
-                [
-                  '📊',
-                  'Budget Allocation',
-                  'Published department, project and local development allocations.',
-                ],
-                [
-                  '📍',
-                  'Your Ward Development',
-                  'Ward-linked projects and allocations where official data is available.',
-                ],
+                ['📜', 'Government Orders (GOs)', 'Published orders, notifications and department circulars.'],
+                ['⚖️', 'Bills & Acts', 'Public bills, acts, policies and legislative information.'],
+                ['📊', 'Budget Allocation', 'Published department, project and local development allocations.'],
+                ['📍', 'Your Ward Development', 'Ward-linked projects and allocations where official data is available.'],
               ].map(([icon, title, description]) => (
-                <article
-                  className="governance-card"
-                  key={title}
-                >
+                <article className="governance-card" key={title}>
                   <span>{icon}</span>
                   <h3>{title}</h3>
                   <p>{description}</p>
-                  <small>
-                    Official data connection required
-                  </small>
+                  <small>Official data connection required</small>
                 </article>
               ))}
             </div>
 
             <div className="ward-budget-note">
               <strong>Your area:</strong>{' '}
-              {[
-                area.ward,
-                area.city,
-                area.mandal,
-                area.district,
-              ]
-                .filter(Boolean)
-                .join(', ') || 'Area details not available'}
-
-              <p>
-                Ward-wise budget figures will be displayed
-                only when verified official allocation
-                records are connected. No estimated amounts
-                will be shown.
-              </p>
+              {[area.ward, area.city, area.mandal, area.district].filter(Boolean).join(', ') || 'Area details not available'}
+              <p>Ward-wise budget figures will be displayed only when verified official allocation records are connected. No estimated amounts will be shown.</p>
             </div>
           </section>
         )}
@@ -1251,21 +752,9 @@ function HomeDashboard({ area = {}, language = 'English', onLogout }) {
         {/* JOB UPDATES PAGE */}
         {activePage === 'job-updates' && (
           <section className="content-page glass-panel">
-            <button
-              className="module-back"
-              onClick={() => openPage('dashboard')}
-            >
-              ← Dashboard
-            </button>
-
-            <p className="home-eyebrow">
-              CAREER & EMPLOYMENT INFORMATION
-            </p>
-
-            <h1>
-              {t('Job Updates', 'ఉద్యోగ సమాచారం')}
-            </h1>
-
+            <button className="module-back" onClick={() => openPage('dashboard')}>← Dashboard</button>
+            <p className="home-eyebrow">CAREER & EMPLOYMENT INFORMATION</p>
+            <h1>{t('Job Updates', 'ఉద్యోగ సమాచారం')}</h1>
             <p className="page-intro">
               {t(
                 'Explore employment information, apprenticeship opportunities and skill development resources.',
@@ -1276,95 +765,52 @@ function HomeDashboard({ area = {}, language = 'English', onLogout }) {
             <div className="job-info-grid">
               <article className="job-info-card">
                 <span>🏛️</span>
-
-                <h3>
-                  {t(
-                    'Government Jobs',
-                    'ప్రభుత్వ ఉద్యోగాలు'
-                  )}
-                </h3>
-
-                <p>
-                  {t(
-                    'Government recruitment notifications and application information.',
-                    'ప్రభుత్వ నియామక ప్రకటనలు మరియు దరఖాస్తు సమాచారం.'
-                  )}
-                </p>
-
-                <small>
-                  {t(
-                    'Official source connection pending',
-                    'అధికారిక సోర్స్ కనెక్షన్ పెండింగ్'
-                  )}
-                </small>
+                <h3>{t('Government Jobs', 'ప్రభుత్వ ఉద్యోగాలు')}</h3>
+                <p>{t('Government recruitment notifications and application information.', 'ప్రభుత్వ నియామక ప్రకటనలు మరియు దరఖాస్తు సమాచారం.')}</p>
+                <small>{t('Official source connection pending', 'అధికారిక సోర్స్ కనెక్షన్ పెండింగ్')}</small>
               </article>
-
               <article className="job-info-card">
                 <span>🎓</span>
-
-                <h3>
-                  {t(
-                    'Apprenticeships',
-                    'అప్రెంటిస్‌షిప్‌లు'
-                  )}
-                </h3>
-
-                <p>
-                  {t(
-                    'Training and apprenticeship opportunities for eligible candidates.',
-                    'అర్హులైన అభ్యర్థులకు శిక్షణ మరియు అప్రెంటిస్‌షిప్ అవకాశాలు.'
-                  )}
-                </p>
-
-                <small>
-                  {t(
-                    'Verified listings pending',
-                    'ధృవీకరించిన వివరాలు త్వరలో'
-                  )}
-                </small>
+                <h3>{t('Apprenticeships', 'అప్రెంటిస్‌షిప్‌లు')}</h3>
+                <p>{t('Training and apprenticeship opportunities for eligible candidates.', 'అర్హులైన అభ్యర్థులకు శిక్షణ మరియు అప్రెంటిస్‌షిప్ అవకాశాలు.')}</p>
+                <small>{t('Verified listings pending', 'ధృవీకరించిన వివరాలు త్వరలో')}</small>
               </article>
-
               <article className="job-info-card">
                 <span>💻</span>
-
-                <h3>
-                  {t(
-                    'Skill Development',
-                    'నైపుణ్య అభివృద్ధి'
-                  )}
-                </h3>
-
-                <p>
-                  {t(
-                    'Explore career skills, learning programmes and employment preparation.',
-                    'కెరీర్ నైపుణ్యాలు, అభ్యాస కార్యక్రమాలు మరియు ఉద్యోగ సన్నద్ధత.'
-                  )}
-                </p>
-
-                <small>
-                  {t(
-                    'Information section',
-                    'సమాచార విభాగం'
-                  )}
-                </small>
+                <h3>{t('Skill Development', 'నైపుణ్య అభివృద్ధి')}</h3>
+                <p>{t('Explore career skills, learning programmes and employment preparation.', 'కెరీర్ నైపుణ్యాలు, అభ్యాస కార్యక్రమాలు మరియు ఉద్యోగ సన్నద్ధత.')}</p>
+                <small>{t('Information section', 'సమాచార విభాగం')}</small>
               </article>
             </div>
 
             <div className="job-source-note">
-              <strong>
-                ✦{' '}
-                {t(
-                  'Verified Information Only',
-                  'ధృవీకరించిన సమాచారం మాత్రమే'
-                )}
-              </strong>
+              <strong>✦ {t('Verified Information Only', 'ధృవీకరించిన సమాచారం మాత్రమే')}</strong>
+              <p>{t(
+                'Live vacancies and application links will appear after official sources are connected. No sample vacancy is presented as a real job.',
+                'అధికారిక సోర్సులు అనుసంధానించిన తర్వాత ఉద్యోగ ఖాళీలు మరియు దరఖాస్తు లింకులు కనిపిస్తాయి.'
+              )}</p>
+            </div>
+          </section>
+        )}
 
-              <p>
-                {t(
-                  'Live vacancies and application links will appear after official sources are connected. No sample vacancy is presented as a real job.',
-                  'అధికారిక సోర్సులు అనుసంధానించిన తర్వాత ఉద్యోగ ఖాళీలు మరియు దరఖాస్తు లింకులు కనిపిస్తాయి.'
-                )}
-              </p>
+        {/* LATEST UPDATES PAGE */}
+        {activePage === 'latest-updates' && (
+          <section className="content-page glass-panel">
+            <button className="module-back" onClick={() => openPage('dashboard')}>← Dashboard</button>
+            <p className="home-eyebrow">PRAJA VAANI AP · PUBLIC INFORMATION</p>
+            <h1>{t('Latest Updates', 'తాజా సమాచారం')}</h1>
+            <p className="page-intro">
+              {t(
+                'Government announcements, public-service notices and verified updates will appear here after official sources are connected.',
+                'అధికారిక సోర్సులు అనుసంధానించిన తర్వాత ప్రభుత్వ ప్రకటనలు, ప్రజా సేవల సమాచారం ఇక్కడ కనిపిస్తాయి.'
+              )}
+            </p>
+            <div className="job-source-note">
+              <strong>{t('Official updates connection pending', 'అధికారిక సమాచారం అనుసంధానం పెండింగ్')}</strong>
+              <p>{t(
+                'No unverified or sample announcement is displayed as an official update.',
+                'ధృవీకరించని లేదా నమూనా ప్రకటనలను అధికారిక సమాచారంగా చూపించము.'
+              )}</p>
             </div>
           </section>
         )}
@@ -1373,91 +819,48 @@ function HomeDashboard({ area = {}, language = 'English', onLogout }) {
       {/* AI ASSISTANT */}
       <div className="floating-ai-assistant">
         {assistantOpen && (
-          <section
-            className="ai-chat-panel"
-            aria-label="IBM watsonx.ai – PRAJA Intelligence Engine (PIE)"
-          >
+          <section className="ai-chat-panel pie-chat-window" aria-label="WATSONX PIE assistant">
             <header>
               <div>
-                <strong>IBM watsonx.ai</strong>
-
+                <strong>WATSONX PIE</strong>
                 <small>
-                  PRAJA INTELLIGENCE ENGINE (PIE) ·{' '}
-                  {isTelugu
-                    ? 'తెలుగు / English సహాయం'
-                    : 'Telugu / English support'}
+                  IBM watsonx.ai · {isTelugu ? 'తెలుగు / English సహాయం' : 'Telugu / English support'}
                 </small>
               </div>
-
-              <button
-                onClick={() => setAssistantOpen(false)}
-                aria-label="Close assistant"
-              >
-                ×
-              </button>
+              <button type="button" onClick={() => setAssistantOpen(false)} aria-label="Close assistant">×</button>
             </header>
 
             <div className="ai-chat-messages">
-              {assistantMessages.map(
-                (message, index) => (
-                  <div
-                    key={index}
-                    className={`ai-chat-message ${message.role}`}
-                  >
-                    {message.text}
-                  </div>
-                )
-              )}
+              {assistantMessages.map((message, index) => (
+                <div key={index} className={`ai-chat-message ${message.role}`}>
+                  {message.text}
+                </div>
+              ))}
             </div>
 
             <div className="ai-chat-compose">
-              <button
-                type="button"
-                onClick={() =>
-                  startVoiceInput('assistant')
-                }
-                title="Voice input"
-              >
-                🎙
-              </button>
-
+              <button type="button" onClick={() => startVoiceInput('assistant')} title="Voice input">🎙</button>
               <input
                 value={assistantInput}
-                onChange={(event) =>
-                  setAssistantInput(event.target.value)
-                }
+                onChange={(event) => setAssistantInput(event.target.value)}
                 onKeyDown={(event) => {
-                  if (event.key === 'Enter') {
-                    sendAssistantMessage();
-                  }
+                  if (event.key === 'Enter') sendAssistantMessage();
                 }}
-                placeholder={
-                  isTelugu
-                    ? 'మీ సందేశం టైప్ చేయండి...'
-                    : 'Type your message...'
-                }
+                placeholder={isTelugu ? 'మీ సందేశం టైప్ చేయండి...' : 'Type your message...'}
               />
-
-              <button
-                type="button"
-                onClick={sendAssistantMessage}
-              >
-                ➤
-              </button>
+              <button type="button" onClick={sendAssistantMessage}>➤</button>
             </div>
 
             <p className="ai-chat-disclaimer">
-              Frontend demo · Live watsonx.ai responses
-              require backend connection.
+              Frontend demo · Live watsonx.ai responses require backend connection.
             </p>
           </section>
         )}
 
         <button
-          className="floating-ai-button"
-          onClick={() =>
-            setAssistantOpen((value) => !value)
-          }
+          type="button"
+          className="floating-ai-button pie-floating-trigger"
+          onClick={() => setAssistantOpen((value) => !value)}
           aria-label="Open AI Assistant"
         >
           <span>✦</span>
@@ -1467,28 +870,18 @@ function HomeDashboard({ area = {}, language = 'English', onLogout }) {
 
       {/* FOOTER */}
       <footer className="home-footer">
-        <div className="footer-brand">
-          PRAJA VAANI AP
-        </div>
-
+        <div className="footer-brand">PRAJA VAANI AP</div>
         <p>Government in Every Citizen's Pocket</p>
-
-        <span>
-          DEMOCRACY IN ACTION · SWARNA ANDHRA 2047
-        </span>
-
+        <span>DEMOCRACY IN ACTION · SWARNA ANDHRA 2047</span>
         <div className="footer-divider"></div>
-
         <p className="footer-credit">
           Created by{' '}
           <strong
             style={{
-              fontFamily:
-                "'Trebuchet MS', 'Segoe UI', sans-serif",
+              fontFamily: "'Trebuchet MS', 'Segoe UI', sans-serif",
               fontWeight: 800,
               letterSpacing: '0.35px',
-              textShadow:
-                '0 1px 8px rgba(0, 0, 0, 0.28)',
+              textShadow: '0 1px 8px rgba(0, 0, 0, 0.28)',
             }}
           >
             Sri Harsha Vadrevu and Team

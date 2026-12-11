@@ -77,7 +77,7 @@ const translations = {
 
 function App() {
   const [language, setLanguage] = useState<'English' | 'Telugu'>('English');
-  const [mode, setMode] = useState('citizen');
+  const [mode, setMode] = useState<'citizen' | 'admin'>('citizen');
   const [loggedIn, setLoggedIn] = useState(false);
   const [error, setError] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -113,7 +113,7 @@ function App() {
 
     const values = Object.values(area);
 
-    if (values.some((value) => !String(value).trim())) {
+    if (values.some((value) => !value.trim())) {
       setError(t.invalid);
       return;
     }
@@ -141,12 +141,20 @@ function App() {
     setLoggedIn(false);
     setMode('citizen');
     setError('');
+    setMenuOpen(false);
+
     setArea({
       district: '',
       mandal: '',
       city: '',
       ward: '',
       pin: '',
+    });
+
+    <div className="app"></div>
+    setAdmin({
+      email: '',
+      password: '',
     });
   };
 
@@ -160,14 +168,26 @@ function App() {
 
       {!loggedIn ? (
         <main className="login-page">
+          {/* Background video */}
           <div className="login-background">
-            <div className="background-slideshow">
-              <img src="/images/ap-farming.jpg" alt="Andhra Pradesh farming" />
-              <img src="/images/ap-temple.jpg" alt="Andhra Pradesh temple" />
-              <img src="/images/ap-bridge.jpg" alt="Andhra Pradesh bridge" />
-              <img src="/images/ap-village.jpg" alt="Andhra Pradesh village" />
+            <div className="login-video-background">
+              <video
+                className="login-background-video"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                aria-hidden="true"
+              >
+                <source
+                  src="/images/videos/login-background.mp4"
+                  type="video/mp4"
+                />
+              </video>
             </div>
 
+            {/* Existing background effects */}
             <div className="background-overlay"></div>
             <div className="tricolour-light saffron-light"></div>
             <div className="tricolour-light white-light"></div>
@@ -191,6 +211,7 @@ function App() {
             <div className="login-top-actions">
               <div className="language-switch">
                 <button
+                  type="button"
                   className={language === 'English' ? 'active' : ''}
                   onClick={() => setLanguage('English')}
                 >
@@ -198,6 +219,7 @@ function App() {
                 </button>
 
                 <button
+                  type="button"
                   className={language === 'Telugu' ? 'active' : ''}
                   onClick={() => setLanguage('Telugu')}
                 >
@@ -207,6 +229,7 @@ function App() {
 
               <div className="menu-wrapper">
                 <button
+                  type="button"
                   className="menu-button"
                   onClick={() => setMenuOpen(!menuOpen)}
                   aria-label="Open menu"
@@ -218,6 +241,7 @@ function App() {
                 {menuOpen && (
                   <div className="dropdown-menu">
                     <button
+                      type="button"
                       onClick={() => {
                         setMode('citizen');
                         setMenuOpen(false);
@@ -228,6 +252,7 @@ function App() {
                     </button>
 
                     <button
+                      type="button"
                       onClick={() => {
                         setMode('admin');
                         setMenuOpen(false);
@@ -295,6 +320,7 @@ function App() {
                       onChange={updateArea}
                       placeholder={t.districtPlaceholder}
                       autoComplete="address-level1"
+                      required
                     />
                   </div>
 
@@ -306,6 +332,7 @@ function App() {
                       value={area.mandal}
                       onChange={updateArea}
                       placeholder={t.mandalPlaceholder}
+                      required
                     />
                   </div>
 
@@ -317,6 +344,7 @@ function App() {
                       value={area.city}
                       onChange={updateArea}
                       placeholder={t.cityPlaceholder}
+                      required
                     />
                   </div>
 
@@ -329,6 +357,7 @@ function App() {
                         value={area.ward}
                         onChange={updateArea}
                         placeholder={t.wardPlaceholder}
+                        required
                       />
                     </div>
 
@@ -353,6 +382,7 @@ function App() {
                           setError('');
                         }}
                         placeholder="000000"
+                        required
                       />
                     </div>
                   </div>
@@ -376,10 +406,10 @@ function App() {
                       type="email"
                       value={admin.email}
                       onChange={(event) =>
-                        setAdmin({
-                          ...admin,
+                        setAdmin((previous) => ({
+                          ...previous,
                           email: event.target.value,
-                        })
+                        }))
                       }
                       placeholder={t.emailPlaceholder}
                       required
@@ -392,10 +422,10 @@ function App() {
                       type="password"
                       value={admin.password}
                       onChange={(event) =>
-                        setAdmin({
-                          ...admin,
+                        setAdmin((previous) => ({
+                          ...previous,
                           password: event.target.value,
-                        })
+                        }))
                       }
                       placeholder={t.passwordPlaceholder}
                       required
@@ -418,6 +448,7 @@ function App() {
               <div className="login-panel-footer">
                 {mode === 'citizen' ? (
                   <button
+                    type="button"
                     className="switch-login"
                     onClick={() => {
                       setMode('admin');
@@ -428,6 +459,7 @@ function App() {
                   </button>
                 ) : (
                   <button
+                    type="button"
                     className="switch-login"
                     onClick={() => {
                       setMode('citizen');
@@ -450,7 +482,11 @@ function App() {
           </footer>
         </main>
       ) : (
-        <HomeDashboard area={area} language={language} onLogout={resetLogin} />
+        <HomeDashboard
+          area={area}
+          language={language}
+          onLogout={resetLogin}
+        />
       )}
     </div>
   );

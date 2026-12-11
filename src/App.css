@@ -2266,17 +2266,6 @@ body {
   overflow: hidden;
   background: transparent !important;
 }
-
-.home-background-slideshow {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  z-index: 0;
-  pointer-events: none;
-}
-
 .home-background-video {
   position: absolute;
   inset: 0;
@@ -2377,6 +2366,941 @@ body {
     rgba(16, 35, 58, 0.20),
     rgba(16, 35, 58, 0.48)
   );
+}
+
+/* PRAJA VAANI AP - LOGIN VIDEO BACKGROUND */
+
+.login-page {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: transparent !important;
+}
+
+.login-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  background: #182b46;
+  pointer-events: none;
+}
+
+.login-video-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.login-background-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* Keep the existing video overlay */
+.background-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(24, 43, 70, 0.62),
+      rgba(24, 43, 70, 0.25),
+      rgba(24, 43, 70, 0.55)
+    ),
+    linear-gradient(
+      0deg,
+      rgba(24, 43, 70, 0.38),
+      rgba(255, 255, 255, 0.08)
+    );
+}
+
+/* Existing tricolour light effects */
+.tricolour-light {
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Keep login content above the video */
+.login-topbar,
+.login-main,
+.login-footer {
+  position: relative;
+  z-index: 5;
+}
+
+/* Mobile video background */
+@media (max-width: 768px) {
+  .login-background-video {
+    object-position: center center;
+  }
+}
+
+/* =========================================
+   PRAJA VAANI AP - FUTURISTIC LOGIN DESIGN
+   Final Login Page Overrides
+========================================= */
+
+.login-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #071426 !important;
+  color: #f4faff;
+}
+
+/* Background video */
+.login-background {
+  position: absolute !important;
+  inset: 0;
+  z-index: 0 !important;
+  overflow: hidden;
+  pointer-events: none;
+  background: #071426;
+}
+
+.login-video-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.login-background-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Cinematic dark overlay */
+.background-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(4, 15, 31, 0.82),
+      rgba(7, 25, 48, 0.48),
+      rgba(4, 15, 31, 0.78)
+    ),
+    linear-gradient(
+      0deg,
+      rgba(3, 13, 27, 0.72),
+      rgba(5, 20, 39, 0.15)
+    );
+}
+
+/* Tricolour atmospheric lights */
+.tricolour-light {
+  z-index: 2;
+  opacity: 0.15;
+  filter: blur(110px);
+}
+
+/* Main content above background */
+.login-topbar,
+.login-main,
+.login-footer {
+  position: relative;
+  z-index: 5;
+}
+
+/* Header */
+.login-topbar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  min-height: 82px;
+  padding: 13px 5%;
+  background: rgba(5, 19, 38, 0.68) !important;
+  border-bottom: 1px solid rgba(100, 210, 255, 0.2) !important;
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Logo */
+.brand-logo {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 3px;
+  border: 1px solid rgba(87, 215, 255, 0.65);
+  box-shadow: 0 0 20px rgba(48, 190, 255, 0.22);
+}
+
+.login-topbar .brand-name {
+  color: #f4fbff !important;
+  background: none !important;
+  -webkit-text-fill-color: #f4fbff !important;
+  font-size: 22px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1.4px;
+  text-shadow: 0 0 16px rgba(80, 205, 255, 0.3);
+}
+
+.login-topbar .brand-tagline {
+  color: #91dfff !important;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2.3px;
+}
+
+/* Language switch */
+.language-switch {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(112, 213, 255, 0.25) !important;
+  border-radius: 30px;
+  backdrop-filter: blur(15px);
+}
+
+.language-switch button {
+  color: #d9efff !important;
+  cursor: pointer;
+}
+
+.language-switch button.active {
+  color: #06182d !important;
+  background: linear-gradient(135deg, #8de8ff, #39bfff) !important;
+  box-shadow: 0 0 15px rgba(57, 191, 255, 0.3);
+}
+
+/* Menu */
+.menu-button {
+  color: #a8eaff !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(112, 213, 255, 0.35) !important;
+}
+
+.dropdown-menu {
+  background: rgba(8, 28, 51, 0.94) !important;
+  border: 1px solid rgba(94, 207, 255, 0.35) !important;
+  backdrop-filter: blur(25px);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+}
+
+.dropdown-menu button {
+  color: #e4f6ff !important;
+}
+
+.dropdown-menu button:hover {
+  background: rgba(63, 190, 255, 0.15) !important;
+}
+
+/* Main layout */
+.login-main {
+  width: min(1240px, 90%);
+  margin: auto;
+  padding: 48px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 450px);
+  align-items: center;
+  gap: clamp(35px, 6vw, 85px);
+}
+
+/* Hero text */
+.login-intro {
+  max-width: 650px;
+  color: #f4faff;
+}
+
+.hero-eyebrow {
+  color: #b9edff !important;
+  background: rgba(36, 164, 220, 0.12) !important;
+  border: 1px solid rgba(99, 213, 255, 0.4) !important;
+  border-radius: 30px;
+  backdrop-filter: blur(12px);
+}
+
+.login-main-title {
+  font-family: 'Cinzel', serif !important;
+  font-size: clamp(38px, 5vw, 66px) !important;
+  line-height: 1.2 !important;
+  font-weight: 800 !important;
+  color: #f3fbff !important;
+  text-shadow: 0 4px 25px rgba(0, 0, 0, 0.65);
+}
+
+.login-main-title span {
+  color: #70ddff !important;
+  text-shadow: 0 0 25px rgba(59, 192, 255, 0.3);
+}
+
+.login-main-description,
+.login-main-note {
+  color: #d7eafa !important;
+  font-size: 15px !important;
+  line-height: 1.9;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.login-bottom-tagline {
+  color: #8fe4ff !important;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* Login glass card */
+.login-panel {
+  width: 100%;
+  max-width: 450px;
+  padding: 36px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 25px !important;
+
+  background: rgba(8, 29, 53, 0.55) !important;
+  border: 1px solid rgba(130, 221, 255, 0.35) !important;
+
+  backdrop-filter: blur(28px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(160%) !important;
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.35),
+    0 0 30px rgba(45, 177, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+
+  animation: loginCardAppear 0.8s ease both;
+}
+
+.login-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(105, 220, 255, 0.12),
+    transparent 45%,
+    rgba(255, 255, 255, 0.025)
+  );
+}
+
+.login-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes loginCardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Card heading */
+.login-heading {
+  color: #f1fbff !important;
+  font-family: 'Cinzel', serif !important;
+  font-size: 27px !important;
+  font-weight: 800;
+  text-align: center;
+}
+
+.login-subtitle {
+  color: #acd6ec !important;
+}
+
+.login-panel-icon {
+  color: #73dcff !important;
+}
+
+/* Form labels */
+.login-form label {
+  color: #d7f2ff !important;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Input fields */
+.login-form input,
+.login-form select {
+  width: 100%;
+  min-height: 49px;
+  padding: 12px 14px;
+
+  color: #f2faff !important;
+  background: rgba(255, 255, 255, 0.075) !important;
+
+  border: 1px solid rgba(143, 219, 255, 0.28) !important;
+  border-radius: 12px;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  transition: all 0.3s ease;
+}
+
+.login-form input::placeholder {
+  color: rgba(208, 232, 246, 0.58);
+}
+
+.login-form input:hover {
+  border-color: rgba(107, 219, 255, 0.65) !important;
+}
+
+.login-form input:focus,
+.login-form select:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: #5bd5ff !important;
+  box-shadow:
+    0 0 0 3px rgba(64, 193, 255, 0.12),
+    0 0 18px rgba(64, 193, 255, 0.12) !important;
+}
+
+/* Login button */
+.login-submit {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 8px;
+
+  color: #041a2c !important;
+  background: linear-gradient(110deg, #9cecff, #42c5ff, #a4f2ff) !important;
+
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  border-radius: 12px;
+
+  font-weight: 900;
+  letter-spacing: 0.5px;
+
+  box-shadow: 0 8px 25px rgba(48, 185, 255, 0.2);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.login-submit:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(48, 185, 255, 0.35);
+}
+
+.login-submit:active {
+  transform: scale(0.98);
+}
+
+/* Footer links */
+.login-panel-footer {
+  border-top: 1px solid rgba(140, 218, 255, 0.2);
+}
+
+.login-panel-footer p {
+  color: #8dbbd3 !important;
+}
+
+.switch-login {
+  color: #83e1ff !important;
+  background: transparent !important;
+  font-weight: 800;
+}
+
+.login-error {
+  color: #ffaaaa !important;
+}
+
+/* Bottom footer */
+.login-footer {
+  color: #b9eaff !important;
+  background: rgba(4, 19, 37, 0.55) !important;
+  border-top: 1px solid rgba(103, 208, 255, 0.2);
+  backdrop-filter: blur(18px);
+}
+
+/* Mobile layout */
+@media (max-width: 850px) {
+  .login-main {
+    width: min(540px, 90%);
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 38px 0;
+  }
+
+  .login-intro {
+    text-align: center;
+    margin: auto;
+  }
+
+  .login-main-title {
+    font-size: 39px !important;
+  }
+
+  .login-panel {
+    margin: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .login-topbar {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-logo {
+    width: 42px;
+    height: 42px;
+  }
+
+  .login-topbar .brand-name {
+    font-size: 15px !important;
+    letter-spacing: 0.5px;
+  }
+
+  .brand-tagline {
+    font-size: 7px !important;
+    letter-spacing: 1.2px !important;
+  }
+
+  .login-top-actions {
+    gap: 6px;
+  }
+
+  .language-switch button {
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+
+  .menu-button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .login-main {
+    width: 92%;
+    padding: 28px 0;
+  }
+
+  .login-main-title {
+    font-size: 34px !important;
+  }
+
+  .login-panel {
+    padding: 25px 19px;
+    animation: none;
+  }
+
+  .login-heading {
+    font-size: 23px !important;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .login-panel,
+  .login-intro,
+  .login-submit,
+  .tricolour-light {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =====================================
+   PRAJA VAANI AP - TRICOLOUR GLOW EFFECT
+===================================== */
+
+.login-page {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Right-side tricolour glow */
+
+.login-page::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  right: -180px;
+  width: 48%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+
+  background:
+    radial-gradient(ellipse at 75% 20%,
+      rgba(255, 153, 51, 0.30), transparent 48%),
+    radial-gradient(ellipse at 85% 50%,
+      rgba(255, 255, 255, 0.22), transparent 48%),
+    radial-gradient(ellipse at 75% 82%,
+      rgba(19, 136, 8, 0.32), transparent 48%);
+
+  filter: blur(35px);
+  animation: tricolourGlow 7s ease-in-out infinite alternate;
+}
+
+/* Animated tricolour light beam */
+
+.login-page::before {
+  content: "";
+  position: fixed;
+  top: -20%;
+  right: 4%;
+  width: 5px;
+  height: 140%;
+  pointer-events: none;
+  z-index: 1;
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    #ff9933,
+    #ffffff,
+    #138808,
+    transparent
+  );
+
+  box-shadow:
+    0 0 18px rgba(255,153,51,.8),
+    0 0 35px rgba(255,255,255,.5),
+    0 0 55px rgba(19,136,8,.7);
+
+  opacity: .7;
+  animation: tricolourBeam 6s ease-in-out infinite;
+}
+
+@keyframes tricolourGlow {
+  0% {
+    transform: translateY(-25px) scale(.9);
+    opacity: .55;
+  }
+  100% {
+    transform: translateY(25px) scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes tricolourBeam {
+  0%, 100% {
+    transform: translateY(-35px);
+    opacity: .35;
+  }
+  50% {
+    transform: translateY(35px);
+    opacity: .9;
+  }
+}
+
+/* Keep login content above effects */
+
+.login-topbar,
+.login-main,
+.login-footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* Glassmorphism login panel */
+
+.login-panel {
+  position: relative;
+  z-index: 3;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255,255,255,.18);
+  box-shadow:
+    0 0 30px rgba(255,255,255,.05),
+    0 0 45px rgba(255,153,51,.08),
+    0 0 55px rgba(19,136,8,.08);
+}
+
+/* Tricolour accent */
+
+.login-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  width: 80%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ff9933,
+    #ffffff,
+    #138808,
+    transparent
+  );
+  box-shadow: 0 0 15px rgba(255,255,255,.5);
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .login-page::after {
+    width: 85%;
+    right: -45%;
+    opacity: .65;
+  }
+
+  .login-page::before {
+    right: 5%;
+    opacity: .35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-page::before,
+  .login-page::after {
+    animation: none;
+  }
+}
+
+/* =====================================
+   PRAJA VAANI AP - LOGIN BRANDING
+===================================== */
+
+/* Smaller logo */
+.login-topbar .brand img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(255,255,255,.25));
+  animation: logoFloat 4s ease-in-out infinite;
+}
+
+/* Website name */
+.login-topbar .brand-name {
+  font-size: 21px;
+  font-weight: 850;
+  letter-spacing: 1.5px;
+  background: linear-gradient(
+    90deg,
+    #ff9933,
+    #ffffff,
+    #138808
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Remove tagline */
+.login-topbar .brand-tagline {
+  display: none !important;
+}
+
+/* Floating logo animation */
+@keyframes logoFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Tricolour hover effects */
+.login-page button,
+.login-page a,
+.login-page .login-panel input {
+  transition: all .3s ease;
+}
+
+.login-page button:hover,
+.login-page a:hover {
+  border-color: #ff9933;
+  box-shadow:
+    0 0 8px rgba(255,153,51,.6),
+    0 0 15px rgba(255,255,255,.25),
+    0 0 22px rgba(19,136,8,.45);
+  transform: translateY(-2px);
+}
+
+/* Tricolour animated accent */
+.login-page .login-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.login-page .login-panel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ff9933,
+    #fff,
+    #138808,
+    transparent
+  );
+  animation: tricolourSweep 5s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes tricolourSweep {
+  100% {
+    left: 100%;
+  }
+}
+
+/* ==========================================
+   PRAJA VAANI AP - GLOBAL TRICOLOUR UI
+========================================== */
+
+/* Light blue futuristic website branding */
+.login-topbar .brand-name,
+.navbar .brand-name {
+  color: #65d8ff !important;
+  background: linear-gradient(
+    90deg,
+    #8be5ff,
+    #42bfff,
+    #d5f7ff
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+  letter-spacing: 1.3px;
+  text-shadow: 0 0 16px rgba(70,190,255,.25);
+}
+
+/* Remove tagline everywhere */
+.brand-tagline {
+  display: none !important;
+}
+
+/* Consistent logo size */
+.login-topbar .brand img,
+.navbar .brand img,
+.navbar .brand-logo {
+  width: 38px !important;
+  height: 38px !important;
+  object-fit: contain;
+  filter: drop-shadow(0 0 9px rgba(90,205,255,.4));
+}
+
+/* ==========================================
+   TRICOLOUR HOVER GLOW
+========================================== */
+
+.login-page button,
+.login-page a,
+.dashboard-page button,
+.dashboard-page a,
+.dashboard-page .module-card,
+.dashboard-page .dashboard-card,
+.dashboard-page .nav-item,
+.dashboard-page [class*="card"],
+.dashboard-page [class*="module"] {
+  position: relative;
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease,
+    border-color .35s ease;
+}
+
+/* Lift + glowing effect */
+.login-page button:hover,
+.login-page a:hover,
+.dashboard-page button:hover,
+.dashboard-page a:hover,
+.dashboard-page .module-card:hover,
+.dashboard-page .dashboard-card:hover,
+.dashboard-page .nav-item:hover,
+.dashboard-page [class*="card"]:hover,
+.dashboard-page [class*="module"]:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255,255,255,.8) !important;
+  box-shadow:
+    0 0 8px rgba(255,153,51,.65),
+    0 0 18px rgba(255,255,255,.35),
+    0 0 28px rgba(19,136,8,.55),
+    0 12px 30px rgba(0,0,0,.25);
+}
+
+/* Animated tricolour edge */
+.dashboard-page .module-card:hover,
+.dashboard-page .dashboard-card:hover,
+.dashboard-page [class*="card"]:hover {
+  outline: 1px solid rgba(255,255,255,.3);
+}
+
+/* ==========================================
+   LOGIN THREE-DOT DROPDOWN FIX
+========================================== */
+
+/* Keep dropdown above other login elements */
+.login-topbar {
+  position: relative;
+  z-index: 1000 !important;
+  overflow: visible !important;
+}
+
+.login-page {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.login-topbar .brand,
+.login-topbar .language-switch,
+.login-topbar button {
+  position: relative;
+  z-index: 1002;
+}
+
+/* Common dropdown class possibilities */
+.login-page [class*="dropdown"],
+.login-page [class*="menu"],
+.login-page [class*="popover"] {
+  z-index: 10000 !important;
+}
+
+/* Dropdown should not get clipped */
+.login-topbar,
+.login-topbar > *,
+.login-page header {
+  overflow: visible !important;
+}
+
+/* ==========================================
+   SMOOTH MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
 }
 
 
