@@ -3774,98 +3774,58 @@
   }
 }
 
-/* Mobile navigation */
 @media (max-width: 760px) {
   .home-header {
-    display: grid;
-    grid-template-columns: 1fr auto auto;
+    position: sticky !important;
+    top: 5px;
+    display: grid !important;
+    grid-template-columns: 1fr auto;
     align-items: center;
-    gap: 9px;
-    padding: 10px 12px;
-  }
-
-  .home-brand {
-    min-width: 0;
-  }
-
-  .home-brand-logo {
-    width: 42px;
-    height: 42px;
+    flex-wrap: nowrap !important;
+    overflow: visible !important;
+    z-index: 10000 !important;
   }
 
   .mobile-menu-toggle {
-    display: flex;
+    display: flex !important;
     grid-column: 2;
     grid-row: 1;
-  }
-
-  .home-header-actions {
-    grid-column: 3;
-    grid-row: 1;
-    gap: 5px;
-  }
-
-  .language-switch {
-    display: flex;
-  }
-
-  .language-switch button {
-    padding: 6px 7px;
-    font-size: 9px;
-  }
-
-  .home-logout {
-    padding: 8px 10px;
-    font-size: 10px;
+    position: relative;
+    z-index: 10002;
+    color: #fff;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 12px;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
   }
 
   .home-nav {
-    display: none;
-    grid-column: 1 / -1;
-    grid-row: 2;
+    display: none !important;
+    position: absolute !important;
+    top: calc(100% + 12px) !important;
+    left: 0;
+    right: 0;
     width: 100%;
-    order: initial;
-    padding: 9px;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 7px;
-    overflow: visible;
-    border-top: 1px solid rgba(255,255,255,.25);
-    background: rgba(13,34,55,.30);
-    border-radius: 13px;
+    box-sizing: border-box;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    order: initial !important;
+    overflow: visible !important;padding: 17px !important;
+    gap: 10px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.14) !important;
+    backdrop-filter: blur(25px) saturate(160%);
+    -webkit-backdrop-filter: blur(25px) saturate(160%);
+    border: 1px solid rgba(255,255,255,.45);
+    z-index: 10001;
   }
 
   .home-nav.mobile-menu-open {
-    display: flex;
-    animation: homeFadeUp .25s ease both;
-  }
-
-  .home-nav button {
-    width: 100%;
-    padding: 12px;
-    text-align: left;
-    font-size: 12px;
-    border-radius: 10px;
-  }
-
-  .home-nav button:hover,
-  .home-nav button.active {
-    transform: none;
-    background: rgba(255,255,255,.22);
-  }
-
-  .home-hero {
-    grid-template-columns: 1fr;
-  }
-
-  .emergency-grid {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .emergency-contact {
-    flex-direction: row;
-    align-items: center;
+    display: flex !important;
   }
 }
 
@@ -7464,7 +7424,6 @@ body {
   object-position: center center !important;
   transform: none !important;
 }
-
 /* Keep overlays limited to the same viewport-sized background layer. */
 .home-dashboard .home-background-slideshow::after {
   position: absolute !important;
@@ -7478,3 +7437,1251 @@ body {
   z-index: 1;
 }
 /* PRAJA VAANI AP - CSS update checkpoint */
+
+/* PRAJA VAANI AP - FINAL MOBILE NAV + TRICOLOUR LIGHT FIX */
+
+/* Hamburger must NEVER appear on desktop */
+.mobile-nav-toggle {
+  display: none !important;
+}
+
+/* Animated side lighting */
+@keyframes prajaMobileSideLight {
+  0% {
+    background-position: 0% 50%, 100% 50%, 50% 50%;
+    filter: brightness(0.85) saturate(1);
+  }
+  50% {
+    background-position: 18% 50%, 82% 50%, 50% 50%;
+    filter: brightness(1.2) saturate(1.25);
+  }
+  100% {
+    background-position: 0% 50%, 100% 50%, 50% 50%;
+    filter: brightness(0.85) saturate(1);
+  }
+}
+
+@keyframes prajaMenuGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 10px rgba(255,153,51,.30),
+      0 0 18px rgba(255,255,255,.16),
+      0 0 12px rgba(19,136,8,.28),
+      inset 0 1px 5px rgba(255,255,255,.75);
+  }
+  50% {
+    box-shadow:
+      0 0 20px rgba(255,153,51,.55),
+      0 0 28px rgba(255,255,255,.28),
+      0 0 20px rgba(19,136,8,.48),
+      inset 0 1px 8px rgba(255,255,255,.95);
+  }
+}
+
+@keyframes prajaMenuShine {
+  from { background-position: -200% center; }
+  to { background-position: 200% center; }
+}
+
+@media (max-width: 768px) {
+
+  /* Keep the video layer unchanged.
+     This overlay sits above video and below page content. */
+
+  .home-dashboard::before {
+    content: "";
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: .95;
+    background:
+      radial-gradient(
+        ellipse 32% 75% at -8% 50%,
+        rgba(255,153,51,.42),
+        rgba(255,153,51,.16) 38%,
+        transparent 78%
+      ),
+      radial-gradient(
+        ellipse 32% 75% at 108% 50%,
+        rgba(19,136,8,.40),
+        rgba(19,136,8,.15) 38%,
+        transparent 78%
+      ),
+      linear-gradient(
+        90deg,
+        rgba(255,153,51,.10),
+        transparent 35%,
+        rgba(255,255,255,.035) 50%,
+        transparent 65%,
+        rgba(19,136,8,.10)
+      );
+    background-size: 200% 100%, 200% 100%, 100% 100%;
+    animation: prajaMobileSideLight 8s ease-in-out infinite;
+  }
+
+  /* Keep website content above the lighting layer */
+  .home-header,
+  .home-container,
+  .home-footer {
+    position: relative;
+    z-index: 2;
+  }
+
+  .floating-ai-assistant {
+    z-index: 10000 !important;
+  }
+
+  /* Mobile hamburger button */
+  .mobile-nav-toggle {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 49px;
+    height: 49px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,.82);
+    border-radius: 15px;
+    color: #65451d;
+    font-size: 26px;
+    font-weight: 900;
+    cursor: pointer;
+    background:
+      linear-gradient(
+        115deg,
+        rgba(255,153,51,.35),
+        rgba(255,255,255,.94) 48%,
+        rgba(19,136,8,.30)
+      );
+    background-size: 220% 100%;
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    animation:
+      prajaMenuGlow 3s ease-in-out infinite,
+      prajaMenuShine 6s linear infinite;
+    transition: transform .25s ease;
+  }
+
+  .mobile-nav-toggle:active {
+    transform: scale(.90);
+  }
+
+  /* Mobile dropdown */
+  .home-nav {
+    display: none !important;
+    position: absolute !important;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    overflow: visible !important;
+    border: 1px solid rgba(255,255,255,.65) !important;
+    border-radius: 19px !important;
+    background: rgba(22,35,38,.88) !important;
+    backdrop-filter: blur(25px) saturate(145%);
+    -webkit-backdrop-filter: blur(25px) saturate(145%);
+    box-shadow:
+      0 15px 38px rgba(0,0,0,.30),
+      inset 0 1px 0 rgba(255,255,255,.35),
+      0 0 18px rgba(255,153,51,.16),
+      0 0 18px rgba(19,136,8,.16);
+    z-index: 1001 !important;
+  }
+
+  .home-nav.mobile-menu-open {
+    display: flex !important;
+    animation: homeFadeUp .28s ease both;
+  }
+
+  .home-nav > button {
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 12px 15px !important;
+    text-align: left;
+    border: 1px solid rgba(255,255,255,.17) !important;
+    border-radius: 12px !important;
+    color: #fff !important;
+    background: rgba(255,255,255,.07) !important;
+    transition: .25s ease;
+  }
+
+  .home-nav > button.active {
+    border-left: 3px solid #ff9933 !important;
+    background: linear-gradient(
+      100deg,
+      rgba(255,153,51,.24),
+      rgba(255,255,255,.12),
+      rgba(19,136,8,.20)
+    ) !important;
+  }
+
+  .home-nav > button:active {
+    transform: scale(.97);
+  }
+
+  .home-nav .language-switch {
+    display: flex !important;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 8px 3px;
+  }
+
+  .home-nav .language-switch button {
+    width: auto;
+    min-height: 38px;
+    padding: 8px 15px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 25px;
+    color: #fff;
+    background: rgba(255,255,255,.10);
+  }
+
+  .home-nav .home-logout {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 45px;
+    margin-top: 5px;
+    border: 1px solid rgba(255,153,51,.45) !important;
+    border-radius: 12px !important;
+    color: #fff !important;
+    background: linear-gradient(
+      100deg,
+      rgba(255,153,51,.28),
+      rgba(255,255,255,.10),
+      rgba(19,136,8,.22)
+    ) !important;
+  }
+
+  /* Tricolour edges on individual UI cards */
+  .home-dashboard :is(
+    .glass-panel,
+    .home-hero,
+    .home-area-strip,
+    .watsonx-pie-card,
+    .governance-card,
+    .job-info-card,
+    .complaint-record,
+    .emergency-contact,
+    .map-service-option,
+    .complaint-form
+  ) {
+    box-shadow:
+      inset 2px 0 0 rgba(255,153,51,.30),
+      inset -2px 0 0 rgba(19,136,8,.30),
+      0 8px 22px rgba(0,0,0,.13);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-dashboard::before,
+  .mobile-nav-toggle {
+    animation: none !important;
+  }
+}
+
+/* PRAJA VAANI AP - ALL DEVICE TRICOLOUR LIGHTING */
+
+@keyframes prajaTricolourFlow {
+  0%, 100% {
+    background-position: 0% 50%, 100% 50%, 50% 50%;
+    opacity: .75;
+  }
+  50% {
+    background-position: 35% 50%, 65% 50%, 50% 50%;
+    opacity: 1;
+  }
+}
+
+@keyframes prajaWhiteShimmer {
+  0% {
+    background-position: -150% center;
+  }
+  100% {
+    background-position: 150% center;
+  }
+}
+
+/* Saffron, white and green side lighting */
+.home-dashboard::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse 40% 90% at -10% 50%,
+      rgba(255, 153, 51, .70),
+      rgba(255, 153, 51, .30) 35%,
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 40% 90% at 110% 50%,
+      rgba(19, 136, 8, .65),
+      rgba(19, 136, 8, .28) 35%,
+      transparent 75%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255,153,51,.12),
+      transparent 35%,
+      rgba(255,255,255,.10) 50%,
+      transparent 65%,
+      rgba(19,136,8,.12)
+    );
+
+  background-size: 180% 100%, 180% 100%, 100% 100%;
+  animation: prajaTricolourFlow 9s ease-in-out infinite;
+}
+
+/* Moving white light reflection */
+.home-dashboard::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255,255,255,.04) 44%,
+    rgba(255,255,255,.22) 50%,
+    rgba(255,255,255,.04) 56%,
+    transparent 70%
+  );
+
+  background-size: 250% 100%;
+  animation: prajaWhiteShimmer 8s linear infinite;
+}
+
+/* Layer order: video -> lighting -> website content */
+.home-dashboard > .home-background-video {
+  z-index: 0 !important;
+}
+
+.home-dashboard > .home-header,
+.home-dashboard > .home-container,
+.home-dashboard > .home-footer {
+  position: relative;
+  z-index: 2 !important;
+}
+
+.home-dashboard > .floating-ai-assistant {
+  position: fixed;
+  z-index: 2147483000 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-dashboard::before,
+  .home-dashboard::after {
+    animation: none !important;
+  }
+}
+
+/* WATSONX PIE - LIGHT TRICOLOUR GLASSMORPHISM */
+
+.watsonx-pie-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 30px;
+  padding: 30px;
+  color: #243b43;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 250, 237, 0.97),
+      rgba(255, 255, 255, 0.94) 48%,
+      rgba(235, 249, 237, 0.96)
+    );
+  border: 1px solid rgba(212, 175, 101, 0.65);
+  box-shadow:
+    0 18px 45px rgba(35, 54, 45, 0.18),
+    0 0 22px rgba(255, 153, 51, 0.16),
+    0 0 25px rgba(19, 136, 8, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition:
+    transform 0.45s ease,
+    box-shadow 0.45s ease;
+}
+
+/* Moving saffron-white-green lighting */
+.watsonx-pie-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 153, 51, 0.20),
+    rgba(255, 255, 255, 0.12),
+    rgba(19, 136, 8, 0.19),
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 153, 51, 0.20)
+  );
+  background-size: 300% 300%;
+  animation: pie-tricolour-flow 7s ease-in-out infinite;
+}
+
+/* Moving glass shine */
+.watsonx-pie-card::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -80%;
+  width: 45%;
+  height: 220%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+  transform: rotate(25deg);
+  animation: pie-glass-shine 6s ease-in-out infinite;
+}
+
+.watsonx-pie-card:hover {
+  transform: translateY(-9px) scale(1.015);
+  box-shadow:
+    0 28px 60px rgba(35, 54, 45, 0.23),
+    0 0 28px rgba(255, 153, 51, 0.28),
+    0 0 32px rgba(19, 136, 8, 0.22),
+    inset 0 1px 0 #ffffff;
+}
+
+.watsonx-pie-content {
+  position: relative;
+  z-index: 2;
+}
+
+.watsonx-eyebrow {
+  color: #b76a20;
+  letter-spacing: 3px;
+  font-weight: 800;
+}
+
+.watsonx-title {
+  color: #243b43;
+  font-weight: 900;
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.8);
+}
+
+.watsonx-title span {
+  color: #168b69;
+}
+
+.watsonx-subtitle {
+  color: #526c70;
+}
+
+.watsonx-brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  margin-top: 22px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(185, 174, 143, 0.42);
+  box-shadow:
+    0 8px 22px rgba(42, 65, 55, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.watsonx-brand strong {
+  color: #263e46;
+}
+
+.watsonx-brand small {
+  display: block;
+  color: #168b69;
+  margin-top: 4px;
+}
+
+.watsonx-logo {
+  width: 70px;
+  height: auto;
+  object-fit: contain;
+}
+
+.watsonx-status {
+  color: #168b69;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-top: 20px;
+}
+
+.watsonx-status-dot {
+  background: #19b77b;
+  box-shadow: 0 0 12px rgba(25, 183, 123, 0.65);
+}
+
+/* Tricolour animation */
+@keyframes pie-tricolour-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Glass shine animation */
+@keyframes pie-glass-shine {
+  0%, 15% {
+    left: -80%;
+  }
+  65%, 100% {
+    left: 140%;
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  .watsonx-pie-card {
+    padding: 24px 20px;
+    border-radius: 25px;
+  }
+
+  .watsonx-title {
+    font-size: 28px;
+  }
+
+  .watsonx-brand {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .watsonx-logo {
+    width: 58px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .watsonx-pie-card,
+  .watsonx-pie-card::before,
+  .watsonx-pie-card::after {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* WATSONX PIE — LIGHT ROYAL GLASS + TRICOLOUR ANIMATION */
+
+.home-dashboard .watsonx-pie-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 30px;
+  border-radius: 28px;
+
+  background:
+    radial-gradient(
+      ellipse at 0% 50%,
+      rgba(255, 153, 51, 0.22),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 100% 50%,
+      rgba(19, 136, 8, 0.19),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(255, 255, 255, 0.96),
+      transparent 65%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(255, 252, 242, 0.96),
+      rgba(255, 255, 255, 0.91),
+      rgba(248, 250, 239, 0.96)
+    ) !important;
+
+  border: 1px solid rgba(255, 255, 255, 0.95);
+
+  box-shadow:
+    0 22px 55px rgba(25, 40, 30, 0.18),
+    0 0 22px rgba(255, 153, 51, 0.13),
+    0 0 28px rgba(19, 136, 8, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+
+  transform: translateY(0);
+  animation: watsonx-card-float 6s ease-in-out infinite;
+
+  transition:
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+
+/* Moving tricolour light from the edges */
+
+.home-dashboard .watsonx-pie-card::before {
+  content: "";
+  position: absolute;
+  inset: -80%;
+  z-index: 0;
+  pointer-events: none;
+
+  background: linear-gradient(
+    110deg,
+    transparent 34%,
+    rgba(255, 153, 51, 0.22) 42%,
+    rgba(255, 255, 255, 0.78) 50%,
+    rgba(19, 136, 8, 0.20) 58%,
+    transparent 68%
+  );
+
+  transform: translateX(-35%) rotate(12deg);
+  animation: watsonx-tricolour-sweep 8s ease-in-out infinite;
+}
+
+/* Soft saffron and green edge illumination */
+
+.home-dashboard .watsonx-pie-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+
+  background:
+    radial-gradient(
+      ellipse at 0% 50%,
+      rgba(255, 153, 51, 0.20),
+      transparent 43%
+    ),
+    radial-gradient(
+      ellipse at 100% 50%,
+      rgba(19, 136, 8, 0.17),
+      transparent 43%
+    );
+
+  animation: watsonx-edge-glow 5s ease-in-out infinite alternate;
+}
+
+/* Keep all card content above animated layers */
+
+.home-dashboard .watsonx-pie-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Card typography */
+
+.home-dashboard .watsonx-eyebrow {
+  color: #b87828 !important;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+  text-shadow: none;
+}
+
+.home-dashboard .watsonx-title {
+  color: #183c50 !important;
+  font-weight: 900;
+  text-shadow: 0 2px 12px rgba(20, 55, 65, 0.10);
+}
+
+.home-dashboard .watsonx-title span {
+  color: #16865a !important;
+}
+
+.home-dashboard .watsonx-subtitle {
+  color: #526c79 !important;
+  font-weight: 600;
+}
+
+/* IBM watsonx.ai glass panel */
+
+.home-dashboard .watsonx-brand {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.68) !important;
+  border: 1px solid rgba(190, 170, 130, 0.30) !important;
+  border-radius: 17px;
+
+  box-shadow:
+    0 8px 22px rgba(35, 50, 40, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.home-dashboard .watsonx-brand strong {
+  color: #183c50 !important;
+  font-weight: 900;
+}
+
+.home-dashboard .watsonx-brand small {
+  color: #16865a !important;
+  font-weight: 700;
+}
+
+/* AI system status */
+
+.home-dashboard .watsonx-status {
+  color: #28775b !important;
+  font-weight: 900;
+}
+
+.home-dashboard .watsonx-status-dot {
+  background: #22b879 !important;
+  box-shadow: 0 0 12px rgba(34, 184, 121, 0.65);
+}
+
+/* Elevated hover effect */
+
+.home-dashboard .watsonx-pie-card:hover {
+  transform: translateY(-7px);
+
+  border-color: rgba(255, 255, 255, 1);
+
+  box-shadow:
+    0 30px 65px rgba(25, 40, 30, 0.22),
+    0 0 30px rgba(255, 153, 51, 0.22),
+    0 0 34px rgba(19, 136, 8, 0.19),
+    inset 0 1px 0 #ffffff;
+}
+
+.home-dashboard .watsonx-brand:hover {
+  transform: translateY(-3px);
+  border-color: rgba(22, 134, 90, 0.35) !important;
+  box-shadow: 0 13px 28px rgba(35, 50, 40, 0.12);
+}
+
+/* Animations */
+
+@keyframes watsonx-tricolour-sweep {
+  0% {
+    transform: translateX(-35%) rotate(12deg);
+  }
+  50% {
+    transform: translateX(25%) rotate(12deg);
+  }
+  100% {
+    transform: translateX(-35%) rotate(12deg);
+  }
+}
+
+@keyframes watsonx-edge-glow {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes watsonx-card-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 650px) {
+  .home-dashboard .watsonx-pie-card {
+    padding: 22px;
+    border-radius: 23px;
+  }
+
+  .home-dashboard .watsonx-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.8px;
+  }
+
+  .home-dashboard .watsonx-title {
+    font-size: 29px;
+  }
+
+  .home-dashboard .watsonx-brand {
+    gap: 10px;
+    padding: 11px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .home-dashboard .watsonx-pie-card,
+  .home-dashboard .watsonx-pie-card::before,
+  .home-dashboard .watsonx-pie-card::after {
+    animation: none !important;
+  }
+}
+.mobile-menu-toggle {
+  display: none;
+  border: 1px solid rgba(212, 175, 101, 0.4);
+  background: rgba(255, 255, 255, 0.75);
+  color: #8a642d;
+  font-size: 27px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  z-index: 1001;
+}
+@media (max-width: 760px) {
+  .home-header {
+    display: grid !important;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    position: relative;
+  }
+
+  .mobile-menu-toggle {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative;
+    z-index: 9999;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .home-nav {
+    display: none !important;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    position: relative;
+    z-index: 9998;
+  }
+
+  .home-nav.mobile-menu-open {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .home-nav > button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 760px) {
+  .home-header {
+    display: grid !important;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    position: relative;
+    overflow: visible !important;
+  }
+
+  .mobile-menu-toggle {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative;
+    z-index: 10001;
+  }
+
+  .home-nav {
+    display: none !important;
+    position: absolute !important;
+    top: calc(100% + 12px);
+    left: 0;
+    right: 0;
+    width: 100%;
+    box-sizing: border-box;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 18px !important;
+    gap: 10px !important;
+    background: rgba(45, 38, 30, 0.96) !important;
+    backdrop-filter: blur(22px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    z-index: 10000;
+  }
+
+  .home-nav.mobile-menu-open {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  .home-nav > button {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100%;
+  }
+
+  .home-nav .language-switch {
+    display: flex !important;
+  }
+
+  .home-nav .home-logout {
+    display: flex !important;
+  }
+}
+
+@keyframes tricolourGlassGlow {
+  0%, 100% {
+    box-shadow:
+      -12px 0 28px rgba(255, 153, 51, 0.22),
+      0 0 20px rgba(255, 255, 255, 0.16),
+      12px 0 28px rgba(19, 136, 8, 0.22);
+  }
+  50% {
+    box-shadow:
+      -18px 0 38px rgba(255, 153, 51, 0.38),
+      0 0 30px rgba(255, 255, 255, 0.30),
+      18px 0 38px rgba(19, 136, 8, 0.38);
+  }
+}
+
+@media (max-width: 760px) {
+  .home-nav {
+    background: rgba(255, 255, 255, 0.13) !important;
+    backdrop-filter: blur(28px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(160%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.42) !important;
+    border-radius: 20px !important;
+    animation: tricolourGlassGlow 4s ease-in-out infinite;
+    box-shadow:
+      0 12px 35px rgba(80, 60, 30, 0.10);
+  }
+
+  .home-nav > button {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.30) !important;
+    color: #654b2d !important;
+    backdrop-filter: blur(12px);
+  }
+
+  .home-nav .language-switch button {
+    background: rgba(255, 255, 255, 0.16) !important;
+    color: #654b2d !important;
+  }
+
+  .home-nav .home-logout {
+    background: rgba(255, 255, 255, 0.16) !important;
+    color: #654b2d !important;
+    border: 1px solid rgba(255, 153, 51, 0.5) !important;
+  }
+}
+
+@keyframes pieTricolourGlow {
+  0%, 100% {
+    box-shadow:
+      -10px 0 28px rgba(255,153,51,.30),
+      0 0 22px rgba(255,255,255,.22),
+      10px 0 28px rgba(19,136,8,.30);
+    border-color: rgba(255,255,255,.48);
+  }
+
+  50% {
+    box-shadow:
+      -15px 0 36px rgba(255,153,51,.48),
+      0 0 30px rgba(255,255,255,.38),
+      15px 0 36px rgba(19,136,8,.48);
+    border-color: rgba(255,255,255,.75);
+  }
+}
+
+.pie-card {
+  background: rgba(255,255,255,.10) !important;
+  backdrop-filter: blur(24px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+  border: 1px solid rgba(255,255,255,.5) !important;
+  animation:
+    homeFloat 5s ease-in-out infinite,
+    pieTricolourGlow 4s ease-in-out infinite !important;
+}
+
+.pie-orbit {
+  background: rgba(255,255,255,.10) !important;
+  backdrop-filter: blur(12px);
+  border-color: rgba(255,255,255,.65) !important;
+  box-shadow:
+    -4px 0 12px rgba(255,153,51,.3),
+    4px 0 12px rgba(19,136,8,.3);
+}
+
+.watsonx-note {
+  background: rgba(255,255,255,.10) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,.5) !important;
+  box-shadow:
+    -4px 0 12px rgba(255,153,51,.22),
+    4px 0 12px rgba(19,136,8,.22);
+}
+@media (max-width: 760px) {
+  .home-header {
+    position: sticky !important;
+    z-index: 99999 !important;
+    isolation: isolate;
+    overflow: visible !important;
+  }
+
+  .home-nav.mobile-menu-open {
+    display: flex !important;
+    position: absolute !important;
+    top: calc(100% + 12px) !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 999999 !important;
+
+    background: rgba(255, 255, 255, 0.18) !important;
+    backdrop-filter: blur(25px) saturate(160%);
+    -webkit-backdrop-filter: blur(25px) saturate(160%);
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+  }
+
+  .home-dashboard {
+    overflow: visible !important;
+  }
+}
+
+/* ============================================================
+   FINAL FIX — MENU LAYERING + IBM WATSONX GLASS ONLY
+   All existing rules above are preserved. No dimensions changed.
+   ============================================================ */
+
+@media (max-width: 760px) {
+  .home-dashboard {
+    position: relative !important;
+    isolation: isolate !important;
+    overflow: visible !important;
+  }
+
+  .home-header {
+    position: sticky !important;
+    top: 5px !important;
+    z-index: 2147483000 !important;
+    isolation: isolate !important;
+    overflow: visible !important;
+  }
+
+  .mobile-menu-toggle {
+    position: relative !important;
+    z-index: 2147483002 !important;
+    pointer-events: auto !important;
+  }
+
+  .home-nav.mobile-menu-open {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: absolute !important;
+    top: calc(100% + 12px) !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 2147483001 !important;
+    pointer-events: auto !important;
+  }
+
+  .home-nav.mobile-menu-open > button,
+  .home-nav.mobile-menu-open .language-switch button,
+  .home-nav.mobile-menu-open .home-logout {
+    position: relative !important;
+    z-index: 2147483002 !important;
+    pointer-events: auto !important;
+  }
+}
+
+/* IBM watsonx.ai inner brand box: transparent glass, same size/layout */
+.home-dashboard .watsonx-brand {
+  background: rgba(255, 255, 255, 0.12) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.48) !important;
+  box-shadow:
+    0 8px 22px rgba(20, 35, 30, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 0 16px rgba(255, 255, 255, 0.10) !important;
+  backdrop-filter: blur(22px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(155%) !important;
+}
+
+.home-dashboard .watsonx-brand:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.68) !important;
+}
+
+
+/* ============================================================
+   DEFINITIVE MOBILE NAV FIX
+   The previous stylesheet gave .home-header and .home-container
+   the same z-index. Since .home-container comes later in the DOM,
+   it painted over the open menu. Keep the header above page content.
+   ============================================================ */
+@media (max-width: 760px) {
+  .home-dashboard > .home-header {
+    position: sticky !important;
+    top: 5px !important;
+    z-index: 2147483005 !important;
+    isolation: isolate !important;
+    overflow: visible !important;
+  }
+
+  .home-dashboard > .home-container {
+    position: relative !important;
+    z-index: 1 !important;
+  }
+
+  .home-dashboard .mobile-menu-toggle {
+    display: flex !important;
+    position: relative !important;
+    z-index: 2147483007 !important;
+    pointer-events: auto !important;
+  }
+
+  .home-dashboard .home-nav {
+    display: none !important;
+  }
+
+  .home-dashboard .home-nav.mobile-menu-open {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    position: absolute !important;
+    top: calc(100% + 12px) !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    z-index: 2147483006 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  .home-dashboard .home-nav.mobile-menu-open > button,
+  .home-dashboard .home-nav.mobile-menu-open .language-switch,
+  .home-dashboard .home-nav.mobile-menu-open .language-switch button {
+    position: relative !important;
+    z-index: 2147483007 !important;
+    pointer-events: auto !important;
+  }
+}
+
+/* Keep the requested translucent IBM glass treatment as the final rule. */
+.home-dashboard .watsonx-brand {
+  background: rgba(255, 255, 255, 0.12) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.48) !important;
+  box-shadow:
+    0 8px 22px rgba(20, 35, 30, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 0 16px rgba(255, 255, 255, 0.10) !important;
+  backdrop-filter: blur(22px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(155%) !important;
+}
+.home-dashboard .watsonx-brand:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.68) !important;
+}
+/* PRAJA VAANI AP — OPAQUE TRICOLOUR CLICK STATE */
+
+.home-nav > button:active,
+.home-nav > button:focus,
+.map-service-option:active,
+.map-service-option:focus,
+.emergency-contact:active,
+.emergency-contact:focus,
+.governance-card:active,
+.governance-card:focus,
+.job-info-card:active,
+.job-info-card:focus,
+.complaint-record:active,
+.complaint-record:focus,
+.register-complaint-bar:active,
+.complaints-ai-button:active,
+.module-back:active,
+.home-logout:active,
+.watsonx-brand:active {
+  background: linear-gradient(
+    to bottom,
+    #ff9933 0%,
+    #ff9933 33.33%,
+    #ffffff 33.33%,
+    #ffffff 66.66%,
+    #138808 66.66%,
+    #138808 100%
+  ) !important;
+
+  background-color: #ffffff !important;
+  background-image: linear-gradient(
+    to bottom,
+    #ff9933 0%,
+    #ff9933 33.33%,
+    #ffffff 33.33%,
+    #ffffff 66.66%,
+    #138808 66.66%,
+    #138808 100%
+  ) !important;
+
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-color: rgba(255,255,255,.9) !important;
+  box-shadow: 0 0 18px rgba(255,255,255,.25) !important;
+}
+/* PRAJA VAANI AP — SOLID MOBILE MENU OPTIONS */
+
+.home-nav.mobile-menu-open > button {
+  background: #f7f1e6 !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  opacity: 1 !important;
+  color: #26352e !important;
+  border: 1px solid #d8c9a8 !important;
+  box-shadow: 0 3px 10px rgba(0,0,0,.18) !important;
+}
+
+/* Remove glass overlays */
+.home-nav.mobile-menu-open > button::before,
+.home-nav.mobile-menu-open > button::after {
+  display: none !important;
+}
+
+/* Tricolour hover and click */
+.home-nav.mobile-menu-open > button:hover,
+.home-nav.mobile-menu-open > button:active {
+  background: linear-gradient(
+    to bottom,
+    #ff9933 0%,
+    #ff9933 33.33%,
+    #ffffff 33.33%,
+    #ffffff 66.66%,
+    #138808 66.66%,
+    #138808 100%
+  ) !important;
+  color: #26352e !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}

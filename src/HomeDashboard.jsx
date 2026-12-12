@@ -1,5 +1,7 @@
+
 import { useMemo, useState, useEffect } from 'react';
 import './HomeDashboard.css';
+
 const complaintDepartments = {
   'Municipal Corporation / Municipality': [
     'Garbage collection', 'Road damage / potholes', 'Streetlights',
@@ -248,107 +250,118 @@ function HomeDashboard({ area = {}, language = 'English', onLogout }) {
 
     openPage('my-complaints');
   };
- 
-return (
-  <main className="home-dashboard">
 
-    {/* BACKGROUND VIDEO */}
-    <div className="home-background-video">
-      <video autoPlay muted loop playsInline preload="auto">
-        <source
-          src="/images/videos/praja-background.mp4"
-          type="video/mp4"
-        />
-      </video>
-    </div>
+  return (
+    <main className="home-dashboard">
 
-    {/* MAIN HEADER */}
-    <header className="home-header">
-
-      {/* SINGLE LOGO + WEBSITE NAME */}
-      <div className="home-brand">
-        <img
-          src="/images/praja-logo.png"
-          alt="PRAJA VAANI AP"
-          className="brand-logo"
-        />
-
-        <strong className="brand-name">
-          PRAJA VAANI AP
-        </strong>
+      {/* BACKGROUND VIDEO */}
+      <div className="home-background-video">
+        <video autoPlay muted loop playsInline preload="auto">
+          <source
+            src="/images/videos/praja-background.mp4"
+            type="video/mp4"
+          />
+        </video>
       </div>
 
-      {/* SINGLE NAVIGATION */}
-      <nav
-        className={`home-nav ${mobileMenuOpen ? 'mobile-menu-open' : ''}`}
-        aria-label="Main navigation"
-      >
-        <button
-          className={activePage === 'dashboard' ? 'active' : ''}
-          onClick={() => openPage('dashboard')}
-        >
-          {t('Home', 'హోమ్')}
-        </button>
+      {/* MAIN HEADER */}
+      <header className="home-header">
 
-        <button
-          className={activePage === 'my-complaints' ? 'active' : ''}
-          onClick={() => openPage('my-complaints')}
-        >
-          {t('Complaints', 'ఫిర్యాదులు')}
-        </button>
-
-        <button
-          className={activePage === 'governance' ? 'active' : ''}
-          onClick={() => openPage('governance')}
-        >
-          {t('Governance', 'పాలన')}
-        </button>
-
-        <button
-          className={activePage === 'job-updates' ? 'active' : ''}
-          onClick={() => openPage('job-updates')}
-        >
-          {t('Job Updates', 'ఉద్యోగ సమాచారం')}
-        </button>
-
-        <button
-          className={activePage === 'latest-updates' ? 'active' : ''}
-          onClick={() => openPage('latest-updates')}
-        >
-          {t('Latest Updates', 'తాజా సమాచారం')}
-        </button>
-      </nav>
-
-      {/* HEADER ACTIONS */}
-      <div className="home-header-actions">
-
-        <div className="language-switch" aria-label="Choose language">
-          <button
-            className={uiLanguage === 'English' ? 'selected' : ''}
-            onClick={() => setUiLanguage('English')}
-          >
-            EN
-          </button>
-
-          <button
-            className={uiLanguage === 'Telugu' ? 'selected' : ''}
-            onClick={() => setUiLanguage('Telugu')}
-          >
-            తెలుగు
-          </button>
+        <div className="home-brand">
+          <img
+            src="/images/praja-logo.png"
+            alt="PRAJA VAANI AP"
+            className="brand-logo"
+          />
+          <strong className="brand-name">PRAJA VAANI AP</strong>
         </div>
 
-        <button className="home-logout" onClick={onLogout}>
-          Logout ↗
+        <button
+          type="button"
+          className={`mobile-menu-toggle ${mobileMenuOpen ? 'is-open' : ''}`}
+          onClick={() => setMobileMenuOpen((value) => !value)}
+          aria-label="Toggle navigation menu"
+          aria-expanded={mobileMenuOpen}
+        >
+          {mobileMenuOpen ? '✕' : '☰'}
         </button>
 
-      </div>
+        <nav
+          className={`home-nav ${mobileMenuOpen ? 'mobile-menu-open' : ''}`}
+          aria-label="Main navigation"
+        >
+          <button
+            className={activePage === 'dashboard' ? 'active' : ''}
+            onClick={() => openPage('dashboard')}
+          >
+            {t('Home', 'హోమ్')}
+          </button>
 
-    </header>
+          <button
+            className={activePage === 'my-complaints' ? 'active' : ''}
+            onClick={() => openPage('my-complaints')}
+          >
+            {t('Complaints', 'ఫిర్యాదులు')}
+          </button>
 
-    {/* PAGE CONTENT START */}
-    <div className="home-container">
+          <button
+            className={activePage === 'governance' ? 'active' : ''}
+            onClick={() => openPage('governance')}
+          >
+            {t('Governance', 'పాలన')}
+          </button>
 
+          <button
+            className={activePage === 'job-updates' ? 'active' : ''}
+            onClick={() => openPage('job-updates')}
+          >
+            {t('Job Updates', 'ఉద్యోగ సమాచారం')}
+          </button>
+
+          <button
+            className={activePage === 'latest-updates' ? 'active' : ''}
+            onClick={() => openPage('latest-updates')}
+          >
+            {t('Latest Updates', 'తాజా సమాచారం')}
+          </button>
+
+          <div className="language-switch" aria-label="Choose language">
+            <button
+              className={uiLanguage === 'English' ? 'selected' : ''}
+              onClick={() => {
+                setUiLanguage('English');
+                setMobileMenuOpen(false);
+              }}
+            >
+              EN
+            </button>
+
+            <button
+              className={uiLanguage === 'Telugu' ? 'selected' : ''}
+              onClick={() => {
+                setUiLanguage('Telugu');
+                setMobileMenuOpen(false);
+              }}
+            >
+              తెలుగు
+            </button>
+          </div>
+
+          <button
+            type="button"
+            className="home-logout"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onLogout?.();
+            }}
+          >
+            Logout ↗
+          </button>
+        </nav>
+      </header>
+
+      {/* PAGE CONTENT START */}
+      <div className="home-container">
 
         {/* DASHBOARD PAGE */}
         {activePage === 'dashboard' && (
@@ -371,40 +384,39 @@ return (
                 </div>
               </div>
 
-
               <div className="watsonx-pie-card">
-  <div className="watsonx-pie-content">
-    <span className="watsonx-eyebrow">
-      NEXT-GENERATION AI INTELLIGENCE
-    </span>
+                <div className="watsonx-pie-content">
+                  <span className="watsonx-eyebrow">
+                    NEXT-GENERATION AI INTELLIGENCE
+                  </span>
 
-    <h2 className="watsonx-title">
-      WATSONX <span>PIE</span>
-    </h2>
+                  <h2 className="watsonx-title">
+                    WATSONX <span>PIE</span>
+                  </h2>
 
-    <p className="watsonx-subtitle">
-      Praja Intelligence Engine
-    </p>
+                  <p className="watsonx-subtitle">
+                    Praja Intelligence Engine
+                  </p>
 
-    <div className="watsonx-brand">
-      <img
-        src="/images/watsonx-ai.png"
-        alt="IBM watsonx.ai"
-        className="watsonx-logo"
-      />
+                  <div className="watsonx-brand">
+                    <img
+                      src="/images/watsonx-ai.png"
+                      alt="IBM watsonx.ai"
+                      className="watsonx-logo"
+                    />
 
-      <div>
-        <strong>IBM watsonx.ai</strong>
-        <small>Integration Planned</small>
-      </div>
-    </div>
+                    <div>
+                      <strong>IBM watsonx.ai</strong>
+                      <small>Integration Planned</small>
+                    </div>
+                  </div>
 
-    <div className="watsonx-status">
-      <span className="watsonx-status-dot"></span>
-      AI INTELLIGENCE SYSTEM
-    </div>
-  </div>
-</div>
+                  <div className="watsonx-status">
+                    <span className="watsonx-status-dot"></span>
+                    AI INTELLIGENCE SYSTEM
+                  </div>
+                </div>
+              </div>
             </section>
 
             <section className="home-area-strip">
